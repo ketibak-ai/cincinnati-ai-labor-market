@@ -24,8 +24,8 @@ wages May 2025; projections 2022–2032; job postings collected 30 October 2026.
 The complete study: work, firms and capability, awareness, household electricity prices, data
 centers, digital access, schools, local government, courts and hospitals, in one report.
 
-- Report: [`REPORT_3.0.md`](REPORT_3.0.md)
-- Presentation (PowerPoint, with speaker notes): [`output/AI_and_Greater_Cincinnati_3.0.pptx`](output/AI_and_Greater_Cincinnati_3.0.pptx), built by `scripts/make_deck_3_0.js`
+- Report: [editable doc](https://claude.ai/artifact/6tzYe8PZnLbseV7EQLZDyp) · [`REPORT_3.0.md`](REPORT_3.0.md)
+- Presentation, with speaker notes: [slides](https://claude.ai/artifact/P6ECXvUQJaeJj8tjCQuGWL) · PowerPoint [`output/AI_and_Greater_Cincinnati_3.0.pptx`](output/AI_and_Greater_Cincinnati_3.0.pptx), built by `scripts/make_deck_3_0.js`
 - Pre-registration of the six new domains (H17–H22), with amendments: [`PREREGISTRATION_3.0.md`](PREREGISTRATION_3.0.md)
 - New scripts: `fetch_pums_demog.py`, `analyze_who_exposed.py`, `analyze_electricity.py`, `analyze_access.py`, `build_institutions_register.py`, `make_figures_3_0.py`
 - Checks: `python tests/test_study_3_0.py` (11 checks), run with the 2.1 and 1.0 suites (24 and 16)
