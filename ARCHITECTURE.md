@@ -1,8 +1,11 @@
 # How the study is built
 
 This file explains the design of the repository: how a question becomes a published number,
-where each piece lives, and why it is built this way. It covers all versions; the newest work
-is on the `v3.0` branch.
+where each piece lives, and why it is built this way. It covers all versions. The newest work,
+version 3.0, is on the local branch `v3.0` and in the private repository
+[ketibak-ai/ai-and-greater-cincinnati-3.0](https://github.com/ketibak-ai/ai-and-greater-cincinnati-3.0);
+versions 1.0 and 2.1 are public in
+[ketibak-ai/cincinnati-ai-labor-market](https://github.com/ketibak-ai/cincinnati-ai-labor-market).
 
 ---
 
@@ -168,7 +171,7 @@ Most of the pipeline is mechanical. Judgment enters in four places, each recorde
 |---|---|---|---|
 | 1.0 | tag `v1.0` | `/v1.0/` on the live site | doc and slides published Nov 2026 |
 | 2.1 | `main` (and branch `v2.1`) | the live site's front page | doc and slides published Nov 2026 |
-| 3.0 | branch `v3.0` | not on the site (kept separate) | private doc and slides; `output/AI_and_Greater_Cincinnati_3.0.pptx` |
+| 3.0 | local branch `v3.0`; `main` of the private repository `ai-and-greater-cincinnati-3.0` | not on the site (kept private) | private doc and slides; `output/AI_and_Greater_Cincinnati_3.0.pptx` |
 
 Switch between them in VS Code with the branch name at the bottom-left of the window.
 

@@ -24,6 +24,11 @@ wages May 2025; projections 2022–2032; job postings collected 30 October 2026.
 The complete study: work, firms and capability, awareness, household electricity prices, data
 centers, digital access, schools, local government, courts and hospitals, in one report.
 
+Version 3.0 is kept private: it lives in the private repository
+[ketibak-ai/ai-and-greater-cincinnati-3.0](https://github.com/ketibak-ai/ai-and-greater-cincinnati-3.0)
+and is not on the public site. Versions 1.0 and 2.1 stay public in
+[ketibak-ai/cincinnati-ai-labor-market](https://github.com/ketibak-ai/cincinnati-ai-labor-market).
+
 - Report: [editable doc](https://claude.ai/artifact/6tzYe8PZnLbseV7EQLZDyp) · [`REPORT_3.0.md`](REPORT_3.0.md)
 - Presentation, with speaker notes: [slides](https://claude.ai/artifact/P6ECXvUQJaeJj8tjCQuGWL) · PowerPoint [`output/AI_and_Greater_Cincinnati_3.0.pptx`](output/AI_and_Greater_Cincinnati_3.0.pptx), built by `scripts/make_deck_3_0.js`
 - Pre-registration of the six new domains (H17–H22), with amendments: [`PREREGISTRATION_3.0.md`](PREREGISTRATION_3.0.md)
