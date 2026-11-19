@@ -44,3 +44,8 @@ raw/awareness/
 # Abandoned metro-level QCEW download (2.1 uses county files instead; see PREREGISTRATION.md D1).
 # Kept out of the repository; not read by any script.
 raw/qcew_msa/
+
+# Version 3.0 downloads
+raw/eia/
+raw/schools/
+raw/institutions/

@@ -1,0 +1,14 @@
+H20 Kentucky/Indiana: 3 districts, 39,481 students
+  by code: {'none found': 3}
+  policy found, text seen: 0
+  enrollment share in 'policy found' districts: 0.0
+H20 Ohio: 16 districts, 153,466 students
+  by code: {'policy found': 8, 'none found': 6, 'guidance only': 2}
+  policy found, text seen: 4
+  enrollment share in 'policy found' districts: 0.599
+
+H21: {'none found': 8, 'court rule': 1}
+
+H22 systems with grade 1-2 patient-facing AI in use: ['Bon Secours Mercy Health', 'The Christ Hospital Health Network', 'TriHealth']
+H22 systems with grade 1-2 patient-facing AI at any stage: ['Bon Secours Mercy Health', "Cincinnati Children's", 'The Christ Hospital Health Network', 'TriHealth']
+H22 systems with none at grade 1-2: ['St. Elizabeth Healthcare', 'UC Health']

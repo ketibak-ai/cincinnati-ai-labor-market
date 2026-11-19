@@ -1,0 +1,49 @@
+Residential price, full-service customers, cents/kWh:
+year                       2019   2020   2021   2022   2023   2024   2025
+area                                                                     
+AEP Ohio (Ohio Power Co)  12.19  12.63  13.01  15.48  18.63  19.33  18.97
+Duke Energy Kentucky       9.20   9.18  10.58  13.18  12.15  13.44  13.86
+Duke Energy Ohio          11.05  11.04  11.20  11.80  14.73  15.00  16.83
+Kentucky                  10.80  10.87  11.50  12.91  12.65  12.79  13.13
+Ohio                      12.19  12.24  12.56  13.83  15.86  16.48  16.82
+United States             12.72  12.83  13.34  14.62  15.38  15.73  16.50
+
+Percent change:
+year                      chg_2019_25  chg_2023_25
+area                                              
+AEP Ohio (Ohio Power Co)         55.6          1.8
+Duke Energy Kentucky             50.7         14.0
+Duke Energy Ohio                 52.2         14.3
+Kentucky                         21.6          3.8
+Ohio                             38.0          6.1
+United States                    29.7          7.3
+
+All-customer average (sensitivity):
+year            2019   2020   2021   2022   2023   2024   2025
+area                                                          
+Kentucky       10.80  10.87  11.50  12.91  12.65  12.79  13.13
+Ohio           12.38  12.29  12.77  13.85  15.38  15.99  16.90
+United States  13.04  13.19  13.72  15.08  16.01  16.47  17.23
+year           chg_2023_25
+area                      
+Kentucky               3.8
+Ohio                   9.9
+United States          7.6
+
+H18 rule: Duke Energy Ohio +14.3% vs Ohio +6.1% and US +7.3% (2023-25) -> faster than comparators: True
+
+Duke Energy Ohio residential customers on supplier (delivery-only) service:
+ year  full_service  delivery_only  shopping_share
+ 2019      268695.0       375321.0           0.583
+ 2020      259915.0       391975.0           0.601
+ 2021      254844.0       400951.0           0.611
+ 2022      307110.0       373753.0           0.549
+ 2023      334752.0       352443.0           0.513
+ 2024      294084.0       399351.0           0.576
+ 2025      277897.0       422368.0           0.603
+
+Latest monthly residential price, state level (861M):
+year  month state   data_status       rev_k          mwh  res_cents
+2026    8.0    KY   Preliminary   382423.77   2771884.80  13.796525
+2026    8.0    OH   Preliminary  1021734.60   5272135.30  19.379901
+2026    8.0    US sum of states 30455229.71 167660079.74  18.164867

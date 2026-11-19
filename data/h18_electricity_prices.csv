@@ -1,0 +1,64 @@
+year,area,cents_per_kwh,customers,basis
+2019,Duke Energy Ohio,11.054023368310235,268695.0,full service
+2019,Duke Energy Kentucky,9.195172053787411,128049.0,full service
+2019,AEP Ohio (Ohio Power Co),12.19462692353854,836057.0,full service
+2019,Ohio,12.191836932318546,2609330.0,full service
+2019,Ohio,12.377821953648958,,all customers
+2019,Kentucky,10.797134663672358,1991137.0,full service
+2019,Kentucky,10.797134663672358,,all customers
+2019,United States,12.724032828438315,115950842.0,full service
+2019,United States,13.04166569201328,,all customers
+2020,Duke Energy Ohio,11.04457913841052,259915.0,full service
+2020,Duke Energy Kentucky,9.183868061010493,130434.0,full service
+2020,AEP Ohio (Ohio Power Co),12.628147311972278,839613.0,full service
+2020,Ohio,12.241255057927681,2616411.0,full service
+2020,Ohio,12.287015127841979,,all customers
+2020,Kentucky,10.867222932199672,2013910.0,full service
+2020,Kentucky,10.867222932199672,,all customers
+2020,United States,12.832722780143863,117092438.0,full service
+2020,United States,13.193110280641614,,all customers
+2021,Duke Energy Ohio,11.202349169175486,254844.0,full service
+2021,Duke Energy Kentucky,10.582807067930817,130738.0,full service
+2021,AEP Ohio (Ohio Power Co),13.00824298664779,758987.0,full service
+2021,Ohio,12.556580494375805,2524884.0,full service
+2021,Ohio,12.768600095168074,,all customers
+2021,Kentucky,11.503175543688933,2032575.0,full service
+2021,Kentucky,11.503175543688933,,all customers
+2021,United States,13.33783441851108,118507459.0,full service
+2021,United States,13.719169980171202,,all customers
+2022,Duke Energy Ohio,11.796341094558574,307110.0,full service
+2022,Duke Energy Kentucky,13.18229541972565,134068.0,full service
+2022,AEP Ohio (Ohio Power Co),15.477260187780326,738395.0,full service
+2022,Ohio,13.83179746938619,2711598.0,full service
+2022,Ohio,13.850587265027588,,all customers
+2022,Kentucky,12.913831148562085,2045252.0,full service
+2022,Kentucky,12.913831148562085,,all customers
+2022,United States,14.616941244320833,120209064.0,full service
+2022,United States,15.081684585747533,,all customers
+2023,Duke Energy Ohio,14.727786069547744,334752.0,full service
+2023,Duke Energy Kentucky,12.15427120085831,136696.0,full service
+2023,AEP Ohio (Ohio Power Co),18.6280214479702,713995.0,full service
+2023,Ohio,15.859854253157948,2706163.0,full service
+2023,Ohio,15.381769046491923,,all customers
+2023,Kentucky,12.651513226158192,2057705.0,full service
+2023,Kentucky,12.651513226158192,,all customers
+2023,United States,15.381397015155008,120924550.0,full service
+2023,United States,16.0102801437547,,all customers
+2024,Duke Energy Ohio,15.001767005353324,294084.0,full service
+2024,Duke Energy Kentucky,13.443158522506847,139405.0,full service
+2024,AEP Ohio (Ohio Power Co),19.329142771634945,550768.0,full service
+2024,Ohio,16.48442196283415,2157510.0,full service
+2024,Ohio,15.98515312771661,,all customers
+2024,Kentucky,12.785957629137089,2077215.0,full service
+2024,Kentucky,12.785957629137089,,all customers
+2024,United States,15.734644094526631,121366708.0,full service
+2024,United States,16.469516798126936,,all customers
+2025,Duke Energy Ohio,16.826747961301415,277897.0,full service
+2025,Duke Energy Kentucky,13.859328345583517,140950.0,full service
+2025,AEP Ohio (Ohio Power Co),18.97240611904431,537711.0,full service
+2025,Ohio,16.821397444385862,2160398.0,full service
+2025,Ohio,16.90289627094304,,all customers
+2025,Kentucky,13.134241300248462,2088933.0,full service
+2025,Kentucky,13.134241300248462,,all customers
+2025,United States,16.498027855890673,123070434.0,full service
+2025,United States,17.234690958662075,,all customers

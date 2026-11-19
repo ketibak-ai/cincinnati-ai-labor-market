@@ -1,0 +1,13 @@
+system,use,patient_facing,stage,grade,source
+Bon Secours Mercy Health,"Ambient documentation of visits, physicians first, now nurses (Dragon Copilot)",True,in use,2,https://www.beckershospitalreview.com/innovation/bon-secours-mercy-healths-next-digital-ventures-move.html
+Bon Secours Mercy Health,"'Catherine' AI digital assistant for orthopedic patients, Cincinnati (Dec 2024)",True,in use,1,https://admin.mercy.com/news-events/news/cincinnati/2024/mercy-health-cincinnati-first-to-launch-ai-powered-digital-assistant
+The Christ Hospital Health Network,Epic AI lung-nodule detection; sixfold more nodules tracked,True,in use,2,https://www.beckershospitalreview.com/healthcare-information-technology/ai/lets-make-our-physicians-superhuman-how-christ-hospital-uses-ai-in-epic/
+The Christ Hospital Health Network,AI-drafted replies to patient messages (Epic and Microsoft),True,pilot,3,https://news.yahoo.com/cincinnati-hospitals-artificial-intelligence-chatgpt-030509336.html
+TriHealth,"Virtual nursing and AI cancer detection in hospital rooms (CIO interview, Aug 2026)",True,in use,2,https://local12.com/health/ai-is-moving-into-trihealth-hospital-rooms-how-the-technology-is-changing-patient-care-cincinnati-fall-cancer-cameras-terri-hanlon-bremer-imaging
+TriHealth,"Lung-nodule assessment with RevealDx, starting with a clinical study",True,study,1,https://www.trihealth.com/news/trihealth-advancement-lung-cancer-ai
+TriHealth,Enterprise AI workforce; move of Epic to Microsoft Azure (Apr 2026),False,infrastructure,1,https://www.trihealth.com/news/trihealth-invests-in-ai-workforce-to-drive-enterprise-wide-innovation
+Cincinnati Children's,"AI-enhanced ECGs, anxiety-screening models, imaging AI research centre",True,research,1,https://scienceblog.cincinnatichildrens.org/pediatric-ecg-may-find-new-uses-via-ai-enhancement/
+Cincinnati Children's,AI-first virtual care platform (vendor release),True,in use,3,https://www.prnewswire.com/news-releases/cincinnati-childrens-is-exceeding-patient-expectations-with-ai-first-thinkandor-302387685.html
+UC Health,"AI for detection and diagnosis (press report, tool not named)",True,unclear,3,https://news.yahoo.com/cincinnati-hospitals-artificial-intelligence-chatgpt-030509336.html
+UC Health,Laudio platform for frontline managers,False,in use,3,https://hitconsultant.net/?p=84626
+St. Elizabeth Healthcare,"AI for detection and diagnosis (press report, tool not named)",True,unclear,3,https://news.yahoo.com/cincinnati-hospitals-artificial-intelligence-chatgpt-030509336.html
