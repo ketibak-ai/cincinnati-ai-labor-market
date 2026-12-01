@@ -29,7 +29,7 @@ Version 3.0 is kept private: it lives in the private repository
 and is not on the public site. Versions 1.0 and 2.1 stay public in
 [ketibak-ai/cincinnati-ai-labor-market](https://github.com/ketibak-ai/cincinnati-ai-labor-market).
 
-- Report: [editable doc](https://claude.ai/artifact/6tzYe8PZnLbseV7EQLZDyp) · [`REPORT_3.0.md`](REPORT_3.0.md)
+- Report: [editable doc](https://claude.ai/artifact/6tzYe8PZnLbseV7EQLZDyp) · [private web page](https://claude.ai/artifact/TPrn6qStJsFGERHr5UyN1K), built by `scripts/build_page_3_0.py` · [`REPORT_3.0.md`](REPORT_3.0.md)
 - Presentation, with speaker notes: [slides](https://claude.ai/artifact/P6ECXvUQJaeJj8tjCQuGWL) · PowerPoint [`output/AI_and_Greater_Cincinnati_3.0.pptx`](output/AI_and_Greater_Cincinnati_3.0.pptx), built by `scripts/make_deck_3_0.js`
 - Pre-registration of the six new domains (H17–H22), with amendments: [`PREREGISTRATION_3.0.md`](PREREGISTRATION_3.0.md)
 - New scripts: `fetch_pums_demog.py`, `analyze_who_exposed.py`, `analyze_electricity.py`, `analyze_access.py`, `build_institutions_register.py`, `make_figures_3_0.py`

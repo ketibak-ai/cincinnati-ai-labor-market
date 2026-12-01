@@ -171,7 +171,7 @@ Most of the pipeline is mechanical. Judgment enters in four places, each recorde
 |---|---|---|---|
 | 1.0 | tag `v1.0` | `/v1.0/` on the live site | doc and slides published Nov 2026 |
 | 2.1 | `main` (and branch `v2.1`) | the live site's front page | doc and slides published Nov 2026 |
-| 3.0 | local branch `v3.0`; `main` of the private repository `ai-and-greater-cincinnati-3.0` | not on the site (kept private) | private doc and slides; `output/AI_and_Greater_Cincinnati_3.0.pptx` |
+| 3.0 | local branch `v3.0`; `main` of the private repository `ai-and-greater-cincinnati-3.0` | not on the public site; a private web page built by `scripts/build_page_3_0.py` | private doc and slides; `output/AI_and_Greater_Cincinnati_3.0.pptx` |
 
 Switch between them in VS Code with the branch name at the bottom-left of the window.
 
@@ -191,4 +191,5 @@ python scripts/build_institutions_register.py   # H20–H22
 python tests/test_study_3_0.py              # must print "11 of 11 passed"
 python scripts/make_figures_3_0.py          # charts → docs/figures/fig11–fig14
 node scripts/make_deck_3_0.js               # PowerPoint → output/ (needs the pptxgenjs package)
+python scripts/build_page_3_0.py            # private web page → output/page_3_0/ (publish to its claude.ai page)
 ```
