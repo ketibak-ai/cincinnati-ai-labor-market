@@ -1,8 +1,11 @@
 """Build the private version 3.0 web page from REPORT_3.0.md.
 
-Output: output/page_3_0/index.html and output/page_3_0/figures/*.png (git-ignored; rebuild with
-this script). The page is published as a private claude.ai artifact:
-https://claude.ai/artifact/TPrn6qStJsFGERHr5UyN1K
+Two outputs from the same report:
+  python scripts/build_page_3_0.py            -> output/page_3_0/ (git-ignored), the claude.ai page
+                                                 https://claude.ai/artifact/TPrn6qStJsFGERHr5UyN1K
+  python scripts/build_page_3_0.py --public   -> docs/index.html, the front page of the public site
+                                                 https://ketibak-ai.github.io/cincinnati-ai-labor-market/
+                                                 (charts are already in docs/figures/)
 The summary board at the top (BOARD below) is written by hand from the report's key findings:
 update it if a headline figure changes.
 
@@ -12,10 +15,12 @@ import html
 import os
 import re
 import shutil
+import sys
 
 REPO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-OUT = os.path.join(REPO_DIR, "output", "page_3_0")
-REPO = "https://github.com/ketibak-ai/ai-and-greater-cincinnati-3.0"
+PUBLIC = "--public" in sys.argv
+OUT = os.path.join(REPO_DIR, "docs") if PUBLIC else os.path.join(REPO_DIR, "output", "page_3_0")
+REPO = "https://github.com/ketibak-ai/cincinnati-ai-labor-market"
 os.makedirs(OUT + "/figures", exist_ok=True)
 
 
@@ -91,7 +96,8 @@ md = open(os.path.join(REPO_DIR, "REPORT_3.0.md"), encoding="utf-8").read()
 body_md = md.split("## Key findings", 1)[1]
 body, toc = convert("## Key findings" + body_md)
 for f in re.findall(r'src="figures/([^"]+)"', body):
-    shutil.copyfile(os.path.join(REPO_DIR, "docs", "figures", f), os.path.join(OUT, "figures", f))
+    if not PUBLIC:
+        shutil.copyfile(os.path.join(REPO_DIR, "docs", "figures", f), os.path.join(OUT, "figures", f))
 
 BOARD = [
     ("Work", [("No change", "in young people's share of hires in AI-exposed industries; most peer metros fell"),
@@ -108,7 +114,8 @@ BOARD = [
                       ("3 of 6", "hospital systems using AI with patients, on their own record")]),
 ]
 board = "".join('<div class="col"><h3>%s</h3>%s</div>' % (h, "".join('<div class="fig1"><p class="big">%s</p><p class="lab">%s</p></div>' % (b, l) for b, l in rows)) for h, rows in BOARD)
-nav = "".join('<a href="#%s">%s</a>' % (s, html.escape(t)) for s, t in toc)
+ARCH = "archive.html" if PUBLIC else "https://ketibak-ai.github.io/cincinnati-ai-labor-market/archive.html"
+nav = "".join('<a href="#%s">%s</a>' % (s, html.escape(t)) for s, t in toc) + '<a href="%s">All versions</a>' % ARCH
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -169,7 +176,7 @@ footer p{margin:0 0 8px}
 </style></head><body>
 <header class="hero band"><div class="in">
 <h1>AI and Greater Cincinnati: Work, Institutions and Daily Life</h1>
-<p class="by">Keti Bakiri &middot; Draft work &middot; 19 November 2026 &middot; Private</p>
+<p class="by">Keti Bakiri &middot; Draft work &middot; 19 November 2026</p>
 <p class="lead">So far, AI shows up in Greater Cincinnati less in who gets hired than in what its institutions decide and what its households pay.</p>
 <div class="board">%(board)s</div>
 <p class="note">The 15-county metro, compared with the 19 peer metros the Cincinnati Regional Chamber uses. Every test was registered before its data were seen.</p>
@@ -180,9 +187,9 @@ footer p{margin:0 0 8px}
 </main>
 <footer class="band"><div class="in">
 <p>Keti Bakiri &middot; Draft work. An independent study with no affiliation with any research institution.</p>
-<p>Code, data and tests: <a href="%(repo)s">private repository</a>. Earlier public versions 1.0 and 2.1: <a href="https://ketibak-ai.github.io/cincinnati-ai-labor-market/">public site</a>.</p>
+<p>Code, data and tests: <a href="%(repo)s">github.com/ketibak-ai/cincinnati-ai-labor-market</a>. Earlier versions: <a href="%(arch)s">all versions</a>.</p>
 </div></footer>
 </body></html>
 """
-open(OUT + "/index.html", "w", encoding="utf-8").write(PAGE.replace("%(board)s", board).replace("%(nav)s", nav).replace("%(repo)s", REPO).replace("%(body)s", body))
+open(OUT + "/index.html", "w", encoding="utf-8").write(PAGE.replace("%(board)s", board).replace("%(nav)s", nav).replace("%(repo)s", REPO).replace("%(arch)s", ARCH).replace("%(body)s", body))
 print("sections:", [t for _, t in toc]); print("figures:", sorted(os.listdir(OUT + "/figures"))); print("bytes:", os.path.getsize(OUT + "/index.html"))
