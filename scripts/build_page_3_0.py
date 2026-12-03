@@ -121,61 +121,64 @@ PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI and Greater Cincinnati</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a regional policy report, read and cited
-   IDEA the printed briefing a metro research office hands to its board
-   PICTURE a four-column board of the twelve headline figures on the river-teal band
-   COLOUR white ground, ink #1b2a30, Ohio-river teal #0b3c49 band, copper #c25a1f for figures
-   TYPE Source Serif 4 display + Inter text
-   LAYOUT laptop: title and conclusion across the band, board of four columns beneath; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#1b2a30,#e6eef0);--ink2:light-dark(#52616a,#a9bcc2);--line:light-dark(#d9e2e5,#28363b);--tint:light-dark(#eef3f4,#16201f);--river:#0b3c49;--cu:light-dark(#c25a1f,#ef9a62);--link:light-dark(#0e7389,#6cc4d6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   IDEA a research organization's long-form report page: plain, confident, teal-accented
+   PICTURE the board of twelve headline figures under the title
+   COLOUR white and pale-teal grounds, charcoal ink #2a2e30, teal #0aa9bf / #2ebdd1, deep teal #20727e for figures, charcoal footer
+   TYPE Mulish 800-900 headings + Figtree text (free stand-ins for Museo Sans and Proxima Nova)
+   LAYOUT laptop: title and conclusion on a pale-teal band, four-column board beneath; phone: one column */
+:root{color-scheme:light;--bg:#ffffff;--ink:#2a2e30;--ink2:#5b6366;--line:#e4e8e9;--pale:#eef8f9;--mist:#f1f1f1;--teal:#0aa9bf;--bright:#2ebdd1;--deep:#20727e;--soft:#b1e1e4;--link:#0a8fa3;--foot:#2a2e30}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--link)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Figtree,'Helvetica Neue',Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
 .band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
-.hero{background:var(--river);color:#eef4f5}
+.hero{background:var(--pale);border-bottom:1px solid var(--soft)}
 .hero .in{max-width:1240px;margin:0 auto}
-.hero h1{font:700 clamp(32px,4.6vw,50px)/1.05 'Source Serif 4',Georgia,serif;letter-spacing:-.02em;margin:0 0 14px;max-width:900px;text-wrap:balance}
-.by{margin:0 0 18px;color:#bcd2d7;font-size:15px}
-.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.45;max-width:780px;margin:0 0 30px}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#245866;border:2px solid #245866;border-radius:10px;overflow:hidden}
-.col{background:#0f4654;padding:18px 20px 8px}
-.col h3{font:700 19px/1.2 'Source Serif 4',Georgia,serif;margin:0 0 6px;color:#fff}
-.fig1{padding:12px 0;border-top:1px solid #2b6170}
+.hero h1{font:800 clamp(34px,4.8vw,52px)/1.08 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin:0 0 14px;max-width:960px;text-wrap:balance}
+.hero h1 span{color:var(--teal);font-weight:900}
+.by{margin:0 0 18px;color:var(--ink2);font-size:15px}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:780px;margin:0 0 30px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.col{background:#fff;border:1px solid var(--soft);border-radius:6px;padding:18px 20px 8px}
+.col h3{font:800 18px/1.2 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px;color:var(--ink);padding-bottom:8px;border-bottom:3px solid var(--bright)}
+.fig1{padding:12px 0;border-top:1px solid var(--line)}
 .fig1:first-of-type{border-top:0}
-.big{font:700 clamp(26px,2.6vw,34px)/1.05 'Source Serif 4',Georgia,serif;margin:0 0 4px;color:#ffb37f;white-space:nowrap}
-.lab{margin:0;font-size:14px;line-height:1.4;color:#d7e5e8}
-.note{margin:14px 0 0;font-size:13px;color:#a9c4ca}
-.nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
-.nav a{flex:none;font-size:14px;color:var(--ink2);text-decoration:none;padding:10px 10px;border-radius:6px;min-height:44px;display:flex;align-items:center}
-.nav a:hover,.nav a:focus-visible{background:var(--tint);color:var(--ink);outline:none}
+.big{font:900 clamp(26px,2.6vw,34px)/1.05 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 4px;color:var(--deep);white-space:nowrap}
+.lab{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.note{margin:16px 0 0;font-size:14px;color:var(--ink2)}
+.nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;font:600 14px/1.2 Figtree,'Helvetica Neue',Arial,sans-serif;color:var(--ink);padding:10px;border-radius:4px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--teal);text-decoration:none;outline:none;background:var(--pale)}
 main{max-width:880px;margin:0 auto;padding:12px max(4vw,16px) 64px}
-h2{font:700 clamp(26px,3vw,34px)/1.12 'Source Serif 4',Georgia,serif;letter-spacing:-.015em;margin:56px 0 14px;text-wrap:balance}
-h3{font:700 21px/1.25 'Source Serif 4',Georgia,serif;margin:32px 0 8px}
+h2{font:800 clamp(26px,3vw,32px)/1.15 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:56px 0 14px;text-wrap:balance}
+h3{font:800 21px/1.3 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:32px 0 8px}
 p,li{max-width:70ch}
-.kicker{margin:26px 0 4px;font:700 13px/1.3 Inter,sans-serif;color:var(--cu)}
+.kicker{margin:26px 0 4px;font:800 13px/1.3 Mulish,sans-serif;color:var(--deep);text-transform:none}
 ol,ul{padding-left:1.4em}li{margin:0 0 10px}
-code{font-size:.9em;background:var(--tint);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+li::marker{color:var(--teal);font-weight:700}
+code{font-size:.88em;background:var(--mist);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
 .tw{overflow-x:auto;margin:18px 0 22px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
-td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;font-weight:700;background:var(--pale);border-bottom:2px solid var(--teal);padding:10px 10px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-figure{margin:22px 0 26px;background:#fcfcfb;border:1px solid var(--line);border-radius:10px;padding:10px}
+figure{margin:22px 0 26px;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fff}
 figure img{display:block;width:100%;height:auto}
-footer{background:var(--tint);border-top:1px solid var(--line)}
-footer .in{max-width:880px;margin:0 auto;font-size:14px;color:var(--ink2)}
+footer{background:var(--foot);color:#aaaaaa}
+footer .in{max-width:880px;margin:0 auto;font-size:15px}
 footer p{margin:0 0 8px}
+footer a{color:var(--bright)}
 @media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 6px 6px 0}}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}body{font-size:17px}table{font-size:14px}th,td{padding:6px 6px 6px 0}}
 @media(prefers-reduced-motion:no-preference){.col{animation:up .5s ease-out both}.col:nth-child(2){animation-delay:.08s}.col:nth-child(3){animation-delay:.16s}.col:nth-child(4){animation-delay:.24s}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
 </style></head><body>
 <header class="hero band"><div class="in">
-<h1>AI and Greater Cincinnati: Work, Institutions and Daily Life</h1>
+<h1>AI and Greater Cincinnati: <span>Work, Institutions and Daily Life</span></h1>
 <p class="by">Keti Bakiri &middot; Draft work &middot; 19 November 2026</p>
 <p class="lead">So far, AI shows up in Greater Cincinnati less in who gets hired than in what its institutions decide and what its households pay.</p>
 <div class="board">%(board)s</div>
