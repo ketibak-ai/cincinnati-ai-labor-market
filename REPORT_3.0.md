@@ -1,6 +1,7 @@
-# AI and Greater Cincinnati: Work, Institutions and Daily Life
+# AI and Greater Cincinnati:
+# Work, Institutions and Daily Life
 
-**Keti Bakiri** · Draft work, 19 November 2026
+**Keti Bakiri** · Draft work, November 2026
 
 *An independent study of the 15-county Greater Cincinnati metro (Ohio, Kentucky and Indiana).
 It follows the format of a metropolitan policy report and has no affiliation with any research

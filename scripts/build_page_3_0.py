@@ -95,6 +95,20 @@ def convert(md):
 md = open(os.path.join(REPO_DIR, "REPORT_3.0.md"), encoding="utf-8").read()
 body_md = md.split("## Key findings", 1)[1]
 body, toc = convert("## Key findings" + body_md)
+
+# Title and byline come from the top of REPORT_3.0.md: every "# " line before the first "## " is a
+# line of the title (the first in ink, any later ones in teal, each on its own line); the first
+# line starting with "**" is the byline.
+head = md.split("\n## ", 1)[0].split("\n")
+TITLE_LINES = [l[2:].strip() for l in head if l.startswith("# ")]
+by_line = next((l for l in head if l.startswith("**")), "")
+BYLINE = inline(re.sub(r",\s*", " · ", re.sub(r"\*\*", "", by_line).strip()))
+if len(TITLE_LINES) > 1:
+    TITLE = html.escape(TITLE_LINES[0]) + "<br><span>" + "<br>".join(html.escape(t) for t in TITLE_LINES[1:]) + "</span>"
+else:
+    t = TITLE_LINES[0] if TITLE_LINES else "AI and Greater Cincinnati"
+    a, _, b = t.partition(": ")
+    TITLE = html.escape(a) + (": <span>" + html.escape(b) + "</span>" if b else "")
 for f in re.findall(r'src="figures/([^"]+)"', body):
     if not PUBLIC:
         shutil.copyfile(os.path.join(REPO_DIR, "docs", "figures", f), os.path.join(OUT, "figures", f))
@@ -178,8 +192,8 @@ footer a{color:var(--bright)}
 @media(prefers-reduced-motion:no-preference){.col{animation:up .5s ease-out both}.col:nth-child(2){animation-delay:.08s}.col:nth-child(3){animation-delay:.16s}.col:nth-child(4){animation-delay:.24s}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
 </style></head><body>
 <header class="hero band"><div class="in">
-<h1>AI and Greater Cincinnati: <span>Work, Institutions and Daily Life</span></h1>
-<p class="by">Keti Bakiri &middot; Draft work &middot; 19 November 2026</p>
+<h1>%(title)s</h1>
+<p class="by">%(byline)s</p>
 <p class="lead">So far, AI shows up in Greater Cincinnati less in who gets hired than in what its institutions decide and what its households pay.</p>
 <div class="board">%(board)s</div>
 <p class="note">The 15-county metro, compared with the 19 peer metros the Cincinnati Regional Chamber uses. Every test was registered before its data were seen.</p>
@@ -194,5 +208,5 @@ footer a{color:var(--bright)}
 </div></footer>
 </body></html>
 """
-open(OUT + "/index.html", "w", encoding="utf-8").write(PAGE.replace("%(board)s", board).replace("%(nav)s", nav).replace("%(repo)s", REPO).replace("%(arch)s", ARCH).replace("%(body)s", body))
+open(OUT + "/index.html", "w", encoding="utf-8").write(PAGE.replace("%(board)s", board).replace("%(nav)s", nav).replace("%(repo)s", REPO).replace("%(arch)s", ARCH).replace("%(title)s", TITLE).replace("%(byline)s", BYLINE).replace("%(body)s", body))
 print("sections:", [t for _, t in toc]); print("figures:", sorted(os.listdir(OUT + "/figures"))); print("bytes:", os.path.getsize(OUT + "/index.html"))
