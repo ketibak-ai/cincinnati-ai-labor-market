@@ -342,8 +342,8 @@ public "grade" of the City's AI readiness was an on-the-spot verbal answer to a 
 member's question, with no method — does not need a name. Describe the role ("the task force's
 chair, presenting to the committee"), link the City's own recording with a timestamp, drop the
 "the person grading the city was the person asking it for at least $200,000" construction, fix
-the budget statement (C2), and offer a right of reply before publication. Sending the request is
-an outward action, so it waits for your approval; the draft is below. Two further cautions: the
+the budget statement (C2), and offer a right of reply before publication. A request for comment was drafted but never sent,
+and the draft has been removed from this memo. Two further cautions: the
 meeting captions are garbled exactly at the grade ("B MINUS. D OR B? >> D."), with the council
 member then restating "a D minus", so someone should check the audio before the grade is quoted;
 and the $200,000 history needs one more record (the earlier allocation the council member
@@ -357,32 +357,6 @@ mentions).
 > Council Meeting Videos page, https://www.cincinnati-oh.gov/council/council-meeting-videos/.
 > Secondary: Noah Jones, "Cincinnati given low score for AI preparedness, but city could still
 > catch up", *CityBeat*, 5 May 2026.
-
-**Draft request for comment (not sent):**
-> Subject: Request for comment — Cincinnati AI Labor Market 2.0
->
-> Dear Mr. Richardson,
->
-> I am preparing version 2.0 of an independent research study, *Cincinnati AI Labor Market*,
-> on how AI is affecting the regional economy and workforce. Version 1.0 (November 2026)
-> referred to your 4 May 2026 presentation to the City's Economic and Cultural Opportunity
-> Committee. I want to make sure 2.0 describes it accurately and to give you the chance to
-> respond.
->
-> The draft would say, citing the City's video recording: (1) that you presented as chair of
-> the City's regional AI task force; (2) that, asked by Councilmember Walsh to grade the City
-> from A to F on its willingness to embrace AI, you gave a grade reported as D-minus, and that
-> the grade was an informal assessment rather than the result of an index or survey; and
-> (3) that the presentation sought at least $200,000 in City funding for the task force's work
-> and a proposed AI training lab.
->
-> Is any of this inaccurate or incomplete? In particular: what grade did you give, what did
-> you mean it to measure, and what City funding has the task force or Disruption Now received
-> to date, and for what? Any response you send by [date] will be reflected in the report, and
-> I can include a short statement from you if you wish.
->
-> Thank you,
-> Keti Bakiri
 
 ### 9.4 Newer AEI release or projections round?
 

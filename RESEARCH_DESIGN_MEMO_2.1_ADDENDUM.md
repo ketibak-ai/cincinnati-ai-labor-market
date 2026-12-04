@@ -192,31 +192,7 @@ study criticizes in others, and the reviewer made that point about 1.0.
 
 **8. Ask organizers for their figures?** Recommendation: yes, after the public record is
 collected, with one identical request to every organizer in all seven metros so the answers
-are comparable. It needs your approval to send. Draft:
-
-> Subject: Request for information — independent study of AI in Greater Cincinnati
->
-> Hello,
->
-> I am preparing an independent research study, *Cincinnati AI Labor Market 2.1*, on how AI
-> is affecting the regional economy and workforce. One part compares public AI community
-> activity across seven metro areas. I am sending the same four questions to every organizer
-> so the answers can be compared.
->
-> 1. How many meetings or events did your group hold in each of the last three years
->    (December to November)?
-> 2. How many members or subscribers do you have today, and how do you count them?
-> 3. What is typical attendance at a regular meeting, and how do you record it?
-> 4. Roughly what share of attendees come from employers, and what share are students or
->    job-seekers?
->
-> Anything you send will be labelled as reported by your organization. The study names
-> organizations, not individual attendees. If you would rather not answer, that is fine, and
-> the study will say only that no figure was available. A reply by [date] would be reflected
-> in the report.
->
-> Thank you,
-> Keti Bakiri
+are comparable. A request was drafted but never sent, and the draft has been removed from this memo.
 
 **9. Private platforms as sources.** The study has used government data wherever possible.
 This lens cannot: Google Trends, Eventbrite, Luma, Meetup and organizers' own pages are all
