@@ -101,7 +101,7 @@ s.addNotes("This study asks how AI is affecting Greater Cincinnati: not just job
 
 // ---------- 2. The answer in one slide ----------
 s = slide("Content", "Opening");
-title(s, "AI is arriving in Greater Cincinnati through institutions and bills faster than through jobs");
+title(s, "No measurable AI effect on work here yet; the clearer changes are outside the labor market");
 const cols = [
   ["Work", HEX.copper, ["No sign that AI narrowed the entry door to exposed jobs here", "Young people's hiring fell everywhere, not only where AI is", "Exposed jobs are held mostly by women, graduates and the best-paid"]],
   ["Firms", HEX.teal, ["Assistants in production at 8 large employers; agents at 1", "AI use in the three states near the national 24%", "Builds less AI than it trains for: 16th of 20 on patents"]],
@@ -115,7 +115,7 @@ cols.forEach(([h, c, items], i) => {
   txt(s, h, { x: x + 0.75, y: 1.95, w: 1.9, h: 0.45, fontSize: 20, bold: true, color: K.text2, fontFace: "Cambria", valign: "middle" });
   bullets(s, items, { x: x + 0.25, y: 2.65, w: 2.4, h: 3.5, fontSize: 14 });
 });
-s.addNotes("The one-sentence answer: so far AI shows up in Greater Cincinnati less in who gets hired than in what institutions decide and what households pay. On work, the test designed to catch AI reducing entry-level hiring finds nothing here, though hiring of young people did fall across the board. On firms, assistants are common and agents mostly announced. In daily life, household electricity prices in Duke Energy Ohio's territory rose twice as fast as the state's, without this study attributing that to data centers. Institutions are moving unevenly: schools because Ohio required it, courts on their own, general governments not yet on the record.");
+s.addNotes("The answer in brief: this research looks into whether AI is measurably changing work in Greater Cincinnati, and so far it is not. Hiring of young workers into AI-exposed industries has held up here while it fell behind in most peers, and no employer attributes job cuts to AI. The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, no published AI rules yet in city and county governments, and AI in hospital care. On work, the test designed to catch AI reducing entry-level hiring finds nothing here, though hiring of young people did fall across the board. On firms, assistants are common and agents mostly announced. In daily life, household electricity prices in Duke Energy Ohio's territory rose twice as fast as the state's, without this study attributing that to data centers. Institutions are moving unevenly: schools because Ohio required it, courts on their own, general governments not yet on the record.");
 
 // ---------- Section: Economy (carried forward from 2.1) ----------
 s = slide("Section dark", "Economy");
