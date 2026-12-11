@@ -103,6 +103,9 @@ head = md.split("\n## ", 1)[0].split("\n")
 TITLE_LINES = [l[2:].strip() for l in head if l.startswith("# ")]
 by_line = next((l for l in head if l.startswith("**")), "")
 BYLINE = inline(re.sub(r",\s*", " · ", re.sub(r"\*\*", "", by_line).strip()))
+# The opening paragraph: the first plain paragraph after the byline (not italic, not a heading).
+LEAD = inline(next(p.strip().replace("\n", " ") for p in "\n".join(head).split("\n\n")
+                   if p.strip() and not p.strip().startswith(("#", "**", "*", "---"))))
 if len(TITLE_LINES) > 1:
     TITLE = html.escape(TITLE_LINES[0]) + "<br><span>" + "<br>".join(html.escape(t) for t in TITLE_LINES[1:]) + "</span>"
 else:
@@ -195,7 +198,7 @@ footer a{color:var(--bright)}
 <header class="hero band"><div class="in">
 <h1>%(title)s</h1>
 <p class="by">%(byline)s</p>
-<p class="lead">So far, AI shows up in Greater Cincinnati less in who gets hired than in what its institutions decide and what its households pay.</p>
+<p class="lead">%(lead)s</p>
 <div class="board">%(board)s</div>
 <p class="note">The 15-county metro, compared with the 19 peer metros the Cincinnati Regional Chamber uses. Every test was registered before its data were seen.</p>
 </div></header>
@@ -209,5 +212,5 @@ footer a{color:var(--bright)}
 </div></footer>
 </body></html>
 """
-open(OUT + "/index.html", "w", encoding="utf-8").write(PAGE.replace("%(board)s", board).replace("%(nav)s", nav).replace("%(repo)s", REPO).replace("%(arch)s", ARCH).replace("%(title)s", TITLE).replace("%(byline)s", BYLINE).replace("%(body)s", body))
+open(OUT + "/index.html", "w", encoding="utf-8").write(PAGE.replace("%(board)s", board).replace("%(nav)s", nav).replace("%(repo)s", REPO).replace("%(arch)s", ARCH).replace("%(title)s", TITLE).replace("%(byline)s", BYLINE).replace("%(lead)s", LEAD).replace("%(body)s", body))
 print("sections:", [t for _, t in toc]); print("figures:", sorted(os.listdir(OUT + "/figures"))); print("bytes:", os.path.getsize(OUT + "/index.html"))

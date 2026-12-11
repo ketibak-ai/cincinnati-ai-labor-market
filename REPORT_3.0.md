@@ -3,6 +3,8 @@
 
 **Keti Bakiri** · Draft work, November 2026
 
+This research looks into whether AI is measurably changing work in Greater Cincinnati. What we observe is that hiring of young workers into AI-exposed industries has held up here while it fell behind in most peers, and that no employer attributes job cuts to AI. The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, no published AI rules yet in city and county governments, and AI in hospital care.
+
 *An independent study of the 15-county Greater Cincinnati metro (Ohio, Kentucky and Indiana).
 It follows the format of a metropolitan policy report and has no affiliation with any research
 institution. Every test was registered before its data were seen (`PREREGISTRATION.md`,
