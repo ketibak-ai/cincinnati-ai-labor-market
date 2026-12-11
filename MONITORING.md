@@ -1,4 +1,4 @@
-# Monitoring sheet: Cincinnati AI Labor Market 2.1
+# Monitoring sheet: Cincinnati AI Labor Market 2.1 and 3.0
 
 One page. These are the indicators that will show whether the bull case or the bear case in
 the report's outlook is happening. Values are as of mid-November 2026.
@@ -19,8 +19,11 @@ the report's outlook is happening. Values are as of mid-November 2026.
 | 12 | Data-center industry jobs, published metro counties | 1,977 (2025) | — | Up by 1,000 on 2022 (1,576) | BLS QCEW | `fetch_qcew_counties.py <year> p1` and the block in the report's methods | Yearly |
 | 13 | Total jobs, two-year change, rank among 20 | +0.7%; 10th | Bottom quarter | Top half | BLS CES | `fetch_ces_peers.py`, `analyze_h9.py` | Yearly |
 | 14 | Labor force | Up in ACS to 2025; down in monthly series since Sept 2025 | 2026 ACS confirms a fall | 2026 ACS shows no fall | ACS; LAUS benchmark | `analyze_h9.py` with the 2026 file | March and September 2027 |
+| 15 | Duke Energy Ohio full-service residential price, two-year change, against Ohio | +14.3% vs Ohio +6.1% (2023–25) | Keeps outpacing Ohio's | Rises no faster than Ohio's | EIA Form 861 and 861M | `analyze_electricity.py` with the new EIA files | Monthly (861M); yearly (861) |
+| 16 | Ohio data-center law and the new administration | Exemptions frozen; HB 646 stalled; no vote by 30 Nov 2026 | Exemptions restored without cost or job conditions | Conditions on costs and jobs enacted with predictable rules | Ohio Legislature; governor's office; Statehouse News Bureau | Add a dated row to `data/v3_external_sources.csv` and edit the report's policy list | At each session; from January 2027 |
+| 17 | Published staff AI policies: City of Cincinnati and the seven largest counties | None found (19 Nov 2026) | Still none found a year on | City and Hamilton County publish one | Governments' own sites | Re-run the two searches per body; update `data/h21_public_institutions_ai.csv` via `build_institutions_register.py` | Mid-2027 |
 
-After any update, run `python tests/test_study_2_1.py`. A failing test means a published number
+After any update, run all three suites: `python tests/test_study.py`, `python tests/test_study_2_1.py` and `python tests/test_study_3_0.py`. A failing test means a published number
 has moved: change the report first, then the test.
 
 **Four pieces to add when time allows:** state layoff notices coded by stated reason; hosts and

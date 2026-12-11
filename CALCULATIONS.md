@@ -708,3 +708,21 @@ rate for 2.2% and government for 10.9%; a suppressed cell is never estimated.
 | L1 0.36 per 100,000 | 5 events / 1,378,472 residents aged 18–64 | `collect_l1_platform_listings.py` |
 | Postings 7.8 per 100,000 | (94 + 13) / 1,378,472 | `analyze_awareness.py` |
 | Spearman 0.54 | rank correlation of L1 with postings per adult, 20 metros; p from 20,000 permutations | `analyze_awareness.py` |
+
+---
+
+# Version 3.0: figures added when 2.1 and 1.0 material was restored
+
+The data vintages for 3.0 are tabulated in `REPORT_3.0.md`, section 12. The new figures:
+
+| Figure | Calculation | File |
+|---|---|---|
+| Chance range about 0.23 log points wide | mean of (90th − 10th percentile) of the 1,000-draw permutation distribution across the four measures: 0.244, 0.225, 0.232, 0.229 | `h1_ddd.csv` (HirN, A03, tercile, Cincinnati) |
+| Cincinnati at the 36th to 56th percentile of chance | `perm_pctile` across the four measures: 45.0, 50.0, 56.2, 35.9 | `h1_ddd.csv` |
+| Reliably flags only a fall of more than about 11% | half the chance range, about 0.12 log points; 1 − exp(−0.12) ≈ 0.11 | derived |
+| Peers negative in 68%, 90%, 77%, 100% | count of the 31 other metros with DDD < 0 on each measure ÷ 31 | `h1_ddd.csv` |
+| Peers at or beyond −0.05 in 10, 18, 16, 30 | count of the 31 with DDD ≤ −0.05 | `h1_ddd.csv` |
+| Survey-based standard errors 0.14 to 0.15 | ACS replicate-weight standard errors for Cincinnati, four measures: 0.152, 0.140, 0.150, 0.136 | `h2b_acs.csv` |
+| Timing chart | yearly gap against 2018–19 for Cincinnati (four measures) and the median of the Chamber's peers (language-model measure); 2020 omitted | `h1_event_time.csv`, `peer_sets.csv` → `make_figures_3_0.py` |
+| External figures (OhioX, YouGov, JobsOhio, ballot results, policy) | read from the source, not computed; each row carries its URL, source type and the exact report text | `v3_external_sources.csv` |
+

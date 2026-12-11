@@ -29,7 +29,8 @@ centers, digital access, schools, local government, courts and hospitals, in one
 - Presentation, with speaker notes: [slides](https://claude.ai/artifact/P6ECXvUQJaeJj8tjCQuGWL) · PowerPoint [`output/AI_and_Greater_Cincinnati_3.0.pptx`](output/AI_and_Greater_Cincinnati_3.0.pptx), built by `scripts/make_deck_3_0.js`
 - Pre-registration of the six new domains (H17–H22), with amendments: [`PREREGISTRATION_3.0.md`](PREREGISTRATION_3.0.md)
 - New scripts: `fetch_pums_demog.py`, `analyze_who_exposed.py`, `analyze_electricity.py`, `analyze_access.py`, `build_institutions_register.py`, `make_figures_3_0.py`
-- Checks: `python tests/test_study_3_0.py` (11 checks), run with the 2.1 and 1.0 suites (24 and 16)
+- Checks: `python tests/test_study_3_0.py` (18 checks: 11 for H17–H22 and 7 that recompute every figure carried forward from 2.1 and 1.0 and check `data/v3_external_sources.csv`), run with the 2.1 and 1.0 suites (24 and 16)
+- 11 December 2026: the report, page and deck now carry 2.1's comparative results, the outlook and 1.0's regional-institutions record in full, plus OhioX, Marketplace, The Economist/YouGov poll and the Klein, Smith and Azhar pieces; see `AUDIT.md`, Part 0
 
 ---
 

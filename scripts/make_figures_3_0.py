@@ -124,4 +124,40 @@ ax.set_xlabel("Households with a broadband subscription (%)"); style(ax); ax.gri
 finish(fig, "fig14_broadband_counties", "ACS 5-year 2020-2024, tables B28001 and B28002.",
        sub="Rural counties on the metro's edge trail the suburbs by up to 14 points.",
        title="The access gap inside the region is wider than the gap with other metros")
+
+# 15. Timing of the hiring test: Cincinnati's young-minus-experienced gap in exposed vs
+# less-exposed industries, each year against 2018-19, on all four exposure measures.
+# 2020 is drawn as a gap in the line: the test excludes 2020-21 and the 2020 series is incomplete.
+E = pd.read_csv(P("data", "h1_event_time.csv"))
+P1 = set(pd.read_csv(P("data", "peer_sets.csv")).query("p1 == True").CBSA)
+names = {"lm_aioe": "Language-model exposure", "eloundou": "GPT exposure", "aei": "Observed use", "ms": "AI applicability"}
+fig, ax = plt.subplots(figsize=(7.4, 4.6)); fig.subplots_adjust(left=0.1, right=0.74)
+ax.axvspan(2022.5, 2025.4, color=GRID, alpha=0.45, lw=0)
+ax.text(2022.6, -0.097, "After generative AI (2023-25)", fontsize=7.5, color=INK2, va="bottom")
+ax.axhline(0, color=INK2, lw=0.8)
+pm = (E[E.cbsa.isin(P1) & (E.measure == "lm_aioe") & (E.year != 2020)].groupby("year").gap_vs_pre.median())
+ax.plot(pm.index, pm.values, color=GREY, lw=1.4, ls="--")
+labels = []
+for m in ("eloundou", "aei", "ms", "lm_aioe"):
+    s = E[(E.cbsa == CIN) & (E.measure == m)].set_index("year").gap_vs_pre
+    col, lw = (BLUE, 2.2) if m == "lm_aioe" else ("#7d7c76", 1.1)
+    for seg in ([2018, 2019], [2021, 2022, 2023, 2024, 2025]):
+        ax.plot(seg, s.loc[seg].values, color=col, lw=lw, marker="o", ms=3.5 if m == "lm_aioe" else 2.5)
+    labels.append([s.loc[2025], names[m], col, m == "lm_aioe"])
+labels.append([pm.loc[2025], "Peer median,\nlanguage-model", INK2, False])
+labels.sort(key=lambda r: r[0])                      # spread end labels so none overlap
+for k in range(1, len(labels)):
+    labels[k][0] = max(labels[k][0], labels[k - 1][0] + 0.0085)
+for yv, txt, col, bold in labels:
+    ax.text(2025.15, yv, txt, fontsize=7.5, color=col, va="center", fontweight="bold" if bold else "normal")
+ax.set_ylim(-0.1, 0.065)
+ax.set_xticks([2018, 2019, 2021, 2022, 2023, 2024, 2025]); ax.set_xlim(2017.7, 2025.4)
+ax.set_ylabel("Gap against 2018-19 (log points)"); style(ax, "y")
+ax.set_title("Below zero = young workers losing ground in exposed industries", fontsize=8.5, color=INK2, loc="left")
+finish(fig, "fig15_hiring_timing", "Census LEHD Quarterly Workforce Indicators, private sector, new hires; "
+       "industries classified from national 2022 staffing patterns. 2020 omitted (excluded from the test; incomplete series). "
+       "Peer median: the Chamber's 19 peers.",
+       sub="Greater Cincinnati, new hires aged 22-24 against 35-54, in the most against the least AI-exposed third of industries, "
+           "each year compared with 2018-19.",
+       title="The gap was lowest before generative AI arrived, and positive on three of four measures by 2025")
 print("figures written")

@@ -117,6 +117,28 @@ cols.forEach(([h, c, items], i) => {
 });
 s.addNotes("The one-sentence answer: so far AI shows up in Greater Cincinnati less in who gets hired than in what institutions decide and what households pay. On work, the test designed to catch AI reducing entry-level hiring finds nothing here, though hiring of young people did fall across the board. On firms, assistants are common and agents mostly announced. In daily life, household electricity prices in Duke Energy Ohio's territory rose twice as fast as the state's, without this study attributing that to data centers. Institutions are moving unevenly: schools because Ohio required it, courts on their own, general governments not yet on the record.");
 
+// ---------- Section: Economy (carried forward from 2.1) ----------
+s = slide("Section dark", "Economy");
+title(s, "The regional economy");
+s.addText("Growth, projected openings and the labor force, against the peers", { placeholder: "body" });
+s.addNotes("Before AI, the economy it arrives into. Version 1.0 called the region's growth its real fragility. Tested against the Chamber's own peer metros, that does not hold.");
+
+s = slide("Content", "Economy");
+title(s, "Job growth is ordinary, not slow: the national rate, 10th of 20");
+const GP = csv("h9_growth_peers.csv").map((r) => ({ a: r.cbsa === "0" ? "United States" : r.area.split(",")[0].split("-")[0], v: +n(r.growth_pct).toFixed(1), c: r.cbsa }))
+  .sort((x, y) => y.v - x.v);
+s.addChart(pres.charts.BAR, [{ name: "Job growth, Sept 2024 to Sept 2026", labels: GP.map((r) => r.a), values: GP.map((r) => r.v) }],
+  Object.assign({ x: 0.6, y: 1.5, w: 7.7, h: 5.0, barDir: "bar", chartColors: GP.map((r) => (r.c === "17140" ? HEX.copper : r.c === "0" ? HEX.teal : HEX.grey)),
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0\"%\"", valAxisLabelFormatCode: "0\"%\"", showLegend: false, barGapWidthPct: 30,
+    catAxisOrientation: "maxMin", showTitle: true, title: "Total nonfarm employment, September 2024 to September 2026", titleFontSize: 12, titleColor: HEX.ink2 },
+    AX, { catAxisLabelFontSize: 9, catAxisLabelPos: "low", catAxisLabelFrequency: 1, dataLabelFontSize: 9 }));
+const PS = csv("h9_projection_growth_share.csv");
+stat(s, 8.7, 1.6, 4.0, "0.7%", "growth here and nationally; the peers' median was 0.2%, and seven lost jobs");
+bullets(s, ["\"98% of openings are replacements\" is the projection method: 96.6% nationally, 99.1% for Ohio, 96.3-101.3% in other Ohio metros",
+  "The labor force grew in 2024-25 (Census survey): population +10,400, older age mix -4,300, participation +17,300"], { x: 8.7, y: 3.6, w: 4.0, h: 2.8, fontSize: 13 });
+source(s, "BLS Current Employment Statistics, same month, not seasonally adjusted; Ohio, BLS and ODJFS projections; ACS 1-year. Peers: the Chamber's 19.");
+s.addNotes("Total employment rose 8,600, or 0.7 percent, in two years: the same as the nation, and 10th of 20 against the Chamber's own peers, whose median was 0.2 percent. The rule set in advance called growth slow only in the bottom quarter. The 98 percent replacement share of projected openings is a feature of how projections are made; it is 96.6 percent nationally. And the Census survey shows the labor force growing in 2024-25, with ageing a steady drag of about 4,000 workers a year. The fall in the monthly series is all after September 2025, in model-based figures due for revision in March 2027.");
+
 // ---------- Section: Work ----------
 s = slide("Section dark", "Work");
 title(s, "Work");
@@ -139,6 +161,16 @@ bullets(s, ["Hires aged 22-24 against 35-54", "Most exposed third of industries 
   "Every Cincinnati value is inside the range chance alone produces"], { x: 8.9, y: 2.25, w: 3.8, h: 3.8, fontSize: 15 });
 source(s, "Census Quarterly Workforce Indicators; triple difference with a permutation test. Peers: the Chamber's 19 peer metros.");
 s.addNotes("This is the test designed to catch the effect national research warns about: AI first showing up as fewer openings for young people in the jobs it can do. In Greater Cincinnati the change is close to zero on all four ways of measuring exposure, and inside what chance alone produces. In the typical peer metro it is negative on all four. So AI may be narrowing the entry door elsewhere; there is no sign of it here. This is the most direct labor-market test in the study.");
+
+s = slide("Content", "Work");
+title(s, "The result survives the interest-rate checks, but one metro's test is imprecise");
+s.addImage({ path: path.join(ROOT, "docs", "figures", "fig15_hiring_timing.png"), x: 0.6, y: 1.5, w: 7.4, h: 4.6 });
+bullets(s, ["Rates: without information, finance and real estate the result is unchanged (+0.02 to +0.05; -0.03 on one measure); rate-sensitive, low-exposure industries show no young-worker decline",
+  "Timing: the gap was lowest in 2021-22, before generative AI, and positive on three measures by 2025",
+  "Precision: chance alone spans about 0.23 log points, so one metro's test reliably flags only a fall of more than about 11%",
+  "Headcount version leans negative (-0.01 to -0.12): reported as mixed"], { x: 8.3, y: 1.6, w: 4.4, h: 4.8, fontSize: 13, paraSpaceAfter: 6 });
+source(s, "Census Quarterly Workforce Indicators; 1,000-draw permutation test; peers: the Chamber's 19.");
+s.addNotes("Three checks a skeptical economist would ask for. First, the 2022-23 rate rises hit finance and tech, the most exposed industries, just as generative AI arrived. Remove information, finance and real estate and the result does not change, and the rate-sensitive industries with little exposure show no young-worker decline. Second, timing: the gap was lowest before generative AI and had turned positive on three of four measures by 2025, while the peer median fell. Third, precision: chance alone spans about a quarter of a log point, so a single metro's test can reliably detect only a relative fall of more than about 11 percent. What supports 'no sign here' is the combination of estimates near zero on all four measures and a position near the favorable end of the peers on every one. The consistency of the peers' negative results shows a widespread pattern, but a national shock to young workers would look the same, so it does not prove AI caused it.");
 
 s = slide("Content", "Work");
 title(s, "Young people's hiring fell anyway, about as much where AI exposure is low");
@@ -165,6 +197,23 @@ bullets(s, ["Same pattern in every peer metro", "The Black-White gap is the smal
 source(s, "ACS 1-year microdata 2024, employed people 16+, 80 replicate weights; Felten, Raj and Seamans language-model exposure, top third.");
 s.addNotes("Using 2024 Census microdata, each worker's occupation is scored on language-model exposure. 38 percent of the region's workers with a scored occupation hold highly exposed jobs. Graduates are 22 points above that share, the best-paid fifth 19 points above, women 6 points above. Workers aged 16 to 24 and those without college are 17 to 18 points below. This is the same in every peer metro, and on a second measure based on observed use of an AI assistant. One Cincinnati-specific point: the gap between Black and White workers is the smallest of the 20 metros. The important caution: exposure is not harm. Treating exposure as risk would direct help to the people least in need of it.");
 
+s = slide("Content", "Work");
+title(s, "The region's exposure to AI is average, and its rise with pay is national");
+const XP = csv("h4_exposure_peers.csv"); const xc = XP.find((r) => r.cbsa === "17140"), xu = XP.find((r) => r.cbsa === "0");
+const xrank = (m) => XP.filter((r) => r.p1 === "True" && n(r[m]) > n(xc[m])).length + 1;
+const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.river } } });
+s.addTable([[hdr("Measure"), hdr("Greater Cincinnati"), hdr("United States"), hdr("Rank of 20 (1 = most exposed)")]].concat(
+  [["lm_aioe", "Language-model exposure (Felten et al.)"], ["eloundou", "GPT exposure (Eloundou et al.)"], ["aei", "Observed use (Anthropic)"], ["ms", "AI applicability (Microsoft)"]]
+    .map(([m, l]) => [l, n(xc[m]).toFixed(3), n(xu[m]).toFixed(3), String(xrank(m))])),
+  { x: 0.6, y: 1.65, w: 7.9, colW: [3.5, 1.5, 1.4, 1.5], fontSize: 14, color: HEX.ink, fontFace: "Calibri", border: { type: "solid", pt: 0.75, color: HEX.grid },
+    fill: { color: "FFFFFF" }, rowH: 0.6, valign: "middle", margin: 0.08 });
+bullets(s, ["High-exposure share close to the nation's wherever the line is drawn: 18.3% vs 18.7% at 0.30, 10.0% vs 10.3% at 0.40, 4.5% vs 4.1% at 0.50",
+  "The best-paid jobs are the most exposed in all 33 metros examined; Cincinnati's gradient (1.03) is flatter than the nation's (1.20)"], { x: 0.6, y: 4.95, w: 7.9, h: 1.5, fontSize: 13 });
+stat(s, 8.9, 1.7, 3.8, "3 of 4", "measures inside the middle half of the peers; the fourth just below", HEX.teal);
+txt(s, "A national pattern visible in Cincinnati is not a Cincinnati finding. Version 1.0's \"exposure rises with pay\" is withdrawn as a local result.", { x: 8.9, y: 3.75, w: 3.8, h: 2.4, fontSize: 15 });
+source(s, "BLS OEWS May 2025, detailed occupations; exposure measures as cited. Peers: the Chamber's 19.");
+s.addNotes("Exposure, measured four ways, is average: just below the nation on every measure and inside the middle half of the peers on three of four. The share of jobs above a high-exposure line is close to the nation's wherever the line is drawn, which answers the question of whether 1.0's choice of a 0.40 cut mattered. Exposure rising with pay holds in every metro examined and nationally; Cincinnati's gradient is in fact flatter. That is a feature of the technology, not of the region.");
+
 // ---------- Section: Firms ----------
 s = slide("Section dark", "Firms and capability");
 title(s, "Firms and capability");
@@ -185,6 +234,33 @@ source(s, "Census Business Trends and Outlook Survey (state level; no metro esti
 s.addNotes("About 22 percent of Ohio businesses, 23 percent of Kentucky's and 20 percent of Indiana's report using AI, close to 24 percent nationally. There is no metro estimate. Among the region's large employers, eight have an assistant or other AI system in production on their own record or a named executive's. Only one, CBTS, a technology vendor, documents agents in production. The claim that agents are at work across the region's large employers does not meet the evidence rule.");
 
 s = slide("Content", "Firms and capability");
+title(s, "Who answers the survey decides the adoption rate");
+const AE = csv("aei_state_overall.csv").filter((r) => r.month === "2026-05-01" && r.metric_id === "usage_per_capita_index");
+const aev = (g) => n(AE.find((r) => r.geography === g).value);
+stat(s, 0.6, 1.7, 3.85, "22%", "of Ohio businesses use AI: Census survey, all firms, state level", HEX.teal);
+stat(s, 4.73, 1.7, 3.85, "79%", "of 58 tech leaders call AI a high priority: OhioX, \"a sample of convenience\"");
+stat(s, 8.86, 1.7, 3.85, aev("Ohio").toFixed(2), "Ohio's per-person use of one AI assistant, against 1.00 nationally (Indiana " + aev("Indiana").toFixed(2) + ", Kentucky " + aev("Kentucky").toFixed(2) + ")", HEX.ink2);
+bullets(s, ["OhioX's respondents: 38% at firms under 10 employees, 34% in technology and software, 5% (about three people) in Cincinnati",
+  "The two figures describe different people: a survey of all businesses, and technology leaders who chose to answer",
+  "No metro figure exists from any of these sources, and none is reported"], { x: 0.6, y: 3.85, w: 12.1, h: 2.5, fontSize: 16, paraSpaceAfter: 10 });
+source(s, "Census BTOS (state); OhioX, 2026 State of AI Report (industry and advocacy); Anthropic Economic Index, April-May 2026 (industry).");
+s.addNotes("Three sources, three answers, because they ask different people. The Census survey of all businesses puts Ohio's AI use at 22 percent. OhioX, the state's tech industry association, reports that 79 percent of Ohio organizations call AI a high priority, but that figure comes from 58 respondents, mostly small tech firms, only about three from Cincinnati, and the report itself calls it a sample of convenience. Anthropic's index of its own assistant's use puts Ohio at 0.59 of the national per-person rate. None is a Cincinnati figure.");
+
+s = slide("Content", "Firms and capability");
+title(s, "AI job postings are growing from a small base, placed mostly by national firms");
+const EMP = {}; csv("job_postings_employers_oct2026.csv").forEach((r) => { (EMP[r.employer] = EMP[r.employer] || {})[r.query.replace(/"/g, "")] = r.postings; });
+s.addTable([[hdr("Advertiser"), hdr("\"artificial intelligence\""), hdr("\"data analytics\"")]].concat(
+  Object.entries(EMP).map(([e, v]) => [e, v["artificial intelligence"] || "—", v["data analytics"] || "—"])),
+  { x: 0.6, y: 1.65, w: 7.2, colW: [3.2, 2.0, 2.0], fontSize: 14, color: HEX.ink, fontFace: "Calibri", border: { type: "solid", pt: 0.75, color: HEX.grid },
+    fill: { color: "FFFFFF" }, rowH: 0.5, valign: "middle", margin: 0.08 });
+const BPC = csv("bpc_metro_ai_postings.csv").find((r) => r.metro.startsWith("Cincinnati"));
+stat(s, 8.2, 1.7, 4.5, "+" + BPC.ai_posting_growth_1yr_pct + "%", "AI-skill postings in the year to Sept 2026, 4th of 50 metros (" + BPC.ai_postings_added + " added; Lightcast via BPC)");
+txt(s, "Postings naming AI tools: 7.8 per 100,000 residents aged 18-64, 13th of 20. Consultancies and staffing firms place most AI postings here; that describes who hires for AI work, not whether the region builds it.",
+  { x: 8.2, y: 3.75, w: 4.5, h: 2.6, fontSize: 14 });
+source(s, "CareerOneStop / National Labor Exchange, 30 Oct 2026, 25 miles (upper bounds: false positives, staffing re-posts); Bipartisan Policy Center dashboard (private data via third party).");
+s.addNotes("Three posting measures, never combined. Growth in AI-skill postings was fast, fourth of the 50 largest-posting metros, from a small base. Postings naming AI tools per working-age resident rank 13th of 20. And the employers placing AI and data-analytics postings are mostly national consultancies and staffing firms; GE Aerospace is the one regional employer near the top. Version 1.0 read that as 'buying, not building'. The shift-share restates it: most of the computing-job gap is industry mix.");
+
+s = slide("Content", "Firms and capability");
 title(s, "The region trains for AI more than it invents it");
 stat(s, 0.6, 1.7, 3.85, "16th", "of 20 on AI patents per resident");
 stat(s, 4.73, 1.7, 3.85, "14th", "of 20 on university computing research");
@@ -202,7 +278,7 @@ s = slide("Content", "Firms and capability");
 title(s, "The public AI community is steady, and smaller than its peers'");
 stat(s, 0.6, 1.7, 3.85, "35 of 36", "monthly meetings held by the main community group in three years");
 stat(s, 4.73, 1.7, 3.85, "2,000+", "members reported by the organizer (not verified)", HEX.teal);
-stat(s, 8.86, 1.7, 3.85, "7.8", "job postings naming AI tools per 100,000 residents (13th)");
+stat(s, 8.86, 1.7, 3.85, "7.8", "job postings naming AI tools per 100,000 residents aged 18-64 (13th)");
 const aw = [["Event listings per resident", 15], ["Builder-network meetings", 10], ["Search interest in AI", 17]];
 aw.forEach(([l, r], i) => {
   const y = 3.85 + i * 0.8;
@@ -245,6 +321,22 @@ bullets(s, ["A further 1,080 MW has been submitted to the grid operator but is n
   "The roles named are facility managers, electricians and network technicians, not AI jobs"], { x: 0.6, y: 3.9, w: 12.1, h: 2.5, fontSize: 18, paraSpaceAfter: 14 });
 source(s, "QCEW (NAICS 518210); Duke Energy Ohio filing to PJM, 29 Sept 2026; Prologis and City of Trenton agreements.");
 s.addNotes("Data centers host AI, but locally they are an investment story, not a jobs story. Data-center industry employment rose by 401 in the counties with published data. The firm capacity number is 250 megawatts under contract, and the one public job commitment is 120 jobs for 250 megawatts. Public money has gone in through abatements and tax exemptions, and local resistance has followed.");
+
+s = slide("Content", "Daily life");
+title(s, "Data-center policy is unsettled at every level (as of 30 November 2026)");
+const lvl = [["State", HEX.copper, ["New sales-tax exemptions frozen since May 2026", "House Bill 646 passed the House 93-0; the Senate version stalled in June over the exemption; no vote by 30 Nov", "SB 374 would end new awards from 1 Oct 2027"]],
+  ["Governor-elect", HEX.teal, ["Amy Acton, from January 2027: a \"conditional moratorium\"", "Pay own power and water, no rate rises, union labor, brownfields, no NDAs, clawbacks", "Pledged a top-to-bottom review of JobsOhio"]],
+  ["Local", HEX.copper, ["Trenton voters capped new data centers at 25 MW (79.7% yes, 3 Nov)", "At least 14 Ohio communities approved limits that day", "Warren County moratorium; Cincinnati zoning control to Feb 2027"]]];
+lvl.forEach(([h, c, items], i) => {
+  const x = 0.6 + i * 4.1;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.6, w: 3.85, h: 3.6, fill: { color: K.background2 }, line: { color: K.background2 }, rectRadius: 0.08, objectName: h + " card" });
+  s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: 1.82, w: 0.32, h: 0.32, fill: { color: c }, line: { color: c }, objectName: h + " marker" });
+  txt(s, h, { x: x + 0.7, y: 1.78, w: 3.0, h: 0.42, fontSize: 18, bold: true, color: K.text2, fontFace: "Cambria", valign: "middle" });
+  bullets(s, items, { x: x + 0.25, y: 2.4, w: 3.4, h: 2.75, fontSize: 13, paraSpaceAfter: 5 });
+});
+txt(s, "Nationally, 51% say new data centers are bad for the country and 63% would oppose one in their community (The Economist/YouGov, 28-31 Aug 2026).", { x: 0.6, y: 5.4, w: 12.1, h: 0.8, fontSize: 15, bold: true, color: K.text2 });
+source(s, "Statehouse News Bureau, 23 Nov 2026; Signal Ohio, 28 Jul 2026; Acton campaign; Spectrum News, 4 Nov 2026; YouGov (commissioned polling).");
+s.addNotes("As of 30 November: the state froze new data-center sales-tax exemptions in May; the main bill stalled in June over that exemption, and lame-duck talks had produced no vote. The governor-elect campaigned on a conditional moratorium tied to costs, union labor, siting and transparency, and on reviewing JobsOhio; several conditions need the legislature. Locally, Trenton voted to cap new data centers at 25 megawatts; whether that binds the Prologis campus already under way is unresolved. National opinion has turned against new data centers. For this region the firm numbers remain 250 megawatts and 120 promised jobs.");
 
 s = slide("Content", "Daily life");
 title(s, "Access to the tools is typical of peer metros, but uneven inside the region");
@@ -315,6 +407,19 @@ hosp.forEach(([h, d, st, c], i) => {
 source(s, "System announcements and named-executive interviews only (Becker's Hospital Review, WKRC, mercy.com, trihealth.com). None says how patients are told.");
 s.addNotes("Only a system's own record or a named executive counts. On that rule, Bon Secours Mercy Health, The Christ Hospital and TriHealth use AI with patients today, mostly in writing up visits and reading scans, plus a patient assistant at Mercy. Cincinnati Children's reports AI research. For UC Health and St. Elizabeth, press reports mention AI in diagnosis without naming a tool, which does not qualify. None of the records says how patients are told or asked.");
 
+s = slide("Content", "Institutions");
+title(s, "The region's own organizations act on AI but do not measure its effects");
+s.addTable([[hdr("Organization"), hdr("What exists"), hdr("What it measures")],
+  ["Cincinnati Regional Chamber", "State of the Region 2026, the flagship report", "No mention of AI, automation, reskilling or upskilling"],
+  ["REDI Cincinnati", "40-metro benchmark: \"only 3 percent\" in computer and math jobs (2022)", "Agrees with federal data: 2.94% (May 2025)"],
+  ["Cincinnati AI Catalyst", "AI Blueprint for the region: 12 elements, six action teams", "No measured values found"],
+  ["RUDI", "Greater Cincinnati AI Readiness Index, announced", "No results found; only a preview with sample data"],
+  ["JobsOhio and ETA", "AI Ready Ohio: 2,000+ started or completed statewide; 1,500 certified in 2026", "Training delivered; no Cincinnati count; not its effect on jobs"],
+], { x: 0.6, y: 1.6, w: 12.1, colW: [2.9, 5.0, 4.2], fontSize: 13, color: HEX.ink, fontFace: "Calibri", border: { type: "solid", pt: 0.75, color: HEX.grid },
+  fill: { color: "FFFFFF" }, rowH: 0.72, valign: "middle", margin: 0.08 });
+source(s, "Organizations' own publications; JobsOhio, 10 Sept 2026. Searches for RUDI and Catalyst results, 11 Dec 2026: \"none found\" is not \"none exists\".");
+s.addNotes("Version 1.0's local-institutions finding, re-checked. The region convenes, trains and plans around AI. What none of its organizations publishes is a measure of what AI is doing to regional jobs. The Chamber's flagship report does not mention AI; REDI's computing-share benchmark agrees with federal data; the Catalyst's blueprint and RUDI's index publish no measured values. AI Ready Ohio reports statewide training counts only. Version 1.0's figure of about 1,209 Cincinnati certificates cannot be reconciled with the program's statewide count and is withdrawn.");
+
 // ---------- Close ----------
 s = slide("Content", "Close");
 title(s, "What can and cannot be attributed to AI");
@@ -330,6 +435,56 @@ att.forEach(([c, v, col], i) => {
   txt(s, v, { x: x + 4.1, y, w: 1.75, h: 0.8, fontSize: 14, bold: true, color: col === HEX.grey ? HEX.ink2 : HEX.copper, valign: "middle" });
 });
 s.addNotes("This slide separates what the evidence supports from what it does not. Most importantly: no test here attributes job losses to AI, and the electricity rise is measured but not attributed. What is supported is that young people's hiring has fallen, that the most exposed workers are the better-off, that prices rose faster than comparators, and that half the large hospital systems use AI with patients.");
+
+// ---------- Section: Outlook (interpretation, separate from findings) ----------
+s = slide("Section dark", "Outlook");
+title(s, "Outlook");
+s.addText("Interpretation, kept separate from the findings: four lenses, the skeptics, and what to watch", { placeholder: "body" });
+s.addNotes("Everything up to here is finding. What follows is interpretation, and it is labeled so.");
+
+s = slide("Content", "Outlook");
+title(s, "Four lenses, tested against the region's evidence");
+const lens = [["Comparative advantage", "Noah Smith", HEX.copper, "People keep good jobs where AI is limited (compute, energy, land); 2026: an argument for some limit on data centers, but bans would hurt growth", "Advantage here is in-person work at scale; exposed work sits in a few headquarters; local benefit runs through a tax base that abatements reduce"],
+  ["The capacity to build", "Klein and Thompson, Abundance", HEX.teal, "Growth is limited by the ability to build energy, housing and public capacity", "Cautious: 250 MW vs 3,150+ around Columbus, frozen exemptions, moratoria, a voter cap"],
+  ["AI and workers", "Ezra Klein, NYT, 3 May 2026", HEX.copper, "AI likelier takes some jobs, not most: \"the possibility we're least prepared for\"", "Risk here is concentrated losses (HQ roles, entry jobs) with no local plan; no staff AI rules in general governments"],
+  ["The exponential gap", "Azeem Azhar", HEX.teal, "Technology improves faster than institutions adapt; firms need about 18 months to first pilots and another 18 to scale", "Firms named AI fast (1 to 9 annual reports); schools moved only when required; city budgets without rules"]];
+lens.forEach(([h, who, c, arg, here], i) => {
+  const x = 0.6 + (i % 2) * 6.15, y = 1.55 + Math.floor(i / 2) * 2.55;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 5.95, h: 2.35, fill: { color: K.background2 }, line: { color: K.background2 }, rectRadius: 0.08, objectName: h + " card" });
+  s.addShape(pres.shapes.OVAL, { x: x + 0.22, y: y + 0.22, w: 0.3, h: 0.3, fill: { color: c }, line: { color: c }, objectName: h + " marker" });
+  txt(s, h + "  ·  " + who, { x: x + 0.65, y: y + 0.15, w: 5.1, h: 0.45, fontSize: 15, bold: true, color: K.text2, fontFace: "Cambria", valign: "middle" });
+  txt(s, arg, { x: x + 0.25, y: y + 0.68, w: 5.5, h: 0.75, fontSize: 12.5 });
+  txt(s, "Here: " + here, { x: x + 0.25, y: y + 1.45, w: 5.5, h: 0.8, fontSize: 12.5, bold: true, color: K.accent5 });
+});
+source(s, "Smith, Noahpinion (2024; 2026); Klein and Thompson, Abundance (2025); Klein, New York Times, 3 May 2026; Azhar, The Exponential Age (2021) and Signal interview (Sept 2026). Commentary.");
+s.addNotes("Each lens is used as a question the evidence answers. Smith: comparative advantage keeps humans in good jobs only if something limits AI; in 2026 he called his argument a case for some limit on data centers, while warning bans would hurt growth. Here, the region's advantage is in-person work at scale, and its exposed work is concentrated in a few headquarters. Klein and Thompson: can the region build? Its record is cautious. Klein on work: the likely future is partial displacement, the case institutions are least prepared for; here, no general government has rules for its own AI use. Azhar: the gap between fast technology and slow institutions; here, firms named AI in their reports quickly while public bodies moved only when required. The skeptics: Acemoglu's modest-gains view fits the output data so far, and Autor's question, whether AI extends expertise or replaces it, is the one to ask of each deployment.");
+
+s = slide("Content", "Outlook");
+title(s, "Bull case and bear case: the same evidence, read two ways");
+[["Bull case", HEX.teal, ["No narrowing of the entry door, while most peers show one", "Exposure average; job growth at the national rate", "Assistants at scale with no AI-attributed job cuts", "8th of 20 on computing graduates; a regular civic AI community", "Schools moved quickly; three hospital systems use AI in care"]],
+ ["Bear case", HEX.copper, ["Later, not better: AI events, postings, patents and research rank in the lower half", "The test cannot rule out a modest effect; the headcount version leans negative", "Young people's hiring is already falling", "Output per worker in exposed sectors growing slowly", "Rising household power prices, voter caps, no staff AI rules"]]].forEach(([h, c, items], i) => {
+  const x = 0.6 + i * 6.15;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.6, w: 5.95, h: 4.75, fill: { color: K.background2 }, line: { color: c, width: 2 }, rectRadius: 0.08, objectName: h + " card" });
+  txt(s, h, { x: x + 0.3, y: 1.8, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: c, fontFace: "Cambria" });
+  bullets(s, items, { x: x + 0.3, y: 2.5, w: 5.4, h: 3.7, fontSize: 15, paraSpaceAfter: 8 });
+});
+source(s, "Interpretation of the findings in this deck. Marketplace (6 Jul 2026) reports no real evidence yet of AI eliminating entry-level jobs en masse.");
+s.addNotes("The bull case: Greater Cincinnati has so far avoided the entry-door narrowing most peers show, with average exposure, ordinary growth, wide assistant use and no AI-attributed cuts. The bear case: the region may show no effect because it is adopting later, not better; its AI activity, postings, patents and research rank in the lower half; the test is too imprecise to rule out a modest effect; young people's hiring is already falling. Marketplace's national reporting matches the evidence more than the alarm: no real evidence yet of mass entry-level elimination, alongside warnings that the training model for young workers could break. The leading indicators on the next slide say which case is unfolding.");
+
+s = slide("Content", "Outlook");
+title(s, "Leading indicators: what would show which case is happening");
+s.addTable([[hdr("Indicator"), hdr("Bear signal"), hdr("Bull signal"), hdr("Next data")],
+  ["Hiring test (Census QWI)", "-0.05 or below on two measures", "Stays inside the chance range", "Each quarter"],
+  ["Young workers' hires, all industries", "Keeps falling", "Recovers toward 2018-19", "Each quarter"],
+  ["Business AI use, Ohio (Census)", "Falls further behind the nation", "Closes the 1.5-point gap", "Biweekly"],
+  ["Agents in production", "Still one case in a year", "Three or more large employers", "Annual reports, early 2027"],
+  ["Duke Energy Ohio household price", "Keeps outpacing Ohio's", "No faster than Ohio's", "EIA, monthly"],
+  ["Ohio data-center law; new administration", "Exemptions restored without conditions", "Cost and job conditions with predictable rules", "Dec 2026; Jan 2027 on"],
+  ["Staff AI policies, City and counties", "Still none a year on", "City and Hamilton County publish one", "Mid-2027"],
+], { x: 0.6, y: 1.55, w: 12.1, colW: [3.6, 3.0, 3.2, 2.3], fontSize: 13, color: HEX.ink, fontFace: "Calibri", border: { type: "solid", pt: 0.75, color: HEX.grid },
+  fill: { color: "FFFFFF" }, rowH: 0.6, valign: "middle", margin: 0.08 });
+source(s, "MONITORING.md describes how to update each indicator.");
+s.addNotes("These are the indicators to watch, each with a signal for each case and the date the next data arrive. The most important is the quarterly hiring test: if Cincinnati's result falls to minus 0.05 or below on two measures, the bear case is arriving.");
 
 s = slide("Closing dark", "Close");
 title(s, "What follows for the region");
@@ -349,15 +504,32 @@ bullets(s, ["Geography: the 15-county Cincinnati metro (CBSA 17140); peers: the 
   "Every test registered before its data were seen; later changes logged with dates, including one correction",
   "Data: Census QWI, ACS 2024 microdata and 2025 tables, EIA 861, QCEW, BEA, IPEDS, HERD, PatentsView, BTOS, SEC filings, utility filings",
   "Registers of employers, schools, governments and hospitals: only an organization's own record or a named executive counts; \"none found\" is never \"none exists\"",
-  "Every figure reproduced by scripts and three test suites in the repository",
+  "Every figure reproduced by scripts and three test suites (58 checks) in the repository",
   "Not measured: public attitudes, misinformation, fraud, privacy, mental health"], { x: 0.6, y: 1.7, w: 7.6, h: 4.7, fontSize: 16, paraSpaceAfter: 10 });
 stat(s, 8.7, 1.7, 4.0, "20", "metros compared: Greater Cincinnati and its 19 peers");
 stat(s, 8.7, 3.6, 4.0, "34", "schools, governments and hospital systems coded from their own records", HEX.teal);
-txt(s, "51 checks reproduce every published figure from the data files.", { x: 8.7, y: 5.6, w: 4.0, h: 0.8, fontSize: 15, bold: true, color: K.text2 });
+txt(s, "58 checks reproduce every published figure from the data files.", { x: 8.7, y: 5.6, w: 4.0, h: 0.8, fontSize: 15, bold: true, color: K.text2 });
 s.addNotes("Methods in one slide. The full report, the pre-registrations with their amendments, all data files with source links, and the tests are in the repository.");
+
+// Without the external theme helper (PPTX_SKILL), write THEME's colour scheme and fonts into the
+// file's theme XML directly, so scheme colours (K.*) render in the study's palette, not Office's.
+async function applyThemeFallback(file, theme) {
+  const JSZip = require("jszip");
+  const zip = await JSZip.loadAsync(fs.readFileSync(file));
+  const order = ["dk1", "lt1", "dk2", "lt2", "accent1", "accent2", "accent3", "accent4", "accent5", "accent6", "hlink", "folHlink"];
+  const scheme = `<a:clrScheme name="${theme.name}">` + order.map((k) => `<a:${k}><a:srgbClr val="${theme.colors[k]}"/></a:${k}>`).join("") + "</a:clrScheme>";
+  for (const name of Object.keys(zip.files).filter((f) => /^ppt\/theme\/theme\d+\.xml$/.test(f))) {
+    let x = await zip.file(name).async("string");
+    x = x.replace(/<a:clrScheme[\s\S]*?<\/a:clrScheme>/, scheme)
+      .replace(/(<a:majorFont>\s*<a:latin typeface=")[^"]*/, "$1" + theme.headFontFace)
+      .replace(/(<a:minorFont>\s*<a:latin typeface=")[^"]*/, "$1" + theme.bodyFontFace);
+    zip.file(name, x);
+  }
+  fs.writeFileSync(file, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+}
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
-  if (APPLY) await APPLY(OUT, THEME);
+  if (APPLY) await APPLY(OUT, THEME); else await applyThemeFallback(OUT, THEME);
   console.log("wrote", OUT);
 })();

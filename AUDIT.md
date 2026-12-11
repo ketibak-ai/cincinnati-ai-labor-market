@@ -1,6 +1,47 @@
 # Audit log — Cincinnati AI Labor Market
 
-This file has two parts. **Part I** records every change from 1.0 to 2.1 and why. **Part II** is 1.0's audit of the preliminary draft, unchanged.
+This file has three parts. **Part 0** records what version 3.0 restored from 2.1 and 1.0 and
+the corrections made while doing so. **Part I** records every change from 1.0 to 2.1 and why.
+**Part II** is 1.0's audit of the preliminary draft, unchanged.
+
+---
+
+# Part 0 — Version 3.0: material restored from 2.1 and 1.0 (11 December 2026)
+
+The first draft of the 3.0 report (19 November 2026) was written as a standalone report and left
+out most of 2.1's comparative results and 1.0's regional-institutions record, although the
+README described it as the complete study. At the author's request these were restored to
+`REPORT_3.0.md`, the 3.0 web page and the 3.0 deck, with every carried-forward figure recomputed
+from `data/` by new tests (`test_carried_*` in `tests/test_study_3_0.py`).
+
+**Restored:** the regional economy against the peers (job growth, the 98% replacement share,
+the labor-force decomposition); exposure against the peers, the band robustness check and the
+national wage gradient; the hiring test's result table, interest-rate, timing, headcount and pay
+checks, with a new timing chart (`docs/figures/fig15_hiring_timing.png`); state AI use from the
+Anthropic Economic Index; AI job postings and who places them; the literature review; the
+outlook (Smith, Klein and Thompson, Klein, Azhar; Acemoglu and Autor; bull case, bear case,
+leading indicators); the data-vintage table; sources grouped by type; the list of what was not
+completed or not verified; the full data-center material (facilities by status, the three jobs
+tests, public money, state and local policy as of 30 November 2026); 1.0's regional
+organizations (Chamber, REDI, Catalyst, RUDI, AI Ready Ohio).
+
+**Added:** a statement of the hiring test's precision (chance alone spans about 0.23 log points,
+so one metro's test reliably flags only a fall of more than about 11%); OhioX's 2026 survey with
+its method; Marketplace's reporting, cited by story and date; The Economist/YouGov poll on data
+centers (The Economist's own articles could not be read: its site blocks automated access);
+Klein's May 2026 column and February 2026 episode; Smith's 2026 posts; Azhar's September 2026
+interview. Every new external figure is recorded with its URL and source type in
+`data/v3_external_sources.csv`.
+
+### Corrections made in 3.0
+
+| # | Was | Now | Evidence |
+|---|---|---|---|
+| D1 | 3.0 draft: postings naming AI tools "7.8 per 100,000 residents" | 7.8 per 100,000 residents **aged 18 to 64**, the denominator actually used | `CALCULATIONS.md` (Postings 7.8 per 100,000 = 107 / 1,378,472 residents aged 18–64) |
+| D2 | 1.0: "about 1,209 certificates awarded in Cincinnati in 2026" (AI Ready Ohio; `data/local_institutional_sources.csv:34`) | Withdrawn. JobsOhio reports 1,500 certified statewide in 2026 by 10 September and publishes no Cincinnati count; a Cincinnati figure near 1,209 cannot be reconciled with that | JobsOhio release, 10 September 2026 |
+| D3 | 1.0 audit: OhioX figures from "roughly 270 self-selected leaders" | The 79% / 57% / 21% figures come from the **58** statewide survey respondents, which OhioX calls "a sample of convenience" (38% at firms under 10 employees; 5% in Cincinnati); the 270 includes roundtable and summit participants | OhioX, *2026 State of AI Report*, methods pages ("Our findings are derived from"; "Who Did We Hear From") |
+| D4 | 2.1 and the 3.0 draft cited Brynjolfsson, Chandar and Chen (2025) only | The paper was revised in August 2026; both versions are now acknowledged | Stanford Digital Economy Lab |
+| D5 | 2.1: Klein's writing on AI risks "not confirmed, not cited" | Confirmed and cited: "Why the AI Job Apocalypse (Probably) Won't Happen", *New York Times*, 3 May 2026 | Syndicated full text read |
 
 ---
 
