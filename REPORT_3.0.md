@@ -371,8 +371,8 @@ combined.
 | Eliassen Group | 13 | — | Staffing |
 | GE Aerospace | — | 8 | Regional employer |
 
-*Source: CareerOneStop Job Finder (US Department of Labor / National Labor Exchange), 30 October
-2026. Full-text matching produces false positives, and staffing firms can post one vacancy more
+*Source: CareerOneStop Job Finder (US Department of Labor / National Labor Exchange), 30 October 2026.
+Full-text matching produces false positives, and staffing firms can post one vacancy more
 than once: read as upper bounds. Government.*
 
 Consultancies and staffing firms place most of the AI postings visible here. That describes who
@@ -872,19 +872,17 @@ Nothing is extrapolated past its last data point.
 Outlook Survey; Vintage 2025 population estimates. Bureau of Labor Statistics: Current
 Employment Statistics; Local Area Unemployment Statistics; Occupational Employment and Wage
 Statistics; Quarterly Census of Employment and Wages; Employment Projections 2025–2035. Bureau of
-Economic Analysis: GDP by county and industry. U.S. Energy Information Administration: Form
-EIA-861 (2019–2025) and EIA-861M (to August 2026). Ohio Department of Job and Family Services:
+Economic Analysis: GDP by county and industry. U.S. Energy Information Administration: [Form EIA-861](https://www.eia.gov/electricity/data/eia861/) (2019–2025) and EIA-861M (to August 2026). Ohio Department of Job and Family Services:
 long-term projections 2022–2032. US Patent and Trademark Office: Artificial Intelligence Patent
 Dataset, 2023 update; PatentsView. National Science Foundation: Higher Education Research and
 Development Survey, FY2024. National Center for Education Statistics: IPEDS; Common Core of Data
 district directory, 2023 (via the Urban Institute Education Data Portal). US Department of
 Labor: CareerOneStop / National Labor Exchange. Securities and Exchange Commission: EDGAR
 full-text search; Fifth Third Bancorp annual report for 2025. Ohio Department of Education and
-Workforce: AI in Education model policy; Revised Code 3301.24. Office of the Ohio Consumers'
+Workforce: [AI in Education model policy](https://education.ohio.gov/Topics/AI-in-Ohio-s-Education/Model-Policy); Revised Code 3301.24. Office of the Ohio Consumers'
 Counsel: "Quick Facts: Data Centers in Ohio". City of Cincinnati approved budgets FY2026–27 and
-FY2027 update. Hamilton County Court of Common Pleas, Local Rule 49. District policy manuals:
-Cincinnati Public Schools (Policy 7540.07), Lakota and Sycamore (Policy 7540.09), Milford
-(Policy 2291).
+FY2027 update. Hamilton County Court of Common Pleas, [Local Rule 49](https://hamiltoncountycourts.org/wp-content/uploads/2024/07/Local-Rule-49-AI.pdf). District policy manuals:
+Cincinnati Public Schools (Policy 7540.07), [Lakota](https://go.neola.com/lakota-oh/policy/policy-manual/po7540.09) and [Sycamore](https://go.neola.com/sycamore-oh/policy/policy-manual/po7540.09) (Policy 7540.09), [Milford](https://www.milfordk12.org/apps/pages/2291) (Policy 2291).
 
 **Utility filing.** Duke Energy, "Large Load Submittal for Duke Energy Ohio and Kentucky", PJM
 Load Analysis Subcommittee, 29 September 2026.
@@ -901,42 +899,30 @@ the Age of AI" (NBER 35194, 2026). Buechler, Rolheiser and co-authors, working p
 
 **Industry and advocacy.** Anthropic Economic Index. Cincinnati Regional Chamber, *State of the
 Region 2026* and *Data Centers: A Cincinnati Regional Perspective* (2026). REDI Cincinnati,
-*Economic Vibrancy Comparison: Innovation*. OhioX, *2026 State of AI Report* (May 2026) and
+*Economic Vibrancy Comparison: Innovation*. OhioX, [*2026 State of AI Report*](https://www.ohiox.org/s/2026-05-26-State-of-AI-Report-FINAL.pdf) (May 2026) and
 *State of AI_2025* (April 2025); op-eds republished by OhioX from the Ohio Chamber of Commerce
 (Steve Stivers) and the Ohio Business Roundtable (Patrick Tiberi). Ohio Chamber of Commerce
 Research Foundation, data-center economic impact study (October 2025), as reported. Cincinnati
 AI Catalyst, *AI Blueprint for the Cincinnati Region*. RUDI, library AI readiness survey
-preview. JobsOhio, AI Ready Ohio releases (May and September 2026). Bipartisan Policy Center,
+preview. JobsOhio, AI Ready Ohio releases (May and [September 2026](https://www.jobsohio.com/newsroom/news-press/more-than-2000-ohioans-certified-in-ai-through-free-ai-ready-ohio-initiative-as-it-comes-to-columbus)). Bipartisan Policy Center,
 Skills Data Dashboard (Lightcast data). Microsoft and EY, datacenter economic impact in Licking
 County (June 2026). Company press releases: Kroger (11 January and 22 September 2026); CBTS (1
 September 2026). University of Cincinnati news (December 2025; February and July 2026). Hospital
 systems' own announcements, as listed in `data/h22_hospital_ai.csv`.
 
-**Journalism.** Marketplace (American Public Media): "Ohio data center boom shows Big Tech
-planting seeds in Middle America" (10 February 2025); "Why college grads are struggling to find
-work" (30 June 2025); "AI pushes people toward skilled trades" (16 December 2025); "More data
-centers plan to build their own natural gas plants for power" (4 February 2026); "As AI changes
-entry-level jobs, how can we prep young people?" (6 July 2026); "How data center construction is
-affecting the labor market" (11 August 2026). Statehouse News Bureau, "Data center action one
-question facing Ohio lawmakers during lame duck" (23 November 2026). Signal Ohio, on Amy Acton's
-data-center plan (28 July 2026) and on sales-tax exemptions (June 2026). Spectrum News, "Voters
-reject big data centers statewide" (4 November 2026). WCPO, on Trenton's Issue 17 (November
-2026). WYSO/WVXU, 9 July 2026 (Trenton abatement). *Cincinnati Enquirer*, "Ohio schools must
-have AI policies. Where Cincinnati-area schools stand" (29 January 2026). Becker's Hospital
+**Journalism.** Marketplace (American Public Media): [“Ohio data center boom shows Big Tech planting seeds in Middle America”](https://www.marketplace.org/story/2025/02/10/ohio-power-lines-data-center-energy) (10 February 2025); [“Why college grads are struggling to find work”](https://www.marketplace.org/story/2025/06/30/why-college-grads-are-struggling-to-find-work) (30 June 2025); [“AI pushes people toward skilled trades”](https://www.marketplace.org/story/2025/12/16/skilled-trades-see-interest-boom-amid-ai) (16 December 2025); [“More data centers plan to build their own natural gas plants for power”](https://www.marketplace.org/story/2026/02/04/more-data-centers-plan-to-build-their-own-natural-gas-plants-for-power) (4 February 2026); [“As AI changes entry-level jobs, how can we prep young people?”](https://www.marketplace.org/story/2026/07/06/ai-entry-level-jobs-young-people-training) (6 July 2026); [“How data center construction is affecting the labor market”](https://www.marketplace.org/story/2026/08/11/how-data-center-construction-is-affecting-the-labor-market) (11 August 2026). Statehouse News Bureau, [“Data center action one question facing Ohio lawmakers during lame duck”](https://www.statenews.org/government-politics/2026-11-23/data-center-action-one-question-facing-ohio-lawmakers-during-lame-duck) (23 November 2026). Signal Ohio, [on Amy Acton's data-center plan](https://signalohio.org/amy-acton-ohio-data-center-plan-november-election-2026/) (28 July 2026) and on sales-tax exemptions (June 2026). Spectrum News, [“Voters reject big data centers statewide”](https://spectrumnews1.com/oh/dayton/news/2026/11/04/voters-reject-big-data-centers-statewide) (4 November 2026). WCPO, on Trenton's Issue 17 (November
+2026). WYSO/WVXU, 9 July 2026 (Trenton abatement). *Cincinnati Enquirer*, [“Ohio schools must have AI policies. Where Cincinnati-area schools stand”](https://www.yahoo.com/news/articles/ohio-schools-must-ai-policies-051536415.html) (29 January 2026). Becker's Hospital
 Review and WKRC Local 12 (hospitals). Fortune and *The Conversation*, October 2026 (data-center
 study).
 
-**Commissioned polling.** The Economist/YouGov poll, 28–31 August 2026, as published by YouGov
-(1 September 2026).
+**Commissioned polling.** The Economist/YouGov poll, 28–31 August 2026, [as published by YouGov](https://yougov.com/en-us/articles/55479-nearly-two-thirds-americans-oppose-data-center-construction-in-their-community-august-28-31-2026-economist-yougov-poll) (1 September 2026).
 
-**Commentary.** Noah Smith, *Noahpinion*: "Plentiful, high-paying jobs in the age of AI" (17
-March 2024; reposted with clarifications 28 March 2026), "Something feels weird about this
-economy" (7 March 2026), "Banning data centers would blow up the U.S. economy" (8 August 2026),
-"What the AI boom is doing for Americans" (5 October 2026). Ezra Klein, "Why the AI Job
-Apocalypse (Probably) Won't Happen" (*New York Times*, 3 May 2026); "How Fast Will A.I. Agents Rip
+**Commentary.** Noah Smith, *Noahpinion*: [“Plentiful, high-paying jobs in the age of AI”](https://www.noahpinion.blog/p/plentiful-high-paying-jobs-in-the-ff9) (17 March 2024; reposted with clarifications 28 March 2026), [“Something feels weird about this economy”](https://www.noahpinion.blog/p/something-feels-weird-about-this) (7 March 2026), [“Banning data centers would blow up the U.S. economy”](https://www.noahpinion.blog/p/banning-data-centers-would-blow-up) (8 August 2026),
+[“What the AI boom is doing for Americans”](https://www.noahpinion.blog/p/what-the-ai-boom-is-doing-for-americans) (5 October 2026). Ezra Klein, “Why the AI Job Apocalypse (Probably) Won't Happen” (*New York Times*, 3 May 2026; read in [syndication](https://gvwire.com/2026/05/06/why-the-ai-job-apocalypse-probably-wont-happen/)); "How Fast Will A.I. Agents Rip
 Through the Economy?" (*The Ezra Klein Show*, 24 February 2026, with Jack Clark). Ezra Klein and
-Derek Thompson, *Abundance* (2025). Azeem Azhar, *The Exponential Age* (2021); interview in
-Microsoft's *Signal* magazine (September 2026).
+Derek Thompson, *Abundance* (2025). Azeem Azhar, *The Exponential Age* (2021); [interview in Microsoft's *Signal* magazine](https://news.microsoft.com/microsoft-signal/magazine/issue/06/azeem-azhar-interview-ai-economy/) (September 2026).
 
 **Private platforms and organizer-reported.** Eventbrite and Meetup public listings; Google
 Trends; AI Tinkerers chapter pages; CincyAI for Humans newsletter archive.
+
+**Study repository and website.** Every version's code, data and tests: [github.com/ketibak-ai/cincinnati-ai-labor-market](https://github.com/ketibak-ai/cincinnati-ai-labor-market). Website: [ketibak-ai.github.io/cincinnati-ai-labor-market](https://ketibak-ai.github.io/cincinnati-ai-labor-market/).
