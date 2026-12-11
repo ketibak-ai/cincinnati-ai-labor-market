@@ -14,8 +14,8 @@ Factor range 0.46 to 0.59; implied industry-level effect 9.3% to 11.6%
 Exact share-based version: not run (raw/oes/nat3d_M2022.csv is not in this checkout)
 
 == 3. H17 peer rule: Cincinnati's group gaps against the 19 peers
-Comparisons: 40 (All-workers rows excluded). Registered interquartile rule: 19 flagged (3.0 file: 19); expected by chance about 20.
-10th-90th percentile rule: 7 flagged; expected by chance about 8.
+Comparisons: 40 (All-workers rows excluded). Registered interquartile rule: 19 flagged (3.0 file: 19); expected by chance about 22.
+10th-90th percentile rule: 7 flagged; expected by chance about 11.
 Difference from peer median, Benjamini-Hochberg q < 0.10: 7. Both rules: 4.
   lm_aioe  White                    gap   +1.2  peers p10..p90   +2.0..  +5.0  median   +3.2  q=0.000  p10-p90:True BH:True
   lm_aioe  Other                    gap  -10.5  peers p10..p90   -7.2..  +2.5  median   -3.8  q=0.129  p10-p90:True BH:False

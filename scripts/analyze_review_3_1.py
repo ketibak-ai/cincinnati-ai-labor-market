@@ -192,8 +192,8 @@ def h17_rule():
     n = len(c)
     old = int((d[d.cbsa == CIN].cincinnati_specific == 1).sum())
     say(f"Comparisons: {n} (All-workers rows excluded). Registered interquartile rule: {int(c.iqr_flag.sum())} flagged "
-        f"(3.0 file: {old}); expected by chance about {n // 2}.")
-    say(f"10th-90th percentile rule: {int(c.p1090_flag.sum())} flagged; expected by chance about {round(n * 0.2)}.")
+        f"(3.0 file: {old}); expected by chance about {round(n * 0.55)}.")
+    say(f"10th-90th percentile rule: {int(c.p1090_flag.sum())} flagged; expected by chance about {round(n * 0.28)}.")
     say(f"Difference from peer median, Benjamini-Hochberg q < 0.10: {int(c.bh_flag.sum())}. Both rules: {int(c.both_flag.sum())}.")
     for _, r in c[c.p1090_flag | c.bh_flag].iterrows():
         say(f"  {r.measure:8s} {r.group:24s} gap {r.gap_pts:+6.1f}  peers p10..p90 {r.p10:+6.1f}..{r.p90:+6.1f}  median {r['median']:+6.1f}"

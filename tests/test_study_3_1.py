@@ -123,6 +123,8 @@ def test_h17_rule_counts():
     assert both == [("aei", "No college"), ("aei", "White"), ("lm_aioe", "No college"), ("lm_aioe", "White")], both
     t = text("REPORT_3.1.md")
     assert "19 of 40" in t and "7 of 40" in t
+    # the text names both groups the data flag on both rules and both measures
+    assert "Two differences hold on both measures" in t and "White workers a little less over-represented" in t
 
 
 def test_h19_inside_wider_band():
@@ -137,7 +139,7 @@ def test_rank_ranges_published():
     assert (r["no_internet"]["rank_p5"], r["no_internet"]["rank_p95"]) == ("5", "11")
     assert (r["no_computer"]["rank_p5"], r["no_computer"]["rank_p95"]) == ("13", "16")
     t = text("REPORT_3.1.md")
-    for s in ("between 4th and 13th", "1st to 10th"):
+    for s in ("between 4th and 13th", "between 1st and 10th"):
         assert s in t, s
 
 

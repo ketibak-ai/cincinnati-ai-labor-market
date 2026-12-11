@@ -39,7 +39,7 @@ between an occupation-level effect and the industry-level test is now estimated.
 problem" wording is narrowed. The rule for calling a result "Cincinnati-specific" is
 tightened, and ranks from survey data carry a range. The findings are grouped into the
 labor-market answer and a companion tracker. The note on the report above is new. Each change is
-listed in `AUDIT.md`, Part 0.
+listed in `AUDIT.md`, in the section for version 3.1.
 
 ---
 
@@ -367,13 +367,15 @@ The same pattern holds in every peer metro, and on the second measure (observed 
 assistant, from the Anthropic Economic Index). Version 3.0 called a value Cincinnati-specific
 if it fell outside the middle half of peers. That rule flags about half of any set of
 comparisons by chance, and it flagged 19 of 40. Under the stricter rule adopted in 3.1 (outside
-the 10th to 90th percentile of peers), 7 of 40 stand out, about what chance alone would give,
-so these group comparisons are exploratory. One difference holds on both measures, outside the
-peer range and on a test against the peer median: workers without college are a little less
-under-represented in exposed jobs than elsewhere. Two others are worth noting but are not firm:
+the 10th to 90th percentile of peers), 7 of 40 stand out, fewer than the 11 or so chance alone
+would give, so these group comparisons are exploratory. Two differences hold on both measures,
+outside the peer range and on a test against the peer median: workers without college are a
+little less under-represented in exposed jobs than elsewhere, and White workers a little less
+over-represented. The second is why the Black-White gap is small here. Two points are worth
+noting but are not firm:
 
 - The gap between Black and White workers is the smallest of the 20 metros (−4.6 points, against
-  a typical −9), though once survey error is allowed for it could rank anywhere from 1st to 10th.
+  a typical −9), though once survey error is allowed for it ranks between 1st and 10th in 9 of 10 simulations.
 - Women's lead is slightly larger on the observed-use measure (+7.3 points). It differs from the
   peer median but lies inside the peer range.
 
@@ -609,7 +611,7 @@ jobs here: the roles named are facility managers, electricians and network techn
 Using AI tools needs a computer and an internet connection. On all three measures the region is
 inside the normal range of its peers (ACS 2025): 95.2% of households have broadband (8th of 20),
 4.7% have no internet subscription (8th), 3.1% have no computer (13th). Allowing for survey error,
-those ranks could lie anywhere from 4th to 13th, 5th to 11th and 13th to 16th. The result is the
+those ranks lie between 4th and 13th, 5th and 11th, and 13th and 16th in 9 of 10 simulations. The result is the
 same under the stricter peer rule adopted in 3.1.
 
 ![Broadband across metros](docs/figures/fig13_broadband_metros.png)
