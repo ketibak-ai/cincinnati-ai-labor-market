@@ -1,0 +1,179 @@
+"""Regression tests for version 3.1, which corrects 3.0 after the review in reviews/critique-v3.0.md.
+
+Each test recomputes a number 3.1 publishes from data/ (with no third-party libraries) and checks
+that REPORT_3.1.md, the web page and the CAIC companion note carry it, and that the claims 3.1
+withdraws are gone. The numbers 3.1 keeps from 3.0 stay covered by tests/test_study_3_0.py,
+tests/test_study_2_1.py and tests/test_study.py; run all four.
+
+Run:  python tests/test_study_3_1.py
+"""
+import csv
+import math
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = lambda f: os.path.join(ROOT, "data", f)
+CIN = "17140"
+Z10, Z05, Z80 = 1.2815516, 1.9599640, 0.8416212  # as in scripts/analyze_review_3_1.py
+
+
+def rows(f):
+    with open(D(f), encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def text(*p):
+    """The file with every run of whitespace collapsed to one space, so wrapped lines match."""
+    return " ".join(open(os.path.join(ROOT, *p), encoding="utf-8").read().split())
+
+
+def close(actual, expected, tol, what):
+    assert abs(float(actual) - expected) <= tol, "%s: expected %s, got %s" % (what, expected, actual)
+
+
+def median(v):
+    v = sorted(v); k = len(v)
+    return v[k // 2] if k % 2 else (v[k // 2 - 1] + v[k // 2]) / 2
+
+
+def phi(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+H1 = [r for r in rows("h1_ddd.csv") if r["outcome"] == "HirN" and r["young"] == "A03" and r["grouping"] == "tercile"]
+POWER = {r["measure"]: r for r in rows("h1_power_3_1.csv")}
+MEAS = ("lm_aioe", "eloundou", "aei", "ms")
+
+
+# ---------- F1: what the hiring test can detect ----------
+def test_mde_recomputed_from_permutation_band():
+    for m in MEAS:
+        c = [r for r in H1 if r["cbsa"] == CIN and r["measure"] == m]
+        assert len(c) == 1
+        c = c[0]
+        sd = (float(c["perm_p90"]) - float(c["perm_p10"])) / (2 * Z10)
+        mde10 = (Z10 + Z80) * sd
+        mde05 = (Z05 + Z80) * sd
+        close(POWER[m]["sd"], sd, 1e-9, m + " permutation SD")
+        close(POWER[m]["mde_one_sided_10"], mde10, 1e-9, m + " MDE, one-sided 10%")
+        close(POWER[m]["mde_two_sided_5"], mde05, 1e-9, m + " MDE, two-sided 5%")
+        # the published range is 17% to 23%
+        assert 0.165 <= 1 - math.exp(-mde10) <= 0.185, m
+        assert 0.215 <= 1 - math.exp(-mde05) <= 0.235, m
+        # the 3.0 figure (about 11%) was the 50%-power threshold: half the chance band
+        assert 0.10 <= 1 - math.exp(-(float(c["perm_p90"]) - float(c["perm_p10"])) / 2) <= 0.12, m
+
+
+def test_peer_shifted_probabilities():
+    expected = {"lm_aioe": 0.37, "eloundou": 0.15, "aei": 0.17, "ms": 0.10}
+    for m in MEAS:
+        est = float([r for r in H1 if r["cbsa"] == CIN and r["measure"] == m][0]["ddd"])
+        peers = [float(r["ddd"]) for r in H1 if r["cbsa"] != CIN and r["measure"] == m and r["p1"] == "True"]
+        assert len(peers) == 18, m
+        p = 1 - phi((est - median(peers)) / float(POWER[m]["sd"]))
+        close(p, expected[m], 0.005, m + " probability of Cincinnati's estimate if its true effect were the peer median")
+        close(POWER[m]["p_at_least_as_high_if_peer_median"], p, 1e-9, m)
+
+
+def test_report_states_corrected_threshold():
+    t = text("REPORT_3.1.md")
+    for s in ("17% to 23%", "37%, 15%, 17%", "10%", "though the test can rule out only a large effect"):
+        assert s in t, "REPORT_3.1.md should say %r" % s
+    for s in ("more than about 11%", "AI has not narrowed the entry door", "imprecise below a fall of about 11%",
+              "cannot rule out a modest effect", "falls to −0.05 or below", "falls to -0.05 or below"):
+        assert s not in t, "REPORT_3.1.md still carries the withdrawn claim %r" % s
+    page = text("docs", "index.html")
+    assert "17&ndash;23%" in page or "17% to 23%" in page, "the front page should carry the corrected threshold"
+    assert "more than about 11%" not in page
+    assert "fig02_hiring_test_3_1.png" in page and os.path.exists(os.path.join(ROOT, "docs", "figures", "fig02_hiring_test_3_1.png"))
+
+
+# ---------- F2: industry measure against occupation measure ----------
+def test_dilution_range():
+    d = {r["measure"]: r for r in rows("h1_dilution_3_1.csv")}
+    f = [float(d[m]["factor"]) for m in MEAS]
+    close(min(f), 0.46, 0.005, "smallest dilution factor")
+    close(max(f), 0.59, 0.005, "largest dilution factor")
+    for m in MEAS:
+        implied = 1 - math.exp(-(-math.log(1 - 0.19)) * float(d[m]["factor"]))
+        close(d[m]["implied_industry_pct"], implied, 1e-9, m + " implied industry-level shortfall")
+        assert 0.09 <= implied <= 0.12, m
+        assert implied < float(POWER[m]["mde_one_sided_10_pct"]), "the national effect should sit below what the test detects"
+    t = text("REPORT_3.1.md")
+    assert "9% to 12%" in t and "0.46" in t and "0.59" in t
+
+
+# ---------- F4: peer rule and rank ranges ----------
+def test_h17_rule_counts():
+    r = rows("h17_peer_rule_3_1.csv")
+    assert len(r) == 40
+    iqr = sum(x["iqr_flag"] == "True" for x in r)
+    wide = sum(float(x["gap_pts"]) < float(x["p10"]) or float(x["gap_pts"]) > float(x["p90"]) for x in r)
+    assert iqr == 19, iqr
+    assert wide == 7 == sum(x["p1090_flag"] == "True" for x in r), wide
+    # Benjamini-Hochberg at q < 0.10, recomputed
+    p = sorted((float(x["p_vs_median"]), i) for i, x in enumerate(r))
+    n, k = len(p), 0
+    for j, (pv, _) in enumerate(p, 1):
+        if pv <= 0.10 * j / n:
+            k = j
+    assert k == sum(x["bh_flag"] == "True" for x in r) == 7
+    both = sorted((x["measure"], x["group"]) for x in r if x["both_flag"] == "True")
+    assert both == [("aei", "No college"), ("aei", "White"), ("lm_aioe", "No college"), ("lm_aioe", "White")], both
+    t = text("REPORT_3.1.md")
+    assert "19 of 40" in t and "7 of 40" in t
+    # the text names both groups the data flag on both rules and both measures
+    assert "Two differences hold on both measures" in t and "White workers a little less over-represented" in t
+
+
+def test_h19_inside_wider_band():
+    for x in rows("h19_peer_rule_3_1.csv"):
+        c, lo, hi = float(x["cincinnati"]), float(x["peer_p10"]), float(x["peer_p90"])
+        assert lo <= c <= hi, x["measure"]
+
+
+def test_rank_ranges_published():
+    r = {x["measure"]: x for x in rows("rank_ranges_3_1.csv")}
+    assert (r["broadband"]["rank"], r["broadband"]["rank_p5"], r["broadband"]["rank_p95"]) == ("8", "4", "13")
+    assert (r["no_internet"]["rank_p5"], r["no_internet"]["rank_p95"]) == ("5", "11")
+    assert (r["no_computer"]["rank_p5"], r["no_computer"]["rank_p95"]) == ("13", "16")
+    t = text("REPORT_3.1.md")
+    for s in ("between 4th and 13th", "between 1st and 10th"):
+        assert s in t, s
+
+
+# ---------- F3, F5, F6: wording, structure, disclosure ----------
+def test_report_structure_and_disclosure():
+    t = text("REPORT_3.1.md")
+    assert "The problem is general, not an AI problem." not in t
+    assert "it is not concentrated in AI-exposed work" in t
+    assert "## About this report" in t and "## What version 3.1 changes" in t
+    for s in ("Author.", "Funding.", "Review.", "AI tools.", "Corrections."):
+        assert s in t, s
+    assert "### The labor-market answer" in t and "Companion tracker" in t
+    assert t.index("### The labor-market answer") < t.index("### Companion tracker") < t.index("## 5. Awareness")
+    assert os.path.exists(os.path.join(ROOT, "REPORT_3.0.md")), "3.0 stays in the repository unchanged"
+
+
+# ---------- F7: the CAIC companion note at the site root ----------
+def test_caic_note_corrected():
+    p = text("docs", "caic-framework.html")
+    assert "98.0% of projected openings arising from churn" not in p
+    assert "Byline not set" not in p
+    assert "2.0% of openings down to growth" in p
+    assert "Keti Bakiri" in p
+    # the published 1.0 copy stays as it was
+    assert "98.0% of projected openings arising from churn" in text("docs", "v1.0", "caic-framework.html")
+
+
+if __name__ == "__main__":
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    bad = 0
+    for t in tests:
+        try:
+            t(); print("ok  ", t.__name__)
+        except AssertionError as e:
+            bad += 1; print("FAIL", t.__name__, "-", e)
+    print("\n%d of %d passed" % (len(tests) - bad, len(tests)))
+    sys.exit(1 if bad else 0)

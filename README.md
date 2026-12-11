@@ -17,6 +17,28 @@ wages May 2025; projections 2022–2032; job postings collected 30 October 2026.
 
 ---
 
+## Version 3.1 (draft work, December 2026)
+
+**AI and Greater Cincinnati: Work, Institutions and Daily Life, version 3.1.** Keti Bakiri · Draft work.
+
+Corrects 3.0 after the review in [`reviews/critique-v3.0.md`](reviews/critique-v3.0.md). The data are
+unchanged. What changed: the hiring test can reliably detect only a relative fall of about 17% to
+23% (3.0 said 11%), so the entry-door finding no longer reads as a null; the gap between the
+industry-level test and occupation-level national research is sized; the peer rule for who holds
+exposed jobs and for digital access is the 10th to 90th percentile, with rank ranges; the report
+separates the labor-market answer from a companion tracker; an "About this report" section covers
+authorship, funding, review, AI tools and corrections; and the CAIC companion note at the site root
+no longer carries the withdrawn 98% reading. 3.0 stays as published.
+
+- Report: [`REPORT_3.1.md`](REPORT_3.1.md); web page built by `scripts/build_page_3_1.py` and published by `scripts/build_site_3_1.py` (3.0 moves to `docs/v3.0/`)
+- Presentation: PowerPoint `output/AI_and_Greater_Cincinnati_3.1.pptx`, built by `scripts/make_deck_3_1.js`
+- New analysis: `scripts/analyze_review_3_1.py` (test power, industry-versus-occupation dilution, peer rules, rank ranges); new chart `scripts/make_figures_3_1.py`
+- Pre-registration amendment for the peer rule: dated row in [`PREREGISTRATION_3.0.md`](PREREGISTRATION_3.0.md)
+- Checks: `python tests/test_study_3_1.py` (9 checks), run with the 3.0, 2.1 and 1.0 suites
+- Review of this version: [`reviews/critique-v3.1.md`](reviews/critique-v3.1.md)
+
+---
+
 ## Version 3.0 (draft work, 19 November 2026)
 
 **AI and Greater Cincinnati: Work, Institutions and Daily Life.** Keti Bakiri · Draft work.
