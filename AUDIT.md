@@ -1,8 +1,29 @@
 # Audit log — Cincinnati AI Labor Market
 
-This file has three parts. **Part 0** records what version 3.0 restored from 2.1 and 1.0 and
+This file has four parts. **Version 3.1** records the corrections made after the review of 3.0.
+**Part 0** records what version 3.0 restored from 2.1 and 1.0 and
 the corrections made while doing so. **Part I** records every change from 1.0 to 2.1 and why.
 **Part II** is 1.0's audit of the preliminary draft, unchanged.
+
+---
+
+# Version 3.1 — corrections after the review of 3.0 (11 December 2026)
+
+`reviews/critique-v3.0.md` found one critical and six major problems in 3.0. Version 3.1 fixes
+them in `REPORT_3.1.md`, the web page, the deck and the CAIC companion note. `REPORT_3.0.md` and
+`output/AI_and_Greater_Cincinnati_3.0.pptx` stay as published, and the 3.0 page moves to
+`docs/v3.0/`. No source data changed. New numbers come from `scripts/analyze_review_3_1.py` and
+are checked by `tests/test_study_3_1.py`.
+
+| Finding | What was wrong | What 3.1 does |
+|---|---|---|
+| F1 (critical) | 3.0 said the single-metro hiring test reliably detects a relative fall of more than about 11%. That figure is half the chance band, the point where the test has about 50% power. | At 80% power the test detects about 17% to 23% (`data/h1_power_3_1.csv`). The entry-door finding now reads "no detectable narrowing"; the precision note, attribution row, bull and bear cases, leading indicator, chart title and deck follow. The report adds the probability of Cincinnati's estimate if its true effect were the peer median (37%, 15%, 17%, 10%). |
+| F2 (major) | The test classifies industries; the national research classifies occupations. 3.0 did not size the gap. | A linear approximation, from the exposure scores of industries and occupations already in `data/`, puts the gap in exposure between the most and least exposed thirds of industries at 0.46 to 0.59 of the same gap for occupations, so the national 19% would show up here at about 9% to 12%, below what the test detects (`data/h1_dilution_3_1.csv`). The exact version needs a download blocked from this environment and is listed as not completed. |
+| F3 (major) | "The problem is general, not an AI problem" went beyond the evidence. | Reworded: the fall is as large where AI exposure is low, so it is not concentrated in AI-exposed work. Hire rates per resident aged 22 to 24 are listed as not completed (the source download was blocked from this environment). |
+| F4 (major) | The registered interquartile rule flags 19 of 40 group comparisons when chance alone flags about 20. | 3.1 adopts the 10th to 90th percentile rule (7 of 40) with a Benjamini-Hochberg check, labels H17 exploratory and adds rank ranges for H19. Dated amendment in `PREREGISTRATION_3.0.md`, made after every value had been seen. |
+| F5 (major) | Fifteen findings across six domains with no single labor-market answer. | Key findings now split into "The labor-market answer" (1 to 7) and a "Companion tracker" (8 to 15), with a matching heading before section 5. |
+| F6 (major) | No statement of authorship, affiliations, funding, review, AI-tool use or corrections. | New "About this report" section. Facts only the author knows are marked [TO FILL] or [TO CONFIRM] for her to complete before merge. |
+| F7 (major) | The site's root CAIC note carried the 98% churn reading that 2.1 withdrew, and a visible "Byline not set" instruction. | Replaced the 98% clause with the 2.1 reading, added the author's name, removed the instruction and added a dated correction line. The 1.0 copy stays as published. |
 
 ---
 
