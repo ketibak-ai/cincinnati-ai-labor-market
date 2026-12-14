@@ -84,7 +84,7 @@ affecting jobs, and they are updated on their own schedule.
    against 6.1% for Ohio and 7.3% for the US. This study cannot attribute the rise to data
    centers, and does not.
 10. **Data centers bring investment, little employment, and unsettled policy.** Data-center
-    industry jobs rose by 401 in 2022–2025. The region's one public job commitment is 120 jobs
+    industry jobs rose by 401 since ChatGPT: from 1,576 in 2022, the last full year before it, to 1,977 in 2025. The region's one public job commitment is 120 jobs
     for 250 megawatts. Ohio's sales-tax exemption for new projects is frozen, the main state bill
     has stalled, and on 3 November Trenton voters capped new data centers at 25 megawatts.
 11. **Household access to computers and the internet is typical of peer metros, but uneven
@@ -271,11 +271,10 @@ result is unchanged (+0.02 to +0.05; −0.03 on the fourth measure). Rate-sensit
 with little exposure, construction and durable manufacturing, show no young-worker decline
 relative to the comparison group.
 
-**Timing.** The gap for exposed industries was at its lowest in 2021–2022, before generative
-AI, and had turned positive on three of the four measures by 2025. The peer median on the
+**Timing.** The gap for exposed industries was at its lowest in 2021–2022, before ChatGPT, and had turned positive on three of the four measures by 2025. The peer median on the
 primary measure moved the other way after 2022.
 
-![Timing of the hiring test](docs/figures/fig15_hiring_timing.png)
+![Timing of the hiring test](docs/figures/fig15_hiring_timing_3_1.png)
 
 **Headcount.** Measured by employment instead of hires, the result is more negative (−0.01 to
 −0.12), and on the Microsoft measure it crosses both thresholds. On the primary measure and two
@@ -401,7 +400,7 @@ nothing that could be found.
 computing research and 8th on computing and data degrees. It has 4,906 fewer computing jobs
 than the national rate implies: 2,839 of the gap comes from its industry mix, 2,066 from
 lower computing employment within industries. Output per worker in the most exposed sectors
-grew 2.35% against 5.44% nationally: no sign yet of an AI productivity gain.
+grew 2.35% from 2022 to 2024, against 5.44% nationally: no sign yet of an AI productivity gain.
 
 ### Job postings that name AI, and who places them
 
@@ -470,7 +469,7 @@ The average full-service residential price (revenue divided by sales, EIA Form 8
 | Kentucky | 10.80¢ | 12.65¢ | 13.13¢ | +3.8% |
 | United States | 12.72¢ | 15.38¢ | 16.50¢ | +7.3% |
 
-![Electricity prices](docs/figures/fig12_electricity_prices.png)
+![Electricity prices](docs/figures/fig12_electricity_prices_3_1.png)
 
 By the pre-registered rule, **Duke Energy Ohio's rise was faster than its comparators'**: it
 beat both Ohio and the US by more than 2 points. Since 2019 its price is up 52%. In the latest
@@ -517,8 +516,8 @@ available: 250 MW committed. For scale, the Chamber puts the Columbus region at 
   employ about 50 people. Across Ohio's tax-exemption agreements, facilities other than Amazon's
   pledged about 30 jobs each.
 - *At least 1,000 more jobs in the data-center industry: not met.* In the six metro counties
-  with published figures, employment in data processing and hosting rose from 1,576 in 2022 to
-  1,977 in 2025, a gain of 401. Warren County more than doubled, from 230 to 511. Butler County,
+  with published figures, employment in data processing and hosting rose since ChatGPT, from 1,576 in 2022, the last
+  full year before it, to 1,977 in 2025, a gain of 401. Warren County more than doubled, from 230 to 511. Butler County,
   where the largest project is being built, is withheld in every year from 2022, so the test
   cannot see it. The Columbus region gained 1,220 over the same period.
 - *At least 1,100 permanent jobs committed in signed agreements: not met.* The Trenton
@@ -803,7 +802,7 @@ governments has published rules for its own use of AI, and none of its organizat
 AI's effect on jobs.
 
 **The exponential gap.** This argument holds that technology improves faster than institutions
-adapt (2021). Its author's June 2026 report put generative-AI sales at $110 billion in the 12
+adapt. Its author's June 2026 report put generative-AI sales at $110 billion in the 12
 months to June, excluding China, growing about three times faster than the mobile or internet
 waves. By 7 December 2026 his newsletter put AI revenue over the past twelve months at $212 billion,
 without saying whether that counts generative AI only or excludes China. In a
@@ -823,7 +822,7 @@ them to; the City budgets for AI without a staff policy; three hospital systems 
 patients without saying how patients are told.
 
 **The skeptics.** Acemoglu's expectation of modest gains fits the output data so far: output per
-worker in the region's exposed sectors grew 2.35% in 2022–24, against 5.44% nationally. Autor's
+worker in the region's exposed sectors grew 2.35% from 2022, the last full year before ChatGPT, to 2024, against 5.44% nationally. Autor's
 question, whether AI extends workers' expertise or replaces it, is the right one to ask of each
 deployment. The hospital systems' own language points toward extending it. That is what
 organizations say, and it has not been measured.

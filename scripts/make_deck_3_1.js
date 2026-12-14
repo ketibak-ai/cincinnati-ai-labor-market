@@ -165,7 +165,7 @@ s.addNotes("This is the test designed to catch the effect national research warn
 
 s = slide("Content", "Work");
 title(s, "The result survives the interest-rate checks, but one metro's test is imprecise");
-s.addImage({ path: path.join(ROOT, "docs", "figures", "fig15_hiring_timing.png"), x: 0.6, y: 1.5, w: 7.4, h: 4.6 });
+s.addImage({ path: path.join(ROOT, "docs", "figures", "fig15_hiring_timing_3_1.png"), x: 0.6, y: 1.5, w: 7.4, h: 4.6 });
 bullets(s, ["Rates: without information, finance and real estate the result is unchanged (+0.02 to +0.05; -0.03 on one measure); rate-sensitive, low-exposure industries show no young-worker decline",
   "Timing: the gap was lowest in 2021-22, before generative AI, and positive on three measures by 2025",
   "Precision: chance alone spans about 0.23 log points, so one metro's test reliably flags only a fall of about 17% to 23% or more",
@@ -314,7 +314,7 @@ s.addNotes("Household electricity is where AI's infrastructure could reach every
 
 s = slide("Content", "Daily life");
 title(s, "Data centers bring investment and tax base, and few permanent jobs");
-stat(s, 0.6, 1.7, 3.85, "+401", "data-center industry jobs, 2022-2025 (six counties with published figures)");
+stat(s, 0.6, 1.7, 3.85, "+401", "data-center industry jobs since ChatGPT: 1,576 in 2022 to 1,977 in 2025 (six counties with published figures)");
 stat(s, 4.73, 1.7, 3.85, "250 MW", "data-center load under contract with Duke Energy Ohio from 2028", HEX.teal);
 stat(s, 8.86, 1.7, 3.85, "120", "jobs promised for the 250 MW Trenton campus by 2035 (0.48 per MW)");
 bullets(s, ["A further 1,080 MW has been submitted to the grid operator but is not under contract",

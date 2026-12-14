@@ -67,6 +67,7 @@ also corrected the chance rates for the peer rule and the groups flagged on both
 | 16:47 | #9 merged | Opening summary published. |
 | 16:49 | #10 | "What version 3.1 changes" taken off the website at the author's request and moved word for word into this file (Version 3.1 section). Its link in the page navigation is gone with it. |
 | 16:49 | #10 merged | Published. |
+| 18:52 | #11 | Wording and chart labels only, at the author's word: 2022 now reads as the last full year before ChatGPT (live 30 November 2022), and 2021–2022 as the before period. Data-center jobs "since ChatGPT: from 1,576 in 2022, the last full year before it, to 1,977 in 2025" in key finding 10 and section 6, shorter form on the page board and the deck. Output per worker "from 2022 to 2024" in section 6 and "from 2022, the last full year before ChatGPT, to 2024" in the Outlook. Timing check: "lowest in 2021–2022, before ChatGPT". The timing and electricity-price charts redrawn as new 3.1 files with 2021–2022 shaded and labeled "Before ChatGPT" (the 3.0 archive keeps its charts). Book year "(2021)" dropped from the exponential gap lens (kept in Sources). Hiring test years stay 2018–19 against 2023–25, at the author's word. No numbers or methods changed. New test. |
 
 ---
 

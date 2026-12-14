@@ -1,5 +1,6 @@
-"""Draw the one chart that version 3.1 changes: the hiring test (figure 2), retitled so it no longer
-claims a null. Output: docs/figures/fig02_hiring_test_3_1.png. The 3.0 figure stays as it was.
+"""Draw the charts that version 3.1 changes. First the hiring test (figure 2), retitled so it no longer
+claims a null (docs/figures/fig02_hiring_test_3_1.png), then the timing and price charts with 2021-22 marked
+as before ChatGPT (fig15_hiring_timing_3_1.png, fig12_electricity_prices_3_1.png). The 3.0 figures stay as they were.
 
 Adds, for each measure, the band of chance results for Cincinnati (10th to 90th percentile of
 1,000 random industry groupings) so a reader can see how small a change the test can tell apart.
@@ -93,3 +94,72 @@ ax.set_xlabel("Change in the young-to-experienced hiring ratio, exposed minus\nl
 finish(fig, "fig02_hiring_test_3_1", "Census LEHD Quarterly Workforce Indicators; 2018-19 against 2023-25; 31 metros in the three peer sets (grey) plus Cincinnati, four exposure measures.",
        "Each grey dot is a peer metro. Negative = 22-24-year-olds lost ground in exposed industries after 2022. A Cincinnati result inside the shaded band is within chance. Only 9 of the 31 grey metros meet the test's conditions for a narrowing on two or more measures.", title="Peer metros taken together lean negative. Cincinnati shows no change the test can detect.")
 
+# ---------------------------------------------------------------------------------------------
+# 3.1 versions of two 3.0 charts, relabeled at the author's word (14 Dec 2026): 2021 and 2022 are
+# marked as the years before ChatGPT (live 30 Nov 2022). Same data and method as the 3.0 charts,
+# which stay as they were for the 3.0 archive page.
+BEFORE = "#faeee6"
+
+
+def style(ax, axis="x"):
+    ax.grid(axis=axis, color=GRID, lw=0.7); ax.set_axisbelow(True); ax.tick_params(length=0)
+
+
+# 15. Timing of the hiring test, each year against 2018-19; 2020 omitted as in 3.0.
+E = pd.read_csv(P("data", "h1_event_time.csv"))
+P1 = set(pd.read_csv(P("data", "peer_sets.csv")).query("p1 == True").CBSA)
+names = {"lm_aioe": "Language-model exposure", "eloundou": "GPT exposure", "aei": "Observed use", "ms": "AI applicability"}
+fig, ax = plt.subplots(figsize=(7.4, 4.6)); fig.subplots_adjust(left=0.1, right=0.74)
+ax.axvspan(2020.6, 2022.45, color=BEFORE, lw=0)
+ax.text(2020.68, 0.062, "Before ChatGPT\n(2021-22)", fontsize=7.5, color=INK2, va="top")
+ax.axvspan(2022.55, 2025.4, color=GRID, alpha=0.45, lw=0)
+ax.text(2022.65, 0.062, "After ChatGPT\n(2023-25)", fontsize=7.5, color=INK2, va="top")
+ax.axhline(0, color=INK2, lw=0.8)
+pm = (E[E.cbsa.isin(P1) & (E.measure == "lm_aioe") & (E.year != 2020)].groupby("year").gap_vs_pre.median())
+ax.plot(pm.index, pm.values, color=GREY, lw=1.4, ls="--")
+labels = []
+for m in ("eloundou", "aei", "ms", "lm_aioe"):
+    s_ = E[(E.cbsa == CIN) & (E.measure == m)].set_index("year").gap_vs_pre
+    col, lw = (BLUE, 2.2) if m == "lm_aioe" else ("#7d7c76", 1.1)
+    for seg in ([2018, 2019], [2021, 2022, 2023, 2024, 2025]):
+        ax.plot(seg, s_.loc[seg].values, color=col, lw=lw, marker="o", ms=3.5 if m == "lm_aioe" else 2.5)
+    labels.append([s_.loc[2025], names[m], col, m == "lm_aioe"])
+labels.append([pm.loc[2025], "Peer median,\nlanguage-model", INK2, False])
+labels.sort(key=lambda r: r[0])
+for k in range(1, len(labels)):
+    labels[k][0] = max(labels[k][0], labels[k - 1][0] + 0.0085)
+for yv, txt, col, bold in labels:
+    ax.text(2025.15, yv, txt, fontsize=7.5, color=col, va="center", fontweight="bold" if bold else "normal")
+ax.set_ylim(-0.1, 0.065)
+ax.set_xticks([2018, 2019, 2021, 2022, 2023, 2024, 2025]); ax.set_xlim(2017.7, 2025.4)
+ax.set_ylabel("Gap against 2018-19 (log points)"); style(ax, "y")
+ax.set_title("Below zero = young workers losing ground in exposed industries", fontsize=8.5, color=INK2, loc="left")
+finish(fig, "fig15_hiring_timing_3_1", "Census LEHD Quarterly Workforce Indicators, private sector, new hires; "
+       "industries classified from national 2022 staffing patterns. 2020 omitted (excluded from the test; incomplete series). "
+       "Peer median: the Chamber's peers with hiring data. ChatGPT went live on 30 November 2022.",
+       sub="Greater Cincinnati, new hires aged 22-24 against 35-54, in the most against the least AI-exposed third of industries, "
+           "each year compared with 2018-19.",
+       title="The gap was lowest before ChatGPT, and positive on three of four measures by 2025")
+
+# 12. Household electricity prices, 2019-2025.
+E = pd.read_csv(P("data", "h18_electricity_prices.csv"))
+E = E[E.basis == "full service"]
+fig, ax = plt.subplots(figsize=(7.4, 4.6)); fig.subplots_adjust(left=0.08, right=0.79, bottom=0.14)
+spec = [("Duke Energy Ohio", BLUE, "-", 2.4), ("Duke Energy Kentucky", ORANGE, "-", 2.0),
+        ("Ohio", INK2, "-", 1.4), ("United States", GREY, "--", 1.6)]
+for area, col, ls, lw in spec:
+    s_ = E[E.area == area].sort_values("year")
+    ax.plot(s_.year, s_.cents_per_kwh, color=col, ls=ls, lw=lw, marker="o", ms=3.5)
+    v = s_.cents_per_kwh.iloc[-1]; r = (v / s_[s_.year == 2023].cents_per_kwh.iloc[0] - 1) * 100
+    ypos = {"Duke Energy Ohio": 18.0, "Ohio": 16.75, "United States": 15.5, "Duke Energy Kentucky": 13.86}[area]
+    ax.text(2025.12, ypos, f"{area}\n{v:.1f}¢, {r:+.0f}% since 2023", va="center", fontsize=7.8, color=INK)
+ax.axvspan(2020.55, 2022.45, color=BEFORE, lw=0, zorder=0)
+ax.text(2020.62, 8.25, "Before ChatGPT\n(2021-22)", fontsize=7.5, color=INK2, va="bottom")
+ax.axvspan(2022.95, 2025.05, color=GRID, alpha=0.45, lw=0, zorder=0)
+ax.set_xlim(2018.8, 2025.1); ax.set_ylim(8, 18.5); ax.set_ylabel("Cents per kWh")
+style(ax, "y")
+finish(fig, "fig12_electricity_prices_3_1", "EIA Form 861, residential revenue ÷ sales for full-service customers, 2019-2025 (nominal). "
+       "About 60% of Duke Energy Ohio's households buy power from another supplier and are not in its line.",
+       sub="Average residential price. Light band: 2021-2022, before ChatGPT. Grey band: 2023-2025, the period of the pre-registered comparison.",
+       title="Duke Energy Ohio's household price rose twice as fast as Ohio's and the nation's in 2023-2025")
+print("3.1 timing and electricity charts written")
