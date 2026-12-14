@@ -93,8 +93,8 @@ def convert(md):
 
 
 md = open(os.path.join(REPO_DIR, "REPORT_3.1.md"), encoding="utf-8").read()
-# 3.1: the page starts at the first "## " section, so "About this report" and "What version 3.1
-# changes" (which come before the key findings) are on the page too.
+# 3.1: the page starts at the first "## " section, so "What version 3.1 changes" (before the key
+# findings) is on the page too. "About this report" is the last section.
 body, toc = convert("## " + md.split("\n## ", 1)[1])
 
 # Title and byline come from the top of REPORT_3.1.md: every "# " line before the first "## " is a
@@ -163,11 +163,12 @@ a:hover{text-decoration:underline}
 .by{margin:0 0 18px;color:var(--ink2);font-size:15px}
 .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:780px;margin:0 0 30px}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.col{background:#fff;border:1px solid var(--soft);border-radius:6px;padding:18px 20px 8px}
+.col{background:#fff;border:1px solid var(--soft);border-radius:6px;padding:18px 20px 8px;container-type:inline-size}
 .col h3{font:800 18px/1.2 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px;color:var(--ink);padding-bottom:8px;border-bottom:3px solid var(--bright)}
 .fig1{padding:12px 0;border-top:1px solid var(--line)}
 .fig1:first-of-type{border-top:0}
-.big{font:900 clamp(26px,2.6vw,34px)/1.05 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 4px;color:var(--deep);white-space:nowrap}
+.big{font:900 clamp(26px,2.6vw,34px)/1.05 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 4px;color:var(--deep);text-wrap:balance;overflow-wrap:break-word}
+@supports (font-size:1cqi){.big{font-size:clamp(20px,13cqi,34px)}}
 .lab{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
 .note{margin:16px 0 0;font-size:14px;color:var(--ink2)}
 .nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
@@ -177,7 +178,7 @@ a:hover{text-decoration:underline}
 main{max-width:880px;margin:0 auto;padding:12px max(4vw,16px) 64px}
 h2{font:800 clamp(26px,3vw,32px)/1.15 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:56px 0 14px;text-wrap:balance}
 h3{font:800 21px/1.3 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:32px 0 8px}
-p,li{max-width:70ch}
+p,li{max-width:70ch;overflow-wrap:break-word}
 .kicker{margin:26px 0 4px;font:800 13px/1.3 Mulish,sans-serif;color:var(--deep);text-transform:none}
 ol,ul{padding-left:1.4em}li{margin:0 0 10px}
 li::marker{color:var(--teal);font-weight:700}
@@ -202,14 +203,14 @@ footer a{color:var(--bright)}
 <p class="by">%(byline)s</p>
 <p class="lead">%(lead)s</p>
 <div class="board">%(board)s</div>
-<p class="note">The 15-county metro, compared with the 19 peer metros the Cincinnati Regional Chamber uses. Every test was registered before its data were seen.</p>
+<p class="note">The 15-county metro, compared with the 19 peer metros the Cincinnati Regional Chamber uses (18 in the hiring test, since Michigan's hiring data end in 2021). Every test was registered before its data were seen.</p>
 </div></header>
 <nav class="nav" aria-label="Sections"><div class="scroll">%(nav)s</div></nav>
 <main>
 %(body)s
 </main>
 <footer class="band"><div class="in">
-<p>Keti Bakiri &middot; Draft work, version 3.1. An independent study with no affiliation with any research institution. See &ldquo;About this report&rdquo; above.</p>
+<p>Keti Bakiri &middot; Draft work, version 3.1. An independent study with no affiliation with any research institution. See &ldquo;About this report&rdquo; at the end.</p>
 <p>Companion note for the Cincinnati AI Catalyst&rsquo;s draft metrics: <a href="%(caic)s">measuring against the regional AI framework</a>.</p>
 <p>Code, data and tests: <a href="%(repo)s">github.com/ketibak-ai/cincinnati-ai-labor-market</a>. Earlier versions: <a href="%(arch)s">all versions</a>.</p>
 </div></footer>

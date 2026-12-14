@@ -13,19 +13,6 @@ repository. This version carries forward the comparative tests of version 2.1 an
 regional-institutions record of version 1.0, and supersedes both. Information is as of 30
 November 2026.*
 
-## About this report
-
-- **Author.** Keti Bakiri, writing independently. She volunteers with the Cincinnati AI
-  Catalyst, unpaid. She holds no paid role with any organization named in this report.
-- **Funding.** None. The study is unfunded.
-- **Review.** No outside reader has reviewed this version yet. An automated reviewer set up in
-  this repository (`.claude/agents/research-critic.md`) critiqued versions 3.0 and 3.1 against
-  the standard of a metropolitan policy report. Its critiques are in `reviews/`.
-- **AI tools.** Claude, Anthropic's AI assistant, was used to write and run code, draft and
-  edit text, and check figures. Commits it co-wrote are marked in the repository history. Every number in this report is reproduced from `data/` by the tests in `tests/`.
-- **Corrections.** Report an error by email to keti.bakiri@outlook.com. Corrections are
-  logged with dates in `AUDIT.md`.
-
 ## What version 3.1 changes
 
 Version 3.1 responds to the critical and major findings of the review of 3.0
@@ -56,7 +43,7 @@ listed in `AUDIT.md`, in the section for version 3.1.
    out only a large effect.** After 2022, hiring of
    22-to-24-year-olds in the industries most exposed to AI moved no differently from hiring in
    less-exposed industries. Across the peer metros taken together it leans negative, but only
-   4 of the Chamber's 18 peers meet the test's conditions for a narrowing entry door on two or
+   4 of the 18 Chamber peers with hiring data meet the test's conditions for a narrowing entry door on two or
    more measures. The result
    survives the checks for the 2022–23 interest-rate shock, but one metro's test is imprecise:
    it can reliably detect only a relative fall of about 17% to 23% or more, and an effect of the
@@ -81,7 +68,7 @@ listed in `AUDIT.md`, in the section for version 3.1.
    Kentucky's and 20% of Indiana's use AI, against 24% nationally. Per person, use of one
    company's AI assistant runs at 0.59 of the national rate in Ohio, 0.61 in Indiana and 0.39 in
    Kentucky.
-7. **The region builds less AI than it trains for.** It ranks 16th of 20 peers on AI patents
+7. **The region builds less AI than it trains for.** It ranks 16th of the 20 metros compared on AI patents
    per resident, 14th on university computing research and 8th on computing graduates. It has
    about 4,900 fewer computing jobs than the national rate implies; 58% of that gap is its
    industry mix.
@@ -156,7 +143,8 @@ Four terms are kept apart throughout, because most writing on AI and jobs blurs 
 being used), **attributed displacement** (an employer's own words about its own job cuts) and
 **awareness** (people convening around AI).
 
-**Peers.** The primary comparison is the Chamber's 19 peers in *State of the Region 2026*. Two
+**Peers.** The primary comparison is the Chamber's 19 peers in *State of the Region 2026*.
+Michigan's hiring data end in 2021, so the hiring test uses 18 of them and leaves out Detroit. Two
 further sets, one chosen by population and one by industry structure, were fixed by rule in
 advance and used to check the central result.
 
@@ -233,7 +221,7 @@ A narrowing entry door required three things together: a fall of at least 0.05 l
 (about 5%), a result outside the range that random groupings of industries produce, and the
 same direction on at least two exposure measures. **None of the three is met.**
 
-| Exposure measure | Cincinnati | Range chance produces (10th–90th percentile) | Median of Chamber peers | Cincinnati's rank from the bottom, of 19 |
+| Exposure measure | Cincinnati | Range chance produces (10th–90th percentile) | Median of Chamber peers | Cincinnati's rank from the bottom, of 19 (itself and 18 peers) |
 |---|---|---|---|---|
 | Language-model exposure | +0.010 | −0.115 to +0.129 | −0.022 | 14 |
 | GPT exposure | +0.014 | −0.109 to +0.116 | −0.077 | 18 |
@@ -1031,3 +1019,16 @@ Derek Thompson, *Abundance* (2025). Azeem Azhar, *The Exponential Age* (2021); [
 Trends; AI Tinkerers chapter pages; CincyAI for Humans newsletter archive.
 
 **Study repository and website.** Every version's code, data and tests: [github.com/ketibak-ai/cincinnati-ai-labor-market](https://github.com/ketibak-ai/cincinnati-ai-labor-market). Website: [ketibak-ai.github.io/cincinnati-ai-labor-market](https://ketibak-ai.github.io/cincinnati-ai-labor-market/).
+
+## About this report
+
+- **Author.** Keti Bakiri, writing independently. She volunteers with the Cincinnati AI
+  Catalyst, unpaid. She holds no paid role with any organization named in this report.
+- **Funding.** None. The study is unfunded.
+- **Review.** No outside reader has reviewed this version yet. An automated reviewer set up in
+  this repository (`.claude/agents/research-critic.md`) critiqued versions 3.0 and 3.1 against
+  the standard of a metropolitan policy report. Its critiques are in `reviews/`.
+- **AI tools.** Claude, Anthropic's AI assistant, was used to write and run code, draft and
+  edit text, and check figures. Commits it co-wrote are marked in the repository history. Every number in this report is reproduced from `data/` by the tests in `tests/`.
+- **Corrections.** Report an error by email to keti.bakiri@outlook.com. Corrections are
+  logged with dates in `AUDIT.md`.

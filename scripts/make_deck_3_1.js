@@ -153,14 +153,14 @@ const meas = [["lm_aioe", "Language-model exposure"], ["eloundou", "GPT exposure
 const med = (v) => { v = v.slice().sort((a, b) => a - b); const k = v.length; return k % 2 ? v[(k - 1) / 2] : (v[k / 2 - 1] + v[k / 2]) / 2; };
 const cinD = meas.map(([m]) => +n(H1.find((r) => r.cbsa === "17140" && r.measure === m).ddd).toFixed(3));
 const peerD = meas.map(([m]) => +med(H1.filter((r) => r.p1 === "True" && r.measure === m).map((r) => n(r.ddd))).toFixed(3));
-s.addChart(pres.charts.BAR, [{ name: "Greater Cincinnati", labels: meas.map((x) => x[1]), values: cinD }, { name: "Median of 19 peers", labels: meas.map((x) => x[1]), values: peerD }],
+s.addChart(pres.charts.BAR, [{ name: "Greater Cincinnati", labels: meas.map((x) => x[1]), values: cinD }, { name: "Median of 18 peers", labels: meas.map((x) => x[1]), values: peerD }],
   Object.assign({ x: 0.6, y: 1.6, w: 7.9, h: 4.8, barDir: "col", barGrouping: "clustered", chartColors: [HEX.copper, HEX.grey], showValue: true, dataLabelPosition: "outEnd",
     dataLabelFormatCode: "+0.00;-0.00;0.00", valAxisLabelFormatCode: "0.00", showLegend: true, legendPos: "t", valAxisMinVal: -0.2, valAxisMaxVal: 0.1, barGapWidthPct: 60,
     showTitle: true, title: "Change in young workers' share of hires, exposed vs less-exposed industries (log points)", titleFontSize: 12, titleColor: HEX.ink2 }, AX));
 txt(s, "How the test works", { x: 8.9, y: 1.7, w: 3.8, h: 0.4, fontSize: 18, bold: true, color: K.text2, fontFace: "Cambria" });
 bullets(s, ["Hires aged 22-24 against 35-54", "Most exposed third of industries against least exposed", "2018-19 against 2023-25, on four exposure measures",
   "Every Cincinnati value is inside the range chance alone produces"], { x: 8.9, y: 2.25, w: 3.8, h: 3.8, fontSize: 15 });
-source(s, "Census Quarterly Workforce Indicators; triple difference with a permutation test. Peers: the Chamber's 19 peer metros.");
+source(s, "Census Quarterly Workforce Indicators; triple difference with a permutation test. Peers: the Chamber's 19 peer metros, 18 with hiring data (Detroit has none after 2021).");
 s.addNotes("This is the test designed to catch the effect national research warns about: AI first showing up as fewer openings for young people in the jobs it can do. In Greater Cincinnati the change is close to zero on all four ways of measuring exposure, and inside what chance alone produces. In the typical peer metro it is negative on all four. So AI may be narrowing the entry door elsewhere; the test finds no sign of it here, but it could miss an effect of the national size. This is the most direct labor-market test in the study.");
 
 s = slide("Content", "Work");
@@ -170,7 +170,7 @@ bullets(s, ["Rates: without information, finance and real estate the result is u
   "Timing: the gap was lowest in 2021-22, before generative AI, and positive on three measures by 2025",
   "Precision: chance alone spans about 0.23 log points, so one metro's test reliably flags only a fall of about 17% to 23% or more",
   "Headcount version leans negative (-0.01 to -0.12): reported as mixed"], { x: 8.3, y: 1.6, w: 4.4, h: 4.8, fontSize: 13, paraSpaceAfter: 6 });
-source(s, "Census Quarterly Workforce Indicators; 1,000-draw permutation test; peers: the Chamber's 19.");
+source(s, "Census Quarterly Workforce Indicators; 1,000-draw permutation test; peers: the Chamber's 19, 18 with hiring data.");
 s.addNotes("Three checks a skeptical economist would ask for. First, the 2022-23 rate rises hit finance and tech, the most exposed industries, just as generative AI arrived. Remove information, finance and real estate and the result does not change, and the rate-sensitive industries with little exposure show no young-worker decline. Second, timing: the gap was lowest before generative AI and had turned positive on three of four measures by 2025, while the peer median fell. Third, precision: chance alone spans about a quarter of a log point, so a single metro's test can reliably detect only a relative fall of about 17 to 23 percent or more. The national estimate, 19 percent across occupations, would show up in this industry-level test at about 9 to 12 percent, so the test could miss it. What supports reading Cincinnati as favorable is the combination of estimates near zero on all four measures and a position near the favorable end of the peers on every one. The consistency of the peers' negative results shows a widespread pattern, but a national shock to young workers would look the same, so it does not prove AI caused it.");
 
 s = slide("Content", "Work");
