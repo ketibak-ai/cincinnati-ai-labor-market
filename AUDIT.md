@@ -50,6 +50,7 @@ also corrected the chance rates for the peer rule and the groups flagged on both
 | 15:40 | #5 merged | Key finding 1 headline "Job growth is ordinary, not slow." became "Job growth kept pace with the nation." in the report, page and deck. |
 | 16:05 | issue #6 | Adding Kentucky and Indiana to the 98% replacement figure put on hold at the author's request. The plan and the missing data are recorded in the issue. Kentucky statewide, 2024–2034: 96.7% of annual openings come from replacement. The live text is unchanged. |
 | 16:35 | #8 | Outlook (Section 10) lenses named by their idea only: comparative advantage, the capacity to build, AI and workers, the exponential gap. Writers credited only in Sources (Section 13), at the author's request. Each lens updated from the writers' own posts, 2024 to 13 December 2026, read at the source; paid sections not read and marked. The June 2026 State of the AI Economy report now read in the original. The New York Times site could not be read, so that columnist's entries are unchanged and the February 2026 episode is no longer cited. Deck slide and page rebuilt; new test checks that no lens writer is named outside Sources. Then, at the author's request, the exponential gap lens added the Engels' Pause parallel and the six-scenario model from the 12 December post (scenario details paid). |
+| 16:40 | #8 merged | Outlook lenses named by idea published, at the author's word. |
 
 ---
 
