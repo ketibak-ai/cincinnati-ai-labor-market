@@ -93,8 +93,8 @@ def convert(md):
 
 
 md = open(os.path.join(REPO_DIR, "REPORT_3.1.md"), encoding="utf-8").read()
-# 3.1: the page starts at the first "## " section, so "What version 3.1 changes" (before the key
-# findings) is on the page too. "About this report" is the last section.
+# 3.1: the page starts at the first "## " section (the key findings). "What version 3.1 changes"
+# moved to AUDIT.md on 14 Dec 2026. "About this report" is the last section.
 body, toc = convert("## " + md.split("\n## ", 1)[1])
 
 # Title and byline come from the top of REPORT_3.1.md: every "# " line before the first "## " is a

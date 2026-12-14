@@ -19,19 +19,6 @@ repository. This version carries forward the comparative tests of version 2.1 an
 regional-institutions record of version 1.0, and supersedes both. Information is as of 30
 November 2026.*
 
-## What version 3.1 changes
-
-Version 3.1 responds to the critical and major findings of the review of 3.0
-(`reviews/critique-v3.0.md`). The data are unchanged. The hiring test can detect a relative
-fall of about 17% to 23%, not 11% as 3.0 said, so the entry-door finding is reworded. The gap
-between an occupation-level effect and the industry-level test is now estimated. The "not an AI
-problem" wording is narrowed. The rule for calling a result "Cincinnati-specific" is
-tightened, and ranks from survey data carry a range. The findings are grouped into the
-labor-market answer and a companion tracker. The note on the report above is new. Each change is
-listed in `AUDIT.md`, in the section for version 3.1.
-
----
-
 ## Key findings
 
 ### The labor-market answer
