@@ -15,18 +15,14 @@ November 2026.*
 
 ## About this report
 
-- **Author.** Keti Bakiri, writing independently. **[TO FILL: any affiliation with an
-  organization named in this report, such as the Cincinnati AI Catalyst, the Cincinnati Regional
-  Chamber, REDI Cincinnati or JobsOhio, including unpaid or volunteer roles. Name each, or write
-  "None".]**
-- **Funding.** **[TO FILL: who paid for this work, or "None. The study is unfunded."]**
-- **Review.** **[TO FILL: outside readers and what each read, or "No outside reader has
-  reviewed this version."]** An automated reviewer set up in this repository
-  (`.claude/agents/research-critic.md`) critiqued version 3.0 against the standard of a
-  metropolitan policy report. Its critiques are in `reviews/`.
-- **AI tools.** **[TO CONFIRM: Claude, Anthropic's AI assistant, was used to write and run code,
-  draft and edit text, and check figures. Commits it co-wrote are marked in the repository
-  history.]** Every number in this report is reproduced from `data/` by the tests in `tests/`.
+- **Author.** Keti Bakiri, writing independently. She volunteers with the Cincinnati AI
+  Catalyst, unpaid. She holds no paid role with any organization named in this report.
+- **Funding.** None. The study is unfunded.
+- **Review.** No outside reader has reviewed this version yet. An automated reviewer set up in
+  this repository (`.claude/agents/research-critic.md`) critiqued versions 3.0 and 3.1 against
+  the standard of a metropolitan policy report. Its critiques are in `reviews/`.
+- **AI tools.** Claude, Anthropic's AI assistant, was used to write and run code, draft and
+  edit text, and check figures. Commits it co-wrote are marked in the repository history. Every number in this report is reproduced from `data/` by the tests in `tests/`.
 - **Corrections.** **[TO CONFIRM: report an error by opening an issue on the GitHub
   repository.]** Corrections are logged with dates in `AUDIT.md`.
 
