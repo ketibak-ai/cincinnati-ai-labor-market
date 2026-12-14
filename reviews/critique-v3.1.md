@@ -2,165 +2,145 @@
 
 | | |
 |---|---|
-| Version reviewed | 3.1 (`REPORT_3.1.md`, `PREREGISTRATION_3.0.md` with its 11 December 2026 amendment row, `docs/index.html`, `docs/caic-framework.html`) |
-| Commit | `5122ec8` on branch `study-3.1` ("Version 3.1: fix the critical and major findings of the 3.0 review", 11 December 2026) |
-| Date of review | 11 December 2026 |
+| Version reviewed | 3.1 as it now stands (`REPORT_3.1.md`, `PREREGISTRATION.md` and `PREREGISTRATION_3.0.md` with its 11 December 2026 amendment row, `docs/index.html`, `docs/caic-framework.html`, the 3.1 deck) |
+| Commit | `f4991da` on branch `study-3.1` ("3.1: soften the peer contrast and cite the Cleveland Fed district survey"). Commits since the first run of this review: `de7d9fe`, `171581b`, `b4e8348`, `f4991da` |
+| Date of review | 14 December 2026 (second run; the first run, on 11 December 2026, reviewed commit `5122ec8`) |
 | Standard | Brookings Metro policy report (see `.claude/agents/research-critic.md`) |
-| Reviewer | `research-critic` agent, second run |
-| Read | `REPORT_3.1.md` (all), the diff against `REPORT_3.0.md`, `AUDIT.md` (Version 3.1 section), `CALCULATIONS.md` (3.1 rows), `README.md` (3.1 section), `PREREGISTRATION_3.0.md` (amendments), `docs/index.html`, `docs/caic-framework.html`, `scripts/analyze_review_3_1.py`, `scripts/make_figures_3_1.py`, `tests/test_study_3_1.py`, `data/h1_power_3_1.csv`, `data/h1_dilution_3_1.csv`, `data/h17_peer_rule_3_1.csv`, `data/h19_peer_rule_3_1.csv`, `data/rank_ranges_3_1.csv`, `data/h1_ddd.csv`, `data/h17_exposure_by_group.csv`, `data/h1_hires_by_age_group_cincinnati.csv`, `output/review_3_1_trace.txt`, figure 2 (3.1), the text of the 3.1 deck (extracted from the slide XML) |
-| Not read | Raw files that are gitignored; the staffing-pattern and population files that could not be downloaded from this environment (listed in `REPORT_3.1.md` section 9) |
-| Tests | `tests/test_study.py` 16 of 16, `tests/test_study_2_1.py` 24 of 24, `tests/test_study_3_0.py` 18 of 18, `tests/test_study_3_1.py` 9 of 9. All 67 pass. |
+| Reviewer | `research-critic` agent, re-run on the corrected 3.1 |
+| Read | The diff from `5122ec8` to `f4991da` in full: `REPORT_3.1.md`, `AUDIT.md` (Version 3.1 section), `CALCULATIONS.md` (3.1 rows), `docs/index.html`, `scripts/make_figures_3_1.py`, `scripts/build_page_3_1.py`, `scripts/make_deck_3_1.js`, `scripts/analyze_review_3_1.py`, `tests/test_study_3_1.py`, `output/review_3_1_trace.txt`; figure 2 as rebuilt (`docs/figures/fig02_hiring_test_3_1.png`); the text of every slide of `output/AI_and_Greater_Cincinnati_3.1.pptx` (extracted from the slide XML); `README.md` (3.1 section); `PREREGISTRATION.md` H1 decision rule (lines 143-150); `data/h1_ddd.csv` (recomputed); the Cleveland Fed brief (PDF, see Sources) |
+| Not read | Raw files that are gitignored; the staffing-pattern and population files that could not be downloaded from this environment (listed in `REPORT_3.1.md` section 9). Findings carried over unchanged were not re-examined beyond checking that their text is still present. |
+| Tests | `tests/test_study.py` 16 of 16, `tests/test_study_2_1.py` 24 of 24, `tests/test_study_3_0.py` 18 of 18, `tests/test_study_3_1.py` 11 of 11 (two new checks: `test_peer_rule_counts`, `test_cleveland_fed_cited`). All 69 pass, run with `python3 -I` on 14 December 2026. |
 
 ## Verdict
 
-Version 3.1 fixes the one critical problem in 3.0. The power of the hiring test is now computed
-correctly (17% to 23% at 80% power), the entry-door finding no longer states a null, and the
-report adds an honest "suggestive, not firm" reading of Cincinnati's position. It would still
-not pass a Brookings Metro editor today, for two reasons. First, the contrast with peers ("it fell
-behind in most peers", "the typical peer shows the pattern Cincinnati lacks") is stronger than the
-study's own rule supports: only 4 of the Chamber's 18 peers with data meet the registered
-definition of a narrowing entry door, and on the primary measure Cincinnati cannot be told apart
-from the peer median. Second, the opening claim that "no employer attributes job cuts to AI" now
-sits beside a Cleveland Fed survey, published within the report's information date, in which 12%
-of Fourth District firms say AI is reducing employment or hiring. The "About this report" section
-has the right structure; its placeholders must be filled, and one outside reader found, before
-release. These changes take days, not months.
+The two major findings of the first run are fixed. The report no longer sets Cincinnati against
+"most peers": it says the peers lean negative as a group and gives the counts, and those counts
+(9 of 31, 4 of 18) recompute exactly from `data/h1_ddd.csv` and are now tested. The Cleveland Fed
+district survey is cited with the right figures, sample, dates and geography, in the summary, the
+attribution table, section 4, section 9, the vintage table and the sources; every number checks
+against the brief's PDF. No Critical or Major finding remains. The fixes introduced two moderate
+problems in one paragraph: "most single peers, like Cincinnati, show no change their own test can
+detect" is wrong for 23 of 31 peers on one measure, and "the full pre-registered rule" describes a
+stricter rule than the one registered. A Brookings Metro editor would still not take it as it
+stands. The three changes that matter most now: one outside reader before release (F7), an
+interval for what the hiring test rules out (F3), and a scope and companion note the Catalyst can
+use (F8, F9).
 
 ## What already meets the bar
 
 - The power calculation is done the right way, stored in `data/h1_power_3_1.csv`, documented in
-  `CALCULATIONS.md` and checked by `tests/test_study_3_1.py:50-65`.
+  `CALCULATIONS.md` and checked by `tests/test_study_3_1.py`.
+- The peer contrast is now stated at the strength the data support, with counts, in the report,
+  page, figure and deck, and a test recomputes the counts from `data/` and blocks the old wording
+  (`tests/test_study_3_1.py:92-112`).
+- The Cleveland Fed survey is reported with its sample size, field dates, geography, the
+  multiple-answer caveat and the limit that no metro figure exists (`REPORT_3.1.md:395-401`).
+  Section 9 says what the brief does not describe (`:751-753`).
+- "About this report" is complete: a disclosed unpaid volunteer role with the Cincinnati AI
+  Catalyst, no funding, no outside reader yet (said plainly), the use of AI tools, and a
+  corrections route (`REPORT_3.1.md:16-27`). No placeholder remains in the report or the page.
 - The report states plainly that Cincinnati's favorable position is "suggestive, not firm" and gives
-  the probability under the peer median (`REPORT_3.1.md:268-272`). Few regional studies do this.
-- The industry-versus-occupation gap is sized, labeled an approximation, and the exact version is
-  listed as not completed with the reason (`REPORT_3.1.md:273-279`, `:732-735`).
-- The peer-rule change is logged as a dated amendment that says it was made after every value was
-  seen (`PREREGISTRATION_3.0.md:153`). Both rules' results are kept.
-- Version 3.0 stays as published, and every 3.1 change is listed in `AUDIT.md`.
-- Figure 2 is retitled as the 3.0 review asked and shows Cincinnati's chance range.
-- The "About this report" section covers author, affiliation, funding, review, AI tools and
-  corrections, the six items the 3.0 review asked for.
+  the probability under the peer median (`REPORT_3.1.md:268-272`).
+- The peer-rule change is logged as a dated amendment, and every 3.1 change, including those made
+  after the first run of this review, is listed in `AUDIT.md`.
 
 ## Findings
 
 | ID | Severity | Type | Dimension | Summary | Status |
 |---|---|---|---|---|---|
-| F1 | Major | Inference | Benchmarks and causal claims | The contrast with peers is stronger than the study's own rule supports | New (residual of 3.0 F1) |
-| F2 | Major | Inference | Currency and coverage | "No employer attributes job cuts to AI" omits a Cleveland Fed survey published before the information date | New |
-| F3 | Moderate | Inference | Uncertainty | "Rule out" is stated with the detection threshold, not with an interval | New |
-| F4 | Moderate | Method | Measurement validity | The dilution estimate mixes scales, populations and stock with flow | Residual of 3.0 F2 |
-| F5 | Moderate | Method | Uncertainty and benchmarks | Chance rate for the new peer rule is understated; ranks on other survey data still carry no range | Residual of 3.0 F4 |
-| F6 | Moderate | Error | Measurement | "One difference holds on both measures": the data show two | New |
-| F7 | Moderate | Presentation | Disclosure | Placeholders are unguarded and already on the built web page; the deck has no disclosure; no outside reader yet | Residual of 3.0 F6 |
-| F8 | Moderate | Presentation | Policy relevance (CAIC) | The CAIC note is still a 1.0 derivative that contradicts 3.x findings | Residual of 3.0 F7 |
-| F9 | Moderate | Presentation | Question and scope | Still one report with 15 numbered findings | Residual of 3.0 F5 |
-| F10 | Moderate | Inference | Causal claims | "No sign yet of an AI productivity gain" | Open (3.0 F8) |
-| F11 | Moderate | Measurement | Coverage | Data-center jobs counted in NAICS 518210 only | Open (3.0 F9) |
-| F12 | Moderate | Currency | Literature | Benchmark number updated, but no engagement with work that reads the evidence differently | Partly fixed (3.0 F10) |
-| F13 | Moderate | Method | Uncertainty | Chance band omits QWI error and keeps its loose label | Open (3.0 F11) |
-| F14 | Moderate | Coverage | Selection bias | Job-posting measures unchanged | Open (3.0 F12) |
-| F15 | Moderate | Method | Measurement | Institutional registers: one coder, no verification contact | Open (3.0 F13) |
-| F16 | Moderate | Presentation | Literature | Outlook leans on commentary read second-hand | Open (3.0 F14) |
-| F17 | Moderate | Method | Reproducibility | No pinned environment, one-command rebuild, CI or archived release | Open (3.0 F15) |
-| F18 | Moderate | Method | Measurement | Electricity price comparison: partial coverage, nominal, one window | Open (3.0 F16) |
-| F19 | Minor | Presentation | Benchmarks | Peer counts still shift (18, 19, 31, 32, 33) | Open (3.0 F17) |
-| F20 | Minor | Presentation | Benchmarks | "38% highly exposed" still has no benchmark | Open (3.0 F18) |
-| F21 | Minor | Presentation | Provenance | Several "as of" dates | Open (3.0 F19) |
-| F22 | Minor | Presentation | Consistency | Small wording and pointer errors | New |
+| F1 | Major | Inference | Benchmarks and causal claims | The contrast with peers was stronger than the study's own rule supports | **Fixed** |
+| F2 | Major | Inference | Currency and coverage | "No employer attributes job cuts to AI" omitted a Cleveland Fed survey | **Fixed** |
+| F3 | Moderate | Inference | Uncertainty | "Rule out" is stated with the detection threshold, not with an interval | Open |
+| F4 | Moderate | Method | Measurement validity | The dilution estimate mixes scales, populations and stock with flow | Open |
+| F5 | Moderate | Method | Uncertainty and benchmarks | Chance rates now right; other survey ranks still carry no range | Partly fixed |
+| F6 | Moderate | Error | Measurement | "One difference holds on both measures": the data show two | **Fixed** |
+| F7 | Moderate | Presentation | Disclosure | Placeholders filled; deck has no disclosure; no outside reader yet | Partly fixed |
+| F8 | Moderate | Presentation | Policy relevance (CAIC) | The CAIC note is still a 1.0 derivative that contradicts 3.x findings | Open |
+| F9 | Moderate | Presentation | Question and scope | Still one report with 15 numbered findings | Open |
+| F10 | Moderate | Inference | Causal claims | "No sign yet of an AI productivity gain" | Open |
+| F11 | Moderate | Measurement | Coverage | Data-center jobs counted in NAICS 518210 only | Open |
+| F12 | Moderate | Currency | Literature | Cleveland Fed now engaged; work that reads the evidence differently still is not | Partly fixed |
+| F13 | Moderate | Method | Uncertainty | Chance band omits QWI error and keeps its loose label | Open |
+| F14 | Moderate | Coverage | Selection bias | Job-posting measures unchanged | Open |
+| F15 | Moderate | Method | Measurement | Institutional registers: one coder, no verification contact | Open |
+| F16 | Moderate | Presentation | Literature | Outlook leans on commentary read second-hand | Open |
+| F17 | Moderate | Method | Reproducibility | No pinned environment, one-command rebuild, CI or archived release | Open |
+| F18 | Moderate | Method | Measurement | Electricity price comparison: partial coverage, nominal, one window | Open |
+| F23 | Moderate | Error | Benchmarks | "Most single peers, like Cincinnati, show no change their own test can detect": 23 of 31 do on one measure | New |
+| F24 | Moderate | Method | Benchmarks and pre-registration | "The full pre-registered rule" is stricter than the rule as registered; the peer count depends on the reading | New |
+| F19 | Minor | Presentation | Benchmarks | Peer counts still shift (18, 19, 31, 32, 33), now inside figure 2 as well | Open |
+| F20 | Minor | Presentation | Benchmarks | "38% highly exposed" still has no benchmark | Open |
+| F21 | Minor | Presentation | Provenance | Several "as of" dates | Open |
+| F22 | Minor | Presentation | Consistency | Small wording and pointer errors; check counts out of date in README and deck | Partly fixed |
+| F25 | Minor | Presentation | Consistency | "At or near the favorable end ... on every one" against "three of four" | New |
+| F26 | Minor | Presentation | Provenance and balance | Cleveland Fed survey: one balancing figure omitted, labels, deck and indicator gaps | New |
 
-Counts for 3.1: Critical 0, Major 2, Moderate 16, Minor 4.
+Counts for 3.1 as it now stands (open and partly fixed findings): **Critical 0, Major 0,
+Moderate 17, Minor 6.** First run: Critical 0, Major 2, Moderate 16, Minor 4. Fixed since: F1, F2,
+F6. New: F23, F24, F25, F26.
 
 ---
 
-### F1. The contrast with peers is stronger than the study's own rule supports
+### F1. The contrast with peers (fixed)
 
-- **Severity / type / dimension:** Major / Inference / Benchmarks and causal claims
-- **Where:**
-  - `REPORT_3.1.md:6`: "hiring of young workers into AI-exposed industries has held up here, as far
-    as the test can detect, while it fell behind in most peers".
-  - `REPORT_3.1.md:62`: "In most of the region's peer metros it fell behind."
-  - `REPORT_3.1.md:250`: "**The typical peer shows the pattern Cincinnati lacks.**"
-  - `REPORT_3.1.md:826-827` (bull case): "no narrowing ... that the test can detect, unlike most of
-    its peers".
-  - Figure 2 title: "Most peer metros show a narrowing entry door."
-  - The same opening sentence on `docs/index.html`.
-- **Problem:** These sentences set Cincinnati against its peers. A policymaker will read Cincinnati
-  as an outlier that escaped what the others suffered. The evidence is weaker than that. "Fell
-  behind" here means only that the estimate is below zero. By the study's own registered rule
-  (a fall of at least 0.05, outside the chance range, on at least two measures) most peers show no
-  narrowing either. And on the primary measure, Cincinnati sits in the middle of the peers. The
-  report's own limits paragraph says the position is "suggestive, not firm" (`:270`), but the
-  summary, the key finding, the subhead, the figure title and the bull case do not carry that.
-- **Evidence:** From `data/h1_ddd.csv` (new hires, ages 22-24, terciles), applying the registered
-  rule to each comparison metro with its own permutation band:
+- **Severity / type / dimension:** Major / Inference / Benchmarks and causal claims. Status: fixed.
+- **Where it was:** summary, key finding 2, the section 3 subhead, the bull case, figure 2 title,
+  the page board and the deck.
+- **What changed:**
+  - `REPORT_3.1.md:6`: "while peer metros as a group lean the other way".
+  - `:58-59`: "Across the peer metros taken together it leans negative, but only 4 of the
+    Chamber's 18 peers meet this study's own definition of a narrowing entry door."
+  - `:247-251`: subhead "Taken together, the peers lean negative", with "9 of the 31 and 4 of the
+    Chamber's 18 peers with data show a narrowing entry door".
+  - `:837-838` (bull case): "it sits at the favorable end of its peers on three of four measures".
+  - Figure 2 (`scripts/make_figures_3_1.py:93-94`): title "Peer metros taken together lean
+    negative. Cincinnati shows no change the test can detect."; subtitle "Only 9 of 31 peers meet
+    the study's rule for a narrowing." The PNG in `docs/figures/` matches the script.
+  - Page: lead sentence, board label "peer metros lean negative as a group"
+    (`scripts/build_page_3_1.py:121`), and the section 3 paragraph match the report
+    (`docs/index.html:65-66`, `:115`).
+  - Deck: summary notes, work-slide title, bull-case bullet and notes
+    (`scripts/make_deck_3_1.js:119`, `:150`, `:465`, `:473`); the built pptx carries them
+    (slides 6 and 30).
+  - `tests/test_study_3_1.py:92-112` recomputes the counts and fails on the old phrases.
+- **Evidence:** Recomputed with `python3 -I` from `data/h1_ddd.csv` (HirN, A03, tercile; 31
+  comparison metros). Metros meeting "DDD at or below −0.05 and below its own permutation 10th
+  percentile" on 0, 1, 2, 3, 4 measures: 8, 14, 3, 5, 1. On two or more: 9 of 31; of the 18
+  Chamber peers with data, 4. "Three of four measures": Cincinnati's rank from the bottom among
+  itself and the 18 peers is 14, 18, 18, 19 of 19 (language-model, GPT, observed use, AI
+  applicability). Both statements are accurate and consistent across report, page, chart and deck.
+- **Residual:** two new problems in the subhead paragraph (F23, F24) and one consistency slip
+  (F25). None restores the overstatement.
 
-  | Measures meeting the rule | 0 | 1 | 2 | 3 | 4 |
-  |---|---|---|---|---|---|
-  | Comparison metros (of 31) | 8 | 14 | 3 | 5 | 1 |
+### F2. Cleveland Fed district survey (fixed)
 
-  Nine of 31 comparison metros, and 4 of the 18 Chamber peers with data, meet the rule on two or
-  more measures. On the primary measure (language-model exposure), 1 of 31 metros falls below its
-  own 10th-percentile chance bound, where chance alone would put about 3 (10% of 31). The Chamber
-  peer median on that measure is −0.022, short of the −0.05 threshold, and Cincinnati ranks 14th
-  from the bottom of 19. `data/h1_power_3_1.csv` gives a 37% chance of an estimate as high as
-  Cincinnati's if its true change were the peer median. The peer pattern is strong only on the
-  Microsoft measure (23 of 31 below their own bound). What is solid is the pooled picture: signs
-  lean negative across metros, and the pooled ACS test finds 8% to 13% (`:251-254`). That describes
-  the peers as a group. It does not show that Cincinnati differs from them.
-- **Fix:**
-  1. Opening sentence: "...has shown no change the test can detect. Across peer metros as a group,
-     the same measure leans negative; Cincinnati sits at the favorable end on three of four
-     measures, but on the primary measure it cannot be told apart from the typical peer."
-  2. Key finding 2, second sentence: "Across the peer metros taken together the change leans
-     negative, but only 4 of the Chamber's 18 peers meet this study's own definition of a narrowing
-     entry door."
-  3. Subhead at `:250`: "Taken together, the peers lean negative." Add the 9 of 31 and 4 of 18
-     counts beside the sign counts.
-  4. Figure 2 title: "Taken together, peer metros lean negative. Neither Cincinnati nor most single
-     peers show a change the test can detect." Shade each peer's own band, or say in the subtitle
-     that most grey dots also lie inside their own chance range.
-  5. Bull case: replace "unlike most of its peers" with "at the favorable end of its peers on three
-     of four measures".
-  6. Add a check to `tests/test_study_3_1.py` that recomputes the 9 of 31 and 4 of 18 counts.
-
-### F2. "No employer attributes job cuts to AI" omits regional Fed evidence
-
-- **Severity / type / dimension:** Major / Inference / Currency of the literature and coverage
-- **Where:** `REPORT_3.1.md:6` ("no employer attributes job cuts to AI"); `:701` ("**No
-  evidence**: no employer statement attributes a cut to AI"); `:741-742` ("The Cleveland Fed's
-  survey of Fourth District firms was identified but not re-read, and no figure from it is used").
-- **Problem:** The claim rests on public statements by named employers and, as section 9 says, on
-  no layoff notices. The Federal Reserve Bank of Cleveland, whose district includes Cincinnati,
-  published survey results on 23 November 2026, before the report's information date of
-  30 November. Its firms report AI reducing employment or hiring at a non-trivial rate. A Fed
-  regional economist reading the summary would raise this first. The absence of a named-employer
-  statement is real, but the sentence reads as a statement about the region's employers in general.
-- **Evidence:** Hillier, Huettner and Isler, "SORCE Insights: 2026 Update on Employment Conditions
-  and Outlook for Fourth District Firms", Cleveland Fed District Data Brief, 23 November 2026
-  (survey fielded 29 October to 5 November 2026; AI question n = 186). As read from the brief's
-  web page: 12% of firms said AI is reducing employment or hiring, 10% that it is increasing
-  employment, 52% that it is transforming their workforce and 51% no impact (several answers
-  allowed); the share citing AI automation as an important factor restraining hiring plans rose
-  from 8% to 23%; in the March and September 2026 surveys over 85% reported no change in overall
-  staffing from AI. The Cleveland District section of the Beige Book of 25 November 2026 reports
-  firms "using AI to limit hiring amid soft demand". These are district figures, not metro figures,
-  self-reported by a non-random panel, and the numbers above should be confirmed against the PDF.
-- **Fix:**
-  1. Opening sentence: "no named employer here has attributed a job cut to AI; in a Cleveland Fed
-     survey of the wider district in late 2026, 12% of firms said AI was reducing their employment
-     or hiring."
-  2. Attribution row at `:701`: "**No named-employer evidence**; district survey evidence of some
-     reduced hiring (Cleveland Fed, November 2026)."
-  3. Read the brief in full, add it to section 4 next to the Census BTOS figures with its sample,
-     dates and geography, and add it to the vintage table and the leading indicators (the 23% figure
-     is a natural bear-case signal).
-  4. Remove `:741-742` or replace it with what was read.
+- **Severity / type / dimension:** Major / Inference / Currency and coverage. Status: fixed.
+- **What changed:** summary (`REPORT_3.1.md:6`): "no named employer here attributes job cuts to AI,
+  though 12% of firms in a Cleveland Fed survey of the wider district say AI is reducing their
+  employment or hiring". New paragraph "Effect on jobs, as firms report it" (`:395-401`). Attribution
+  row (`:711`): "**No named-employer evidence** ... 12% of firms said AI was reducing their
+  employment or hiring". Section 9 bullet (`:751-753`) replaces "identified but not re-read". Vintage
+  table row (`:951`) and sources (`:981-983`). The page carries the same text (`docs/index.html:65`,
+  `:141`, `:204`, `:210`); the deck carries it in the summary notes and as "No named employer" on
+  the attribution slide (slide 27). `tests/test_study_3_1.py:115-121` checks the wording.
+- **Evidence:** Checked against Hillier, Huettner and Isler, "SORCE Insights: 2026 Update on
+  Employment Conditions and Outlook for Fourth District Firms" (PDF, dated 11.23.2026). Every figure
+  in the report matches: n = 186 for the AI question; 12% reducing employment or hiring, 10%
+  increasing employment, 52% transformative effect on the workforce, 51% no impact; question
+  "Choose as many as apply"; fielded 29 October to 5 November 2026; AI automation as a factor
+  restraining hiring plans "from 8 to 23 percent" between the 2025 and 2026 surveys, from the
+  question "What are the three most important factors, if any, restraining your hiring plans?";
+  district "Ohio, western Pennsylvania, eastern Kentucky, and the northern panhandle of West
+  Virginia"; the brief does not describe how firms are selected. The 12% figure is stated the same
+  way in the report, page and deck notes.
+- **Residual:** smaller points of balance and labeling (F26). The Beige Book of 25 November 2026
+  and a leading-indicator row are not added (see F26 and "What a serious study would add").
 
 ### F3. "Rule out" is stated with the detection threshold, not an interval
 
-- **Severity / type / dimension:** Moderate / Inference / Uncertainty and power
-- **Where:** `REPORT_3.1.md:59-60` ("though the test can rule out only a large effect");
-  `:63-65`; `:698` ("cannot detect a fall smaller than about 17% to 23%").
+- **Severity / type / dimension:** Moderate / Inference / Uncertainty and power. Status: open.
+- **Where:** `REPORT_3.1.md:55-56` ("though the test can rule out only a large effect");
+  `:59-62`; `:708` ("cannot detect a fall smaller than about 17% to 23%").
 - **Problem:** The minimum detectable effect describes the design before the data are seen. What
   the data rule out depends on the estimate. For a reader, "rule out" means an interval. The report
   gives none, so the headline uses the right words with the wrong number.
@@ -175,8 +155,8 @@ Counts for 3.1: Critical 0, Major 2, Moderate 16, Minor 4.
   | AI applicability | −0.044 | 0.089 | −0.191 | larger than 17.4% |
 
   The diluted national effect (9% to 12%, `data/h1_dilution_3_1.csv`) lies inside every interval,
-  so the report's conclusion stands. The SD is the spread of random industry groupings; it omits
-  QWI's own error (F13), so these bounds are if anything too narrow.
+  so the report's conclusion stands. The SD omits QWI's own error (F13), so these bounds are if
+  anything too narrow.
 - **Fix:** Add the table to the precision paragraph (`:261-272`) and `data/h1_power_3_1.csv`. Key
   finding 2: "the data rule out a relative fall larger than about 11% to 17%; an effect of the
   national size, diluted to about 9% to 12% at industry level, is not ruled out." Keep the 17% to
@@ -184,230 +164,282 @@ Counts for 3.1: Critical 0, Major 2, Moderate 16, Minor 4.
 
 ### F4. The dilution estimate mixes scales, populations and stock with flow
 
-- **Severity / type / dimension:** Moderate / Method / Measurement validity
-- **Where:** `REPORT_3.1.md:64-65`, `:273-279`; `scripts/analyze_review_3_1.py:102-131`
+- **Severity / type / dimension:** Moderate / Method / Measurement validity. Status: open.
+- **Where:** `REPORT_3.1.md:61-62`, `:273-279`; `scripts/analyze_review_3_1.py:102-131`
   (`dilution_table`).
-- **Problem:** The 9% to 12% figure is a useful first sizing and is labeled an approximation. Four
-  choices could move it, and the reader is told about only one (linearity):
-  1. Occupations are cut into thirds (`weighted_thirds`, k = 3). The national study groups
-     occupations by exposure quintile, so its exposed-versus-unexposed gap is wider than a
-     thirds-based gap. Using thirds makes the factor larger and the implied industry effect larger.
-  2. Weights are all national employment (occupations from May 2025 OEWS, industries from May
-     2022), not young hires, whose occupational mix differs.
-  3. The national 19% is a shortfall in the employment stock of 22-to-25-year-olds. The test
-     measures the hire flow of 22-to-24-year-olds. A stock shortfall that builds over three years
-     does not map one-to-one onto a hire rate.
-  4. Linearity in exposure scores whose zero point is arbitrary (the Felten score is standardized).
-- **Evidence:** `data/h1_dilution_3_1.csv`: factors 0.59, 0.52, 0.50, 0.46 from tercile and third
-  means. Unverified in direction for items 2 and 3, because the staffing-pattern file is not in
-  the repository.
-- **Fix:** List all four assumptions at `:278-279`. Point to the headcount check (`:301-304`) as
-  the closer like-for-like test of a stock effect, and report its detection threshold beside the
-  hires figure. When the staffing-pattern file is reachable, run `run_exact_dilution()` with
-  quintiles as well as thirds.
+- **Problem:** The 9% to 12% figure is labeled an approximation, but four choices could move it and
+  the reader is told about only one (linearity): (1) occupations cut into thirds, while the national
+  study uses quintiles, which widens its gap and so enlarges the factor; (2) weights are all national
+  employment, not young hires; (3) the national 19% is a stock shortfall for ages 22 to 25, the test
+  a hire flow for ages 22 to 24; (4) linearity in scores with an arbitrary zero.
+- **Evidence:** `data/h1_dilution_3_1.csv`: factors 0.59, 0.52, 0.50, 0.46. Direction of items 2
+  and 3 unverified (staffing-pattern file not in the repository).
+- **Fix:** List all four assumptions at `:278-279`; point to the headcount check as the closer
+  stock test with its own detection threshold; run `run_exact_dilution()` with quintiles and thirds
+  when the file is reachable.
 
-### F5. The chance rate for the new peer rule is understated, and other survey ranks carry no range
+### F5. Chance rates corrected; other survey ranks still carry no range
 
-- **Severity / type / dimension:** Moderate / Method / Uncertainty and benchmarks
-- **Where:** `REPORT_3.1.md:368-371` ("7 of 40 stand out, about what chance alone would give");
-  `CALCULATIONS.md` 3.1 row ("chance gives about 20 and 8"); `scripts/analyze_review_3_1.py:195-196`;
-  `REPORT_3.1.md:906-909` ("ranks from survey estimates are reported with the range...");
-  `scripts/analyze_review_3_1.py:249` ("covariance ignored: conservative").
-- **Problem:**
-  1. With 19 peers, a 20th value from the same distribution falls below the k-th smallest peer with
-     probability k / 20. The interpolated 10th percentile sits at the 2.8th smallest value, so the
-     chance of falling outside the 10th to 90th percentile is about 2 × 2.8 / 20 = 28%, or about
-     11 of 40, not 8. For the interquartile rule it is about 2 × 5.5 / 20 = 55%, or 22 of 40. The
-     conclusion (exploratory) is stronger, not weaker, but the stated chance rates are wrong. The
-     40 comparisons are also not independent (women and men mirror each other).
-  2. The Benjamini-Hochberg check tests Cincinnati against the peer median as a fixed number, using
-     only Cincinnati's standard error. With real differences between metros, this flags values
-     that are ordinary among peers. That is why women, men and the top pay fifth on the observed-use
-     measure are flagged by it while lying inside the peer range.
-  3. The methods say ranks from survey estimates carry a range, but only the ACS access ranks and
-     the Black-White gap do. OEWS exposure ranks (`:333-338`), the CES job-growth rank (`:52`,
-     `:202`, preliminary data), the Google Trends rank (`:100`, `:461`, a sampled index) and the
-     hiring ranks (`:238`) carry none.
-  4. For the Black-White gap, both gaps are measured against the same all-worker share, so their
-     covariance is negative. Ignoring it understates the standard error of their difference: the
-     comment "conservative" has the direction reversed, and the 1st-to-10th range is somewhat too
-     narrow (magnitude unverified).
-- **Fix:** Correct the chance rates in the report, `CALCULATIONS.md` and the trace. Describe the
-  median test as "differs from the peer median" only, as `:377-378` already does for women.
-  Either add ranges for OEWS, CES and Trends ranks or narrow the methods sentence to the ranks that
-  have them. Compute the Black-White gap's standard error from the replicate weights directly.
+- **Severity / type / dimension:** Moderate / Method / Uncertainty and benchmarks. Status: partly
+  fixed.
+- **Fixed:** the chance rates. `REPORT_3.1.md:370` now reads "7 of 40 stand out, fewer than the 11
+  or so chance alone would give"; `CALCULATIONS.md` (3.1 row) gives "about 22 and 11" with the
+  k / 20 reasoning; `scripts/analyze_review_3_1.py:195-196` and `output/review_3_1_trace.txt` match;
+  `AUDIT.md` is updated.
+- **Still open:**
+  1. The Benjamini-Hochberg check tests Cincinnati against the peer median as a fixed number using
+     only Cincinnati's standard error. `:380` describes the women result correctly ("differs from
+     the peer median but lies inside the peer range"); the methods do not say this is all the test
+     shows.
+  2. The methods say "ranks from survey estimates are reported with the range in which 90% of
+     10,000 simulated draws fall" (`:917-918`). OEWS exposure ranks, the CES job-growth rank
+     (preliminary data), the Google Trends rank and the hiring ranks (`:235`) still carry none.
+  3. `scripts/analyze_review_3_1.py:249` still says "covariance ignored: conservative". Both group
+     gaps are measured against the same all-worker share, so their covariance is negative in the
+     difference and ignoring it makes the standard error too small, not conservative (magnitude
+     unverified).
+- **Fix:** Narrow the methods sentence to the ranks that have ranges, or add ranges for the others.
+  Correct the comment and compute the Black-White standard error from the replicate weights.
 
-### F6. "One difference holds on both measures": the data show two
+### F6. Groups flagged on both measures (fixed)
 
-- **Severity / type / dimension:** Moderate / Error / Measurement (H17)
-- **Where:** `REPORT_3.1.md:371-373`: "One difference holds on both measures, outside the peer
-  range and on a test against the peer median: workers without college..."; `:375-376` calls the
-  Black-White gap "not firm".
-- **Problem:** White workers also meet both rules on both measures. Their share of exposed jobs is
-  closer to the all-worker share than in peer metros. That is the main reason Cincinnati's
-  Black-White gap is the smallest of the 20. Calling one component firm and the gap it drives "not
-  firm" without saying so will confuse a careful reader. The error does not touch a key finding.
-- **Evidence:** `data/h17_peer_rule_3_1.csv`, `both_flag` is True for four rows: language-model
-  White (gap +1.2 against peers' 10th to 90th percentile +2.0 to +5.0, q < 0.001), language-model
-  No college, observed-use White (+1.1 against +1.2 to +3.2, q = 0.056) and observed-use No college.
-  `tests/test_study_3_1.py:122-123` asserts exactly these four, so the test and the text disagree.
-- **Fix:** "Two differences hold on both measures... workers without college are a little less
-  under-represented in exposed jobs than elsewhere, and White workers a little less
-  over-represented. The second is why the Black-White gap is small here, though its rank is
-  uncertain." Add a text check to the test.
+- **Severity / type / dimension:** Moderate / Error / Measurement. Status: fixed.
+- **Evidence:** `REPORT_3.1.md:371-374`: "Two differences hold on both measures ... workers without
+  college are a little less under-represented ... and White workers a little less over-represented.
+  The second is why the Black-White gap is small here." This matches `data/h17_peer_rule_3_1.csv`
+  (`both_flag` True for White and No college on both measures). `tests/test_study_3_1.py:158-159`
+  checks the text. The page carries the same paragraph.
 
-### F7. Disclosure: structure adequate, but nothing stops release with placeholders
+### F7. Disclosure: placeholders filled; deck and outside review still missing
 
-- **Severity / type / dimension:** Moderate / Presentation / Independence, review and disclosure
-- **Where:** `REPORT_3.1.md:16-31`; the same block in `docs/index.html` (built page, in the
-  "About this report" section); `output/AI_and_Greater_Cincinnati_3.1.pptx` (no disclosure text
-  found in the slides).
-- **Problem:** The section has the six items a Brookings reader expects. The bracketed facts are
-  for the author and must be filled before publication; that is not a defect of the method. Three
-  things remain. (a) No test fails while "[TO FILL" or "[TO CONFIRM" remains, and the built web
-  page already contains them, so a merge to the published branch would publish them. (b) The deck,
-  which is what a Chamber or Catalyst audience will see, carries no disclosure. (c) The only review
-  so far is by an agent configured in the author's own repository. The text says it is automated,
-  which is honest, but it is not independent review and should say so.
-- **Fix:** Add a test in `tests/test_study_3_1.py` that fails if either marker appears in
-  `REPORT_3.1.md`, `docs/index.html` or the deck text. Add a one-slide "About this report" to the
-  deck. In the Review line add: "This automated review is not independent review." Before release,
-  send the draft to one labor economist and one regional practitioner and log their comments in
-  `AUDIT.md`.
+- **Severity / type / dimension:** Moderate / Presentation / Independence, review and disclosure.
+  Status: partly fixed.
+- **Fixed:** All bracketed facts are filled (`REPORT_3.1.md:16-27`): an unpaid volunteer role with
+  the Cincinnati AI Catalyst, no paid role with any organization named, no funding, "No outside
+  reader has reviewed this version yet", the AI tools used, and an e-mail address for corrections.
+  A search finds no "[TO FILL" or "[TO CONFIRM" in the report or `docs/index.html`. The Review line
+  now says plainly that no outside reader has seen the work, which answers the earlier point that
+  automated review is not independent review.
+- **Still open:** (a) The deck has no "About this report" slide; a search of the slide text finds no
+  funding, affiliation or AI-tools statement. A Chamber or Catalyst audience sees the deck first, and
+  the author's volunteer role with the Catalyst matters most to that audience. (b) No outside reader.
+  (c) No test guards against placeholders returning in a later version.
+- **Fix:** Add a one-slide disclosure to `scripts/make_deck_3_1.js` with the same five lines. Send
+  the draft to one labor economist and one regional practitioner and log their comments in
+  `AUDIT.md`. Add a placeholder check to the test suite.
 
 ### F8. The CAIC note is still a 1.0 derivative that contradicts 3.x findings
 
-- **Severity / type / dimension:** Moderate / Presentation / Policy relevance (CAIC 3 Es)
-- **Where:** `docs/caic-framework.html`, linked from `docs/index.html:249` as the companion note
-  for the Catalyst. It is "Derived from AI and the Greater Cincinnati Labor Market" and dated
-  "November 2026"; it says "Seven of the ten cannot be measured from public data at all", listing
-  "education-system readiness" and "government adoption"; it quotes 1.0 figures (exposure "+0.703
-  SD in the top wage quintile", "41.4% in occupations with no measured AI task overlap").
-- **Problem:** The two errors the 3.0 review named are fixed: the 98% reading is replaced and the
-  byline instruction is gone. But the note now sits beside a 3.1 report whose findings 12 and 13
-  measure school and government AI policy from public records. A Catalyst reader sees the study say
-  one thing and its companion note another. The note also has no mapping of indicators to the
-  Catalyst's three Es (engage, educate, enable), which is what the Catalyst can adopt.
+- **Severity / type / dimension:** Moderate / Presentation / Policy relevance (CAIC 3 Es). Status:
+  open.
+- **Where:** `docs/caic-framework.html` (not changed since the first run), linked from
+  `docs/index.html:250`. It says "Seven of the ten cannot be measured from public data at all",
+  listing "education-system readiness" and "government adoption", while 3.1 findings 12 and 13
+  measure school and government AI policy from public records. It has no mapping of indicators to
+  the Catalyst's three Es.
 - **Fix:** Rebuild the note from 3.1: one row per Catalyst metric, the E it serves, the study's
-  indicator, definition, source, cadence and 3.1 baseline value. Mark the metrics that 3.1 now
-  measures (school and government policy, broadband, community meetings) and keep "Baseline TBD"
-  only where nothing public exists. Keep the current page at a dated path.
+  indicator, definition, source, cadence and 3.1 baseline value. Keep the current page at a dated
+  path. With the author's disclosed volunteer role at the Catalyst, the note should carry the same
+  disclosure.
 
 ### F9. Scope: still one report with 15 numbered findings
 
-- **Severity / type / dimension:** Moderate / Presentation / Question and scope
-- **Where:** `REPORT_3.1.md:46-133`; `:139-143`; `:450-454`.
-- **Problem:** The split into "The labor-market answer" (1 to 7) and a "Companion tracker" (8 to 15)
-  helps. The 3.0 review's fix was two pieces. One document still leads with 15 numbered findings,
-  and the implications (`:865-887`) mix both. Major in 3.0; the regrouping lowers it to moderate.
-- **Fix:** Publish the tracker (findings 8 to 15, sections 5 to 7) as its own page with its own
-  summary, or at least number the tracker findings separately (T1 to T8) and limit the summary
-  sentence and the board on the web page to the labor-market answer.
+- **Severity / type / dimension:** Moderate / Presentation / Question and scope. Status: open.
+- **Where:** `REPORT_3.1.md:44-133`; `:450-454`; Implications (`:876` onward) mix both parts.
+- **Fix:** Publish the tracker (findings 8 to 15, sections 5 to 7) as its own page, or number its
+  findings separately (T1 to T8) and limit the summary and the page board to the labor-market answer.
 
-### F10. "No sign yet of an AI productivity gain" (open from 3.0 F8)
+### F10. "No sign yet of an AI productivity gain"
 
-- **Severity / type / dimension:** Moderate / Inference / Causal claims
-- **Where:** `REPORT_3.1.md:414-415`, `:708`, `:807-808`; the deck carries the same sentence.
-- **Problem and fix:** Unchanged from 3.0. Two years of volatile county GDP, ending in 2024, cannot
-  show an AI effect either way. Use the 3.0 review's wording and take the figure out of the
-  Acemoglu paragraph.
+- **Severity / type / dimension:** Moderate / Inference / Causal claims. Status: open.
+- **Where:** `REPORT_3.1.md:425`; deck slide 15 carries the same sentence.
+- **Fix:** As in the 3.0 review. Two years of volatile county GDP ending in 2024 cannot show an AI
+  effect either way.
 
-### F11. Data-center jobs counted in NAICS 518210 only (open from 3.0 F9)
+### F11. Data-center jobs counted in NAICS 518210 only
 
-- **Severity / type / dimension:** Moderate / Measurement / Coverage
-- **Where:** `REPORT_3.1.md:108-109`, `:530-534`.
-- **Problem and fix:** The text still does not say the count is a lower bound or why. Add one
-  sentence and the construction-employment check named in the 3.0 review.
+- **Severity / type / dimension:** Moderate / Measurement / Coverage. Status: open.
+- **Where:** `REPORT_3.1.md:105-109`, `:509-540`.
+- **Fix:** Say the count is a lower bound and why; add the construction-employment check.
 
-### F12. Benchmark updated, but no engagement with the other reading (partly fixed from 3.0 F10)
+### F12. Literature: Cleveland Fed now engaged; other readings still absent
 
-- **Severity / type / dimension:** Moderate / Currency / Literature
-- **Where:** `REPORT_3.1.md:178-183` now cites the August 2026 figure and its descriptive caveat.
-  No mention of the Yale Budget Lab and Brookings analysis, Humlum and Vestergaard, or the New York
-  Fed's regional surveys (searched the report; none found).
-- **Fix:** Add the "How this compares" box from the 3.0 review, now with the Cleveland Fed results
-  (F2).
+- **Severity / type / dimension:** Moderate / Currency / Literature. Status: partly fixed.
+- **Where:** The Cleveland Fed survey is now in section 4 and the attribution table. A search of the
+  report still finds no mention of the Yale Budget Lab and Brookings analysis or of Humlum and
+  Vestergaard, the strongest work that finds small or no labor-market effects.
+- **Fix:** Add a short "How this compares" box beside the 19% benchmark (`:178-183`) with those two
+  and the Cleveland Fed results.
 
-### F13. The chance band omits QWI's own error (open from 3.0 F11)
+### F13. The chance band omits QWI's own error
 
-- **Severity / type / dimension:** Moderate / Method / Uncertainty
-- **Where:** `REPORT_3.1.md:238` (column "Range chance produces (10th–90th percentile)"); no
-  mention of noise infusion or imputation in section 9.
-- **Fix:** As in 3.0: rename the column "80% range from random groupings of industries", add a
-  small-cell check, and note the omitted error source. This also widens the bounds in F3.
+- **Severity / type / dimension:** Moderate / Method / Uncertainty. Status: open.
+- **Where:** `REPORT_3.1.md:235` (column "Range chance produces (10th–90th percentile)"); no mention
+  of noise infusion or imputation in section 9.
+- **Fix:** Rename the column "80% range from random groupings of industries", add a small-cell
+  check, and note the omitted error source. This also widens the bounds in F3.
 
-### F14. Job-posting measures unchanged (open from 3.0 F12)
+### F14. Job-posting measures unchanged
 
-- **Severity / type / dimension:** Moderate / Coverage / Selection bias
-- **Where:** `REPORT_3.1.md:422-428`. The radius appears only in the vintage table (`:948`), not
-  beside the 7.8-per-100,000 figure; the private BPC rank remains in the body with its caveat.
-- **Fix:** As in 3.0.
+- **Severity / type / dimension:** Moderate / Coverage / Selection bias. Status: open.
+- **Where:** `REPORT_3.1.md:436-442`, `:472`. The search radius is only in the vintage table.
+- **Fix:** As in the 3.0 review.
 
-### F15. Institutional registers: one coder, no verification contact (open from 3.0 F13)
+### F15. Institutional registers: one coder, no verification contact
 
-- **Severity / type / dimension:** Moderate / Method / Measurement
-- **Where:** `REPORT_3.1.md:899-901`; `:875-876` still names six districts with "nothing findable
+- **Severity / type / dimension:** Moderate / Method / Measurement. Status: open.
+- **Where:** `REPORT_3.1.md:909-911`; `:886-887` still names six districts with "nothing findable
   after the deadline".
-- **Fix:** As in 3.0, with the author's go-ahead for any contact.
+- **Fix:** As in the 3.0 review, with the author's go-ahead for any contact.
 
-### F16. Outlook leans on commentary read second-hand (open from 3.0 F14)
+### F16. Outlook leans on commentary read second-hand
 
-- **Severity / type / dimension:** Moderate / Presentation / Literature
-- **Where:** `REPORT_3.1.md:756-822`; `:746-749`. Also: `:748-749` says Klein's February 2026
-  episode was "read only in a machine summary", yet `:790-791` cites a remark from that episode
-  (productivity gains "partly an illusion"). The repository does not say how that remark was read.
-- **Fix:** As in 3.0. Drop the February episode remark or read the transcript.
+- **Severity / type / dimension:** Moderate / Presentation / Literature. Status: open.
+- **Where:** `REPORT_3.1.md:767-834`; `:759-761` says the February 2026 episode was "read only in a
+  machine summary", yet `:801-802` cites a remark ("partly an illusion") without saying how it was
+  read.
+- **Fix:** As in the 3.0 review. Drop the remark or read the transcript.
 
-### F17. Reproducibility gaps (open from 3.0 F15)
+### F17. Reproducibility gaps
 
-- **Severity / type / dimension:** Moderate / Method / Reproducibility
+- **Severity / type / dimension:** Moderate / Method / Reproducibility. Status: open.
 - **Where:** No `requirements.txt`, `pyproject.toml`, `Makefile`, run-all script or `.github/`
-  workflow at the repository root; tests still check `data/` against published figures only.
-- **Fix:** As in 3.0. The new analysis script is a good model: it reads only `data/` and writes a
-  trace.
+  workflow at the repository root. The two new tests check report wording and recompute counts from
+  `data/`; none covers raw to data, and none checks the Cleveland Fed figures against a stored copy of
+  the source.
+- **Fix:** As in the 3.0 review. Store the SORCE figures in a small `data/` file with the source
+  page reference, and test the text against it.
 
-### F18. Electricity prices: partial coverage, nominal, one window (open from 3.0 F16)
+### F18. Electricity prices: partial coverage, nominal, one window
 
-- **Severity / type / dimension:** Moderate / Method / Measurement
-- **Where:** `REPORT_3.1.md:104-107`, `:473-497`.
-- **Fix:** As in 3.0.
+- **Severity / type / dimension:** Moderate / Method / Measurement. Status: open.
+- **Where:** `REPORT_3.1.md:101-104`, `:481-507`.
+- **Fix:** As in the 3.0 review.
 
-### F19. Peer counts still shift (open from 3.0 F17)
+### F23. "Most single peers, like Cincinnati, show no change their own test can detect"
 
-- **Severity / type / dimension:** Minor / Presentation / Benchmarks
-- **Where:** `REPORT_3.1.md:161` ("19 peers"); `:238` ("Median of Chamber peers", computed over 18
-  with data, `CALCULATIONS.md` 3.1 row and `data/h1_power_3_1.csv` `n_peers` = 18; "rank ... of 19"
-  counts Cincinnati); `:250` ("31 other metros"); `:71`, `:343` ("33 metros"); figure 2 source
-  ("32 metros in the three peer sets").
-- **Fix:** As in 3.0, and say "the 18 Chamber peers with data" in the hiring table.
+- **Severity / type / dimension:** Moderate / Error / Benchmarks. Status: new, introduced by the F1
+  fix.
+- **Where:** `REPORT_3.1.md:251-252`: "Most single peers, like Cincinnati, show no change their own
+  test can detect." Same sentence on `docs/index.html:115`.
+- **Problem:** The sentence is true only of the two-measure rule. Read as written, it says most peers
+  show nothing on any measure, which the data contradict. It also groups Cincinnati, which meets the
+  condition on no measure, with peers that meet it on one. A careful reader who checks figure 2 will
+  see most grey dots on the AI-applicability row well below Cincinnati's band and lose trust in the
+  paragraph. It overcorrects F1 in the other direction.
+- **Evidence:** `data/h1_ddd.csv`, 31 comparison metros, condition "DDD at or below −0.05 and below
+  the metro's own permutation 10th percentile". Metros meeting it on at least one measure: 23 of 31
+  (14 of the 18 Chamber peers). By measure: AI applicability 23, GPT exposure 9, observed use 6,
+  language-model exposure 1. At a 10% chance rate, about 3 per measure would fall below their own
+  band by chance, so 23 on AI applicability is not chance. The 14 metros that meet it on exactly one
+  measure all do so on AI applicability. Cincinnati meets it on none (its four estimates sit at the
+  45th, 50th, 56th and 36th percentiles of its own band).
+- **Fix:** "Most single peers (22 of 31) fall short of the two-measure rule. On one measure, AI
+  applicability, 23 of 31 show a fall their own test detects; Cincinnati shows none on any measure."
+  Same change on the page. Add the 23 to `tests/test_study_3_1.py`.
 
-### F20. "38% highly exposed" has no benchmark (open from 3.0 F18)
+### F24. "The full pre-registered rule" is stricter than the rule as registered
 
-- **Severity / type / dimension:** Minor / Presentation / Benchmarks
-- **Where:** `REPORT_3.1.md:72-73`, `:350-352`.
+- **Severity / type / dimension:** Moderate / Method / Benchmarks and pre-registration. Status: new.
+  The wording comes from the first run of this review, which paraphrased the rule; the author
+  adopted it.
+- **Where:** `REPORT_3.1.md:248-250`: "By the full pre-registered rule (at or beyond −0.05, below
+  the metro's own chance range, on at least two measures), 9 of the 31 and 4 of the Chamber's 18
+  peers"; key finding 2 (`:58-59`): "this study's own definition"; figure 2 subtitle "the study's
+  rule"; `AUDIT.md` ("by the pre-registered rule, 9 of 31"); `tests/test_study_3_1.py:93-94`.
+- **Problem:** The registered rule (`PREREGISTRATION.md:144-147`) requires DDD at or below −0.05
+  and below the 10th percentile, "and the same sign appears with at least two of the exposure
+  measures". The two-measure condition applies to the sign, not to the threshold and band. The
+  report applies the threshold and band on two measures, which is close to how its own leading
+  indicator reads the rule (`:862`), but it is not the registered text. The count depends on the
+  reading, and one reading reverses the softened conclusion.
+- **Evidence:** Recomputed from `data/h1_ddd.csv`, 31 comparison metros (18 Chamber peers):
+
+  | Reading of the registered rule | Comparison metros | Chamber peers |
+  |---|---|---|
+  | Threshold and band on the primary measure (language-model, `PREREGISTRATION.md:107`), negative on two or more | 1 of 31 | 1 of 18 |
+  | Threshold and band on two or more measures (the report's reading) | 9 of 31 | 4 of 18 |
+  | Threshold and band on any one measure, negative on two or more | 22 of 31 | 14 of 18 |
+
+  The most literal reading, with the measure the registration calls primary, makes the peers' case
+  weaker still, so the direction of the F1 fix holds. The "any measure" reading would make a
+  narrowing the majority result. A reader cannot tell from the report which reading was chosen or
+  why.
+- **Fix:** Call it "the rule as this study applies it" and say what it requires. Add one sentence:
+  "On the primary measure alone, 1 of the 18 peers meets the threshold and chance-range conditions."
+  Log the reading as a clarification in the amendment table of `PREREGISTRATION_3.0.md`, dated,
+  noting it was set after the values were seen. Keep the test, renamed.
+
+### F19. Peer counts still shift
+
+- **Severity / type / dimension:** Minor / Presentation / Benchmarks. Status: open, slightly wider.
+- **Where:** `REPORT_3.1.md:158` ("19 peers"); `:235` (median over 18 with data; "rank ... of 19"
+  counts Cincinnati); `:247` ("31 other metros"); `:68`, `:343` ("33 metros"). Figure 2 now has two
+  counts in one chart: the subtitle says "9 of 31 peers", the source line "32 metros in the three
+  peer sets (grey)", though 31 dots are grey. "Peers" in the subtitle means all 31 comparison metros;
+  in key finding 2 it means the Chamber's 18. Deck slide 6 says "Peers: the Chamber's 19 peer
+  metros".
+- **Fix:** One sentence in section 1 defining "the Chamber's 19 peers (18 with hiring data)" and
+  "31 comparison metros in the three sets". In figure 2, "9 of 31 comparison metros" and "31 metros
+  (grey) plus Cincinnati".
+
+### F20. "38% highly exposed" has no benchmark
+
+- **Severity / type / dimension:** Minor / Presentation / Benchmarks. Status: open.
+- **Where:** `REPORT_3.1.md:69-70`, `:350-352`.
 - **Evidence:** `data/h17_exposure_by_group.csv` (all workers, language-model measure): Cincinnati
-  38.4%, 5th lowest of 20; peer median 39.8%; range 35.6% (Dayton) to 47.5% (Raleigh).
+  38.4%, 5th lowest of 20; peer median 39.8%.
 - **Fix:** "38%, against a peer median of about 40%."
 
-### F21. Several "as of" dates (open from 3.0 F19)
+### F21. Several "as of" dates
 
-- **Severity / type / dimension:** Minor / Presentation / Provenance
-- **Where:** `REPORT_3.1.md:4` ("December 2026"), `:13-14` ("as of 30 November 2026"), `:692`
-  (searches run 11 December 2026).
-- **Fix:** As in 3.0. If F2 is adopted, the 23 and 25 November Fed releases fall inside the stated
-  date.
+- **Severity / type / dimension:** Minor / Presentation / Provenance. Status: open.
+- **Where:** `REPORT_3.1.md:4` ("December 2026"), `:13-14` ("as of 30 November 2026"), `:702`
+  (searches run 11 December 2026). The Cleveland Fed brief (23 November) falls inside the stated date.
+- **Fix:** As in the 3.0 review.
 
-### F22. Small wording and pointer errors
+### F22. Small wording, pointer and count errors
 
-- **Severity / type / dimension:** Minor / Presentation / Consistency
+- **Severity / type / dimension:** Minor / Presentation / Consistency. Status: partly fixed.
+- **Fixed:** the `AUDIT.md` pointer (`REPORT_3.1.md:38`, and the page); "could rank anywhere from"
+  replaced with "between ... in 9 of 10 simulations" (`:378`, `:622`).
+- **Still open or new:**
+  - `REPORT_3.1.md:880`: "the problem is young people's hiring in general". Say "most of the fall in
+    young people's hiring is not concentrated in AI-exposed work".
+  - `README.md:37`: "`tests/test_study_3_1.py` (9 checks)"; there are now 11.
+  - Deck slide 33: "three test suites (58 checks)"; there are four suites and 69 checks.
+- **Fix:** As listed.
+
+### F25. "At or near the favorable end ... on every one" against "three of four"
+
+- **Severity / type / dimension:** Minor / Presentation / Consistency. Status: new.
+- **Where:** `REPORT_3.1.md:268-269` (precision paragraph, unchanged): "a position at or near the
+  favorable end of the peers on every one". The new bull case (`:838`) and the deck say "three of
+  four measures".
+- **Evidence:** Cincinnati ranks 14th from the bottom of 19 on the language-model measure, 18th,
+  18th and 19th on the others (`data/h1_ddd.csv`, recomputed under F1). 14 of 19 is not near the end.
+- **Fix:** "at the favorable end of the peers on three of four measures, and above the peer median
+  on the fourth". Same on the page.
+
+### F26. Cleveland Fed survey: balance, labels and gaps
+
+- **Severity / type / dimension:** Minor / Presentation / Provenance and balance. Status: new.
 - **Where and fix:**
-  - `REPORT_3.1.md:41-42`: "Each change is listed in `AUDIT.md`, Part 0." The 3.1 changes are in
-    the new "Version 3.1" section, not Part 0. Correct the pointer (also on the web page).
-  - `REPORT_3.1.md:375-376`, `:612`: "could rank anywhere from" describes a 90% range. Say "in 9
-    of 10 simulations, between".
-  - `REPORT_3.1.md:869`: "the problem is young people's hiring in general" keeps a trace of the
-    3.0 wording that F3 of that review asked to narrow. Say "most of the fall in young people's
-    hiring is not concentrated in AI-exposed work".
+  - Balance (`REPORT_3.1.md:395-401`): the brief also says that in the March and September 2026
+    surveys over 85% of firms reported no change in overall staffing levels as a result of AI. The
+    report gives the 12% and 23% but not this figure, which points the other way. Add one sentence.
+  - Geography (`:396-397`): the brief says "the northern panhandle of West Virginia". The metro's
+    three Indiana counties lie outside the district as the brief defines it; say so in the section 9
+    bullet (`:751-753`).
+  - Vintage table (`:951`): the survey's name is "Survey of Regional Conditions and Expectations",
+    not "survey of regional business conditions". It is typed "Government", the same label as Census
+    and BLS statistics, though it is a self-reported firm survey whose selection the brief does not
+    describe. Use a label such as "Federal Reserve survey (self-reported, selection not described)".
+  - Methods data list (`:905-909`) does not list SORCE.
+  - Deck: the 12% appears only in the speaker notes of slide 2. The attribution slide (27) shows
+    "No named employer" with nothing beside it. Add the district figure to that row.
+  - Leading indicators (`:858-872`): no row for the SORCE AI questions, though the 23% share is a
+    natural bear-case signal with a stated cadence (the survey runs eight times a year).
 
 ---
 
@@ -415,84 +447,104 @@ Counts for 3.1: Critical 0, Major 2, Moderate 16, Minor 4.
 
 1. **An interval and an equivalence reading** for the hiring test (F3), from `data/h1_power_3_1.csv`.
    Effort: hours.
-2. **Hire rates per resident aged 22 to 24**, from Census population estimates by age, when the
-   download is reachable (listed as not completed). Effort: hours.
-3. **The exact dilution share** from the national May 2022 staffing patterns, by quintile and by
+2. **One stated reading of the registered H1 rule** with all three peer counts and a dated
+   clarification (F24). Effort: hours.
+3. **Hire rates per resident aged 22 to 24**, from Census population estimates by age, when the
+   download is reachable. Effort: hours.
+4. **The exact dilution share** from the national May 2022 staffing patterns, by quintile and by
    third (F4). `run_exact_dilution()` already exists. Effort: hours, once the file is reachable.
-4. **The Cleveland Fed's district evidence** (F2): the SORCE brief and Beige Book, read in full,
-   cited beside BTOS, and tracked as a leading indicator. Effort: hours.
-5. **Occupation-level evidence pooled across metros** with a random-effects estimate so Cincinnati
-   borrows strength from peers (as in the 3.0 review). Effort: days.
-6. **Layoff notices** (Ohio and Kentucky WARN lists), coded for stated cause. Effort: a day per
+5. **The Cleveland Fed's district evidence as a tracked indicator**: a `data/` file with the SORCE
+   AI figures, the Beige Book's Fourth District text, a leading-indicator row and a test (F17, F26).
+   Effort: hours per release.
+6. **Occupation-level evidence pooled across metros** with a random-effects estimate so Cincinnati
+   borrows strength from peers. Effort: days.
+7. **Layoff notices** (Ohio and Kentucky WARN lists), coded for stated cause. Effort: a day per
    quarter.
-7. **Event-study chart with bands** for the hiring test (figure 15 still has none). Effort: hours.
-8. **Two outside readers** before release, logged in `AUDIT.md` (F7). Effort: two to three weeks
+8. **Event-study chart with bands** for the hiring test (figure 15 still has none). Effort: hours.
+9. **Two outside readers** before release, logged in `AUDIT.md` (F7). Effort: two to three weeks
    elapsed.
-9. **A CAIC indicator annex** mapping each metric and each E to a defined 3.1 indicator and
-   baseline (F8). Effort: a day.
-10. **A release guard and archive**: a test that blocks unfilled placeholders, pinned
-    requirements, CI and a DOI-archived release (F7, F17). Effort: hours.
+10. **A CAIC indicator annex** mapping each metric and each E to a defined 3.1 indicator and
+    baseline (F8). Effort: a day.
+11. **A release guard and archive**: a placeholder check, pinned requirements, CI and a DOI-archived
+    release (F7, F17). Effort: hours.
 
-## Claim map (key findings, as worded in 3.1)
+## Claim map (key findings, as worded in 3.1 now)
 
 | # | Claim as worded | Strength | Evidence | Supported at that strength? |
 |---|---|---|---|---|
-| Summary | Hiring held up here "as far as the test can detect, while it fell behind in most peers"; "no employer attributes job cuts to AI" | Asserts contrast; asserts absence | QWI DDD; employer statements | First clause yes; contrast no (F1); second clause incomplete (F2) |
+| Summary | Hiring held up here "as far as the test can detect, while peer metros as a group lean the other way"; "no named employer here attributes job cuts to AI, though 12% of firms in a Cleveland Fed survey of the wider district say AI is reducing their employment or hiring" | Descriptive contrast with peers as a group; absence of named statements, with district survey | QWI DDD; employer statements; SORCE brief | Yes. Peer clause checked against `data/h1_ddd.csv`; 12% checked against the PDF |
 | 1 | Job growth is ordinary, not slow | Asserts | CES, registered rank rule | Yes; rank has no range (F5) |
-| 2 | No detectable narrowing; test rules out only a large effect; most peers fell behind | No evidence (worded correctly) plus contrast | QWI DDD, 4 measures, power file | Null wording yes; "rule out" needs an interval (F3); peer contrast overstated (F1) |
-| 3 | Young hiring fell across the board; not concentrated in exposed work | Asserts pattern | QWI hires by tercile (−8.9%, −16.1%, −11.3%, recomputed) | Yes |
+| 2 | No detectable narrowing; test rules out only a large effect; peers lean negative as a group; only 4 of the Chamber's 18 peers meet the study's definition | No evidence (worded correctly) plus a counted peer statement | QWI DDD, 4 measures, power file | Null wording yes; "rule out" needs an interval (F3); 4 of 18 correct for the report's reading of the rule, which differs from the registered text (F24) |
+| 3 | Young hiring fell across the board; not concentrated in exposed work | Asserts pattern | QWI hires by tercile (−8.9%, −16.1%, −11.3%) | Yes |
 | 4 | Exposure average; rise with pay national | Asserts | OEWS, 4 measures | Yes; ranks lack ranges (F5) |
-| 5 | Most exposed are women, graduates, best-paid; 38% highly exposed | Asserts (exposure, not harm) | ACS 2024, replicate SEs | Yes; needs benchmark (F20); body miscounts firm differences (F6) |
-| 6 | Assistants widely used; agents mostly announced | Asserts | Register, BTOS, AEI | Yes, with the evidence rule |
+| 5 | Most exposed are women, graduates, best-paid; 38% highly exposed | Asserts (exposure, not harm) | ACS 2024, replicate SEs | Yes; needs benchmark (F20); body now counts both firm differences correctly |
+| 6 | Assistants widely used; agents mostly announced | Asserts | Register, BTOS, AEI; SORCE for reported job effects | Yes, with the evidence rule |
 | 7 | Builds less AI than it trains for; 58% of gap is mix | Asserts | Patents, HERD, IPEDS, shift-share | Yes |
 | 8 | Public AI community steady, smaller than peers' | Asserts | Platforms, organizer data | Yes, as early indicators |
 | 9 | Duke Energy Ohio prices rose twice as fast | Asserts | EIA 861 | Yes for full-service, nominal, 2023-25 (F18) |
 | 10 | Data centers: investment, little employment | Asserts | QCEW 518210, agreements | Likely; lower bound (F11) |
-| 11 | Access typical of peers, uneven inside | Asserts | ACS B28001/2, rank ranges | Yes; confirmed under the 10th-90th rule |
+| 11 | Access typical of peers, uneven inside | Asserts | ACS B28001/2, rank ranges | Yes |
 | 12 | Schools moved fastest | Asserts | Register | Yes, as "found" (F15) |
 | 13 | Governments budget for AI, no published staff rules | "None found" | Register | Yes |
 | 14 | Three of six hospital systems use AI with patients | Asserts | Systems' own records | Yes |
 | 15 | Regional organizations do not measure effects | "None found" | Searches 11 Dec | Yes, as "none found" |
+| Body, section 3 | "Most single peers, like Cincinnati, show no change their own test can detect" | Asserts | QWI DDD | No (F23) |
+| Attribution | "AI has caused job losses here: No named-employer evidence", with the district 12% | No named evidence plus district survey | Employer statements; SORCE | Yes |
 | Body | No sign yet of an AI productivity gain | Asserts | County GDP 2022-24 | No (F10) |
 
-## Carry-over from the review of 3.0
+## Carry-over
 
-| 3.0 finding | Status in 3.1 | Evidence |
+### From the first run of this review (11 December 2026, commit `5122ec8`)
+
+| Finding | Status now | Evidence |
 |---|---|---|
-| F1 (Critical) detection threshold and null headline | **Fixed** for the threshold and the headline; residual issues are new F1 and F3 | `REPORT_3.1.md:59-65`, `:261-272`, `:698`, `:851`; `CALCULATIONS.md` 3.1 rows; `data/h1_power_3_1.csv`; figure 2 retitled (`scripts/make_figures_3_1.py:94`); tests pass |
-| F2 (Major) industry-level dilution | **Partly fixed**: sized by approximation; exact share not run (download blocked); ACS test given more weight | `REPORT_3.1.md:273-279`, `:253-254`, `:732-735`; `data/h1_dilution_3_1.csv`; see F4 |
-| F3 (Major) "not an AI problem" | **Mostly fixed**: key finding and body reworded with the AI-wide caveat; hire rates not done (download blocked); trace remains in Implications | `REPORT_3.1.md:66-68`, `:314-320`, `:730-731`, `:869` (F22) |
-| F4 (Major) peer rule and ranks | **Partly fixed**: 10th-90th rule, BH check, exploratory label, dated amendment, ranges for ACS access and Black-White gap; chance rates misstated and other survey ranks still bare | `PREREGISTRATION_3.0.md:153`; `REPORT_3.1.md:367-378`, `:611-613`, `:906-909`; see F5, F6 |
-| F5 (Major) scope | **Partly fixed**: findings regrouped, tracker heading added; still one report with 15 findings | `REPORT_3.1.md:48`, `:91-94`, `:450-454`; see F9 |
-| F6 (Major) no "about this report" | **Partly fixed**: structure in place; placeholders to fill; no guard; deck lacks it; no outside reader | `REPORT_3.1.md:16-31`; see F7 |
-| F7 (Major) CAIC page | **Partly fixed**: 98% reading and byline note corrected with a dated note; page still 1.0-based, no 3 Es annex | `docs/caic-framework.html` (footer correction, metric 9 row); see F8 |
-| F8 productivity claim | **Open** | `REPORT_3.1.md:415`, `:708`, `:807-808` |
-| F9 data-center count | **Open** | `REPORT_3.1.md:530-534` |
-| F10 superseded benchmark | **Partly fixed**: 19% cited with caveat; no comparison box | `REPORT_3.1.md:181-183` |
-| F11 chance band | **Open** | `REPORT_3.1.md:238` |
-| F12 job postings | **Open** | `REPORT_3.1.md:422-428` |
-| F13 registers | **Open** | `REPORT_3.1.md:899-901`, `:875-876` |
-| F14 outlook sources | **Open** | `REPORT_3.1.md:756-822` |
-| F15 reproducibility | **Open** | repository root |
-| F16 electricity | **Open** | `REPORT_3.1.md:473-497` |
-| F17 peer counts | **Open** | see F19 |
-| F18 38% benchmark | **Open** | `REPORT_3.1.md:72`, `:350` |
-| F19 "as of" dates | **Open** | `REPORT_3.1.md:4`, `:13-14`, `:692` |
-| Serious-study item 5 (leading indicator in detectable terms, 3.0 F1 fix 5) | **Fixed** | `REPORT_3.1.md:851` |
-| Serious-study item 7 (event-study bands) | **Open** | `REPORT_3.1.md:299` (figure 15 unchanged) |
+| F1 (Major) peer contrast | **Fixed** | `REPORT_3.1.md:6`, `:58-59`, `:247-251`, `:837-838`; `scripts/make_figures_3_1.py:93-94`; `scripts/build_page_3_1.py:121`; `docs/index.html:65-66`, `:115`; `scripts/make_deck_3_1.js:119`, `:150`, `:465`, `:473`; `tests/test_study_3_1.py:92-112`. Counts recomputed. Residuals: F23, F24, F25 |
+| F2 (Major) Cleveland Fed survey | **Fixed** | `REPORT_3.1.md:6`, `:395-401`, `:711`, `:751-753`, `:951`, `:981-983`; `docs/index.html:65`, `:141`, `:204`, `:210`; deck notes; `tests/test_study_3_1.py:115-121`. Figures match the PDF. Residuals: F26 |
+| F3 "rule out" without an interval | Open | `REPORT_3.1.md:55-56`, `:708` |
+| F4 dilution assumptions | Open | `REPORT_3.1.md:273-279` |
+| F5 chance rates and survey ranks | **Partly fixed**: chance rates corrected; methods sentence, BH framing and covariance comment unchanged | `REPORT_3.1.md:370`, `:917-918`; `CALCULATIONS.md` 3.1 row; `scripts/analyze_review_3_1.py:195-196`, `:249` |
+| F6 one difference against two | **Fixed** | `REPORT_3.1.md:371-374`; `tests/test_study_3_1.py:158-159` |
+| F7 disclosure | **Partly fixed**: placeholders filled, review status stated; deck lacks disclosure; no outside reader; no guard | `REPORT_3.1.md:16-27`; deck slide text |
+| F8 CAIC note | Open | `docs/caic-framework.html` unchanged |
+| F9 scope | Open | `REPORT_3.1.md:44-133` |
+| F10 productivity claim | Open | `REPORT_3.1.md:425`; deck slide 15 |
+| F11 data-center count | Open | `REPORT_3.1.md:509-540` |
+| F12 literature | **Partly fixed**: Cleveland Fed engaged; no Yale or Humlum and Vestergaard | `REPORT_3.1.md:178-183`, `:395-401` |
+| F13 chance band | Open | `REPORT_3.1.md:235` |
+| F14 job postings | Open | `REPORT_3.1.md:436-442` |
+| F15 registers | Open | `REPORT_3.1.md:886-887`, `:909-911` |
+| F16 outlook sources | Open | `REPORT_3.1.md:759-761`, `:801-802` |
+| F17 reproducibility | Open | repository root |
+| F18 electricity | Open | `REPORT_3.1.md:481-507` |
+| F19 peer counts | Open, now also inside figure 2 | see F19 |
+| F20 38% benchmark | Open | `REPORT_3.1.md:69-70` |
+| F21 "as of" dates | Open | `REPORT_3.1.md:4`, `:13-14`, `:702` |
+| F22 wording and pointers | **Partly fixed**: pointer and range wording fixed; `:880` open; README and deck counts new | see F22 |
+
+### From the review of 3.0
+
+| 3.0 finding | Status | Evidence |
+|---|---|---|
+| F1 (Critical) detection threshold and null headline | **Fixed**; residual issue is F3 | `REPORT_3.1.md:55-62`, `:261-272`, `:708`; `data/h1_power_3_1.csv` |
+| F2 (Major) industry-level dilution | **Partly fixed**; see F4 | `data/h1_dilution_3_1.csv` |
+| F3 (Major) "not an AI problem" | **Mostly fixed**; trace remains at `:880` (F22) | `REPORT_3.1.md:63-65` |
+| F4 (Major) peer rule and ranks | **Mostly fixed**; see F5 | `PREREGISTRATION_3.0.md:153`; `REPORT_3.1.md:367-381` |
+| F5 (Major) scope | **Partly fixed**; see F9 | `REPORT_3.1.md:44-133` |
+| F6 (Major) no "about this report" | **Mostly fixed**; see F7 | `REPORT_3.1.md:16-27` |
+| F7 (Major) CAIC page | **Partly fixed**; see F8 | `docs/caic-framework.html` |
+| F8 to F19 | As in the table above (F10 to F21 of this review) | |
 
 ## Sources consulted
 
 - Hillier, Huettner and Isler, "SORCE Insights: 2026 Update on Employment Conditions and Outlook
   for Fourth District Firms", Cleveland Fed District Data Brief, Federal Reserve Bank of Cleveland,
-  23 November 2026. Web page read through an automated page summary; PDF not read; figures to be
-  confirmed. https://www.clevelandfed.org/publications/cleveland-fed-district-data-brief/2026/cfddb-20261123-sorce-insights-update-on-employment-conditions-and-outlook-for-fourth-district-firms
-- Federal Reserve Bank of Cleveland, Beige Book, Fourth District section, 25 November 2026. Web
-  page read through an automated page summary.
+  23 November 2026 (PDF dated 11.23.2026).
+  https://www.clevelandfed.org/-/media/project/clevelandfedtenant/clevelandfedsite/publications/cleveland-fed-district-data-briefs/cfddb-20261123/cfddb-20261123-sorce-insights-2026-update-on-employment-conditions-and-outlook.pdf
+  The PDF could not be downloaded directly from this environment's shell. It was read through an
+  automated page tool that returned verbatim passages for the AI and hiring figures, question
+  wording, field dates, district definition, sample size, authors and date. The full text was not
+  read end to end.
+- Federal Reserve Bank of Cleveland, Beige Book, Fourth District section, 25 November 2026. Not
+  re-read for this run; see the first run.
   https://www.federalreserve.gov/monetarypolicy/beigebook202611-cleveland.htm
-- Stanford Digital Economy Lab, "Canaries in the Coal Mine?" pages. Search listing only, checked for
-  a revision after August 2026; none found. https://digitaleconomy.stanford.edu/news/canariesaug26/
-- The Budget Lab at Yale, "What we do and don't know about how AI is affecting the labor market".
-  Search listing only; not read.
-  https://budgetlab.yale.edu/research/what-we-do-and-dont-know-about-how-ai-affecting-labor-market
-- Sources listed in `reviews/critique-v3.0.md` were not re-read for this review.
+- Sources listed in the first run of this review and in `reviews/critique-v3.0.md` were not re-read.

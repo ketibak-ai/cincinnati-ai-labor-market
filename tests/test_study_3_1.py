@@ -107,6 +107,11 @@ def test_peer_rule_counts():
     assert (len(p1), len(meet & p1)) == (18, 4)
     t = text("REPORT_3.1.md")
     assert "9 of the 31 and 4 of the Chamber's 18 peers" in t and "only 4 of the Chamber's 18 peers" in t
+    # on the primary measure alone, one Chamber peer meets the threshold and chance conditions
+    prim = [r for r in H1 if r["cbsa"] != CIN and r["measure"] == "lm_aioe" and r["p1"] == "True"
+            and float(r["ddd"]) <= -0.05 and r["perm_p10"] and float(r["ddd"]) < float(r["perm_p10"])]
+    assert len(prim) == 1 and "On the primary measure alone, 1 of the 18 peers" in t
+    assert "Most single peers, like Cincinnati" not in t and "full pre-registered rule" not in t
     for s in ("fell behind in most peers", "In most of the region's peer metros it fell behind",
               "The typical peer shows the pattern Cincinnati lacks", "unlike most of its peers"):
         assert s not in t, "REPORT_3.1.md still carries %r" % s

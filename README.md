@@ -34,7 +34,7 @@ no longer carries the withdrawn 98% reading. 3.0 stays as published.
 - Presentation: PowerPoint `output/AI_and_Greater_Cincinnati_3.1.pptx`, built by `scripts/make_deck_3_1.js`
 - New analysis: `scripts/analyze_review_3_1.py` (test power, industry-versus-occupation dilution, peer rules, rank ranges); new chart `scripts/make_figures_3_1.py`
 - Pre-registration amendment for the peer rule: dated row in [`PREREGISTRATION_3.0.md`](PREREGISTRATION_3.0.md)
-- Checks: `python tests/test_study_3_1.py` (9 checks), run with the 3.0, 2.1 and 1.0 suites
+- Checks: `python tests/test_study_3_1.py` (11 checks), run with the 3.0, 2.1 and 1.0 suites
 - Review of this version: [`reviews/critique-v3.1.md`](reviews/critique-v3.1.md)
 
 ---

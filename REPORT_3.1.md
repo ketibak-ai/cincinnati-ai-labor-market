@@ -56,7 +56,8 @@ listed in `AUDIT.md`, in the section for version 3.1.
    out only a large effect.** After 2022, hiring of
    22-to-24-year-olds in the industries most exposed to AI moved no differently from hiring in
    less-exposed industries. Across the peer metros taken together it leans negative, but only
-   4 of the Chamber's 18 peers meet this study's own definition of a narrowing entry door. The result
+   4 of the Chamber's 18 peers meet the test's conditions for a narrowing entry door on two or
+   more measures. The result
    survives the checks for the 2022–23 interest-rate shock, but one metro's test is imprecise:
    it can reliably detect only a relative fall of about 17% to 23% or more, and an effect of the
    national size would show up in this industry-level test at about 9% to 12%.
@@ -246,10 +247,9 @@ The series kept cover 97% to 99% of employment in each group. Government data.*
 
 **Taken together, the peers lean negative.** Across 31 other metros the change was
 negative in 68%, 90%, 77% and 100% of them on the four measures, and at or beyond −0.05 in 10,
-18, 16 and 30 of them. By the full pre-registered rule (at or beyond −0.05, below the metro's
-own chance range, on at least two measures), 9 of the 31 and 4 of the Chamber's 18 peers with
-data show a narrowing entry door. Most single peers, like Cincinnati, show no change their own
-test can detect. Pooled across the 20 metros, a second test using Census survey data on
+18, 16 and 30 of them. Applying the rule as this study reads it (at or beyond −0.05 and below the metro's own chance
+range, on at least two measures), 9 of the 31 and 4 of the Chamber's 18 peers with data show a
+narrowing entry door. On the primary measure alone, 1 of the 18 peers meets those conditions. Pooled across the 20 metros, a second test using Census survey data on
 occupations points the same way: employment of 22-to-25-year-olds in the most exposed
 occupations fell by 8% to 13% relative to older workers and less-exposed occupations. That
 test measures occupations, as the national research does, so it is the closer match to it. AI
@@ -266,7 +266,8 @@ an effect of the national size.
   range, so the test could not by itself have confirmed a fall that small, and an effect as
   large as the one national payroll data show (19%) sits at or below what it can detect. What
   supports reading Cincinnati as favorable is the combination: estimates near zero on all four
-  measures, and a position at or near the favorable end of the peers on every one. That
+  measures, and a position at the favorable end of the peers on three of them and above the
+  peer median on the primary one. That
   position is suggestive, not firm: if Cincinnati's true change equalled the peer median, an
   estimate as high as its own would still occur 37%, 15%, 17% and 10% of the time on the four
   measures.

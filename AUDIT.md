@@ -26,7 +26,8 @@ are checked by `tests/test_study_3_1.py`.
 | F7 (major) | The site's root CAIC note carried the 98% churn reading that 2.1 withdrew, and a visible "Byline not set" instruction. | Replaced the 98% clause with the 2.1 reading, added the author's name, removed the instruction and added a dated correction line. The 1.0 copy stays as published. |
 
 **After the review of 3.1 (`reviews/critique-v3.1.md`), 14 December 2026, at the author's request.**
-Its two major findings are fixed. (1) The contrast with peers: by the pre-registered rule, 9 of 31
+Its two major findings are fixed. (1) The contrast with peers: applying the registered threshold and chance-range conditions on at
+least two measures (a reading logged in `PREREGISTRATION_3.0.md`), 9 of 31
 comparison metros and 4 of the Chamber's 18 peers show a narrowing, so "fell behind in most peers"
 and similar wording now say the peers lean negative as a group, with the counts; Cincinnati sits at
 the favorable end on three of four measures. Same change in the summary, key finding 2, the
