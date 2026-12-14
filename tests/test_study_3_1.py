@@ -217,6 +217,24 @@ def test_about_is_last_and_page_fixes():
     assert page.index('id="about-this-report"') > page.index('id="13-sources"')
 
 
+def test_outlook_lenses_named_by_idea():
+    """Keti, 14 Dec 2026: lens writers are credited only in Sources, not in the text."""
+    r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
+    body = r[r.index("## 9. "):r.index("## 13. Sources")]
+    for name in ("Smith", "Klein", "Azhar", "Thompson"):
+        assert name not in body, name
+    for h in ("**Comparative advantage.**", "**The capacity to build.**",
+              "**AI and workers.**", "**The exponential gap.**"):
+        assert h in body, h
+    src = r[r.index("## 13. Sources"):]
+    for name in ("Noah Smith", "Ezra Klein", "Azeem Azhar", "Derek Thompson"):
+        assert name in src, name
+    assert "the-state-of-the-ai-economy" in src
+    deck = open(os.path.join(ROOT, "scripts", "make_deck_3_1.js"), encoding="utf-8").read()
+    for name in ("Smith", "Klein", "Azhar", "Thompson"):
+        assert name not in deck, name
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0

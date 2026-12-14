@@ -740,10 +740,12 @@ These are open questions, not findings.
 - *The Economist*'s own articles could not be read: its site blocks automated access with a
   verification step that this study does not bypass. Only The Economist/YouGov poll, read from
   YouGov's published results, is used.
-- Azeem Azhar's *State of the AI Economy* report (Exponential View, June 2026) was read through
-  his September 2026 interview and press coverage, not in the original.
-- Ezra Klein's remarks on government capacity in his February 2026 episode were read only in a
-  machine summary and are not cited; his column of May 2026 was read in full.
+- The commentary behind the Outlook lenses was read at its source, posts from 2024 to December
+  2026, except where a post is paid. Paid sections were not read, and Section 13 marks each
+  partly paid post. The two books are cited for their central arguments only. The New York Times
+  site could not be read for this study, so no new columns or show transcripts from it were read.
+  The May 2026 column was read in full in syndication. A February 2026 episode of that
+  columnist's show was read only in a machine summary and is not cited.
 - OhioX's roundtable and summit material is qualitative and is not used for any number.
 - No Marketplace story on Cincinnati itself was found; its national and central-Ohio reporting is
   used for context only.
@@ -756,50 +758,76 @@ These are open questions, not findings.
 
 ### Four lenses
 
-**Comparative advantage (Noah Smith).** Smith's argument is that people keep well-paid work even
-where AI is better at a task, because what matters is relative advantage, provided something
-limits how much AI there is, such as compute, energy or land ("Plentiful, high-paying jobs in the
-age of AI", *Noahpinion*, 2024). Reposting it in March 2026, he described it as an argument for
-some limit on data centers, and stressed that the outcome is possible, not guaranteed. In August
-2026 he argued that broad bans would "blow up" a U.S. economy whose growth now leans on the
-data-center build-out, and in October that ordinary Americans gain through construction work,
-local tax revenue and community benefit agreements ("What the AI boom is doing for Americans").
-In March he had pointed out that faster productivity growth looked like the result of building
-data centers rather than of using AI. For Greater Cincinnati the lens points two ways. The
-region's advantages when routine office work gets cheap are what it already does at scale and in
-person: advanced manufacturing, health care, logistics and consumer goods, where AI is more
-likely to complement workers. Its exposed professional work sits in the headquarters of a few
-large companies, where the corporate cuts of 2025–26 have fallen. And the channel Smith names for
-local benefit, the tax base, is exactly what Trenton's abatement and the state's exemptions
-reduce.
+**Comparative advantage.** This argument holds that people keep well-paid work even where AI is
+better at a task, because what matters is relative advantage, provided something limits how much
+AI there is, such as compute or energy. First made in 2024, it was restated in March 2026 as an
+argument for some limit on data centers, with the outcome called possible, not guaranteed.
+Through 2025 and 2026 the same writer read the job data as mostly against the alarm. In August
+2025 he doubted a widely cited finding of losses among young workers, suspecting specification
+search, since workers in their 30s to 50s in the same exposed jobs kept gaining. In April 2026 he concluded that AI was
+replacing "tasks, not jobs," and expected firms to value generalists and small businesses to
+multiply. In September 2026 he found prime-age employment near a record and cited a 2026 study
+that found no link between a job's AI exposure and actual job loss. In December 2026 he added an
+explanation for slow entry-level hiring that others have proposed but, he says, no one he knows
+has tested: employers unsure how to use new
+workers alongside AI hold back. He also argued in August 2026 that broad bans on data centers
+would "blow up" a U.S. economy whose growth now leans on the build-out, and in October that
+ordinary Americans gain through construction work, local tax revenue and community benefit
+agreements. In March he had said the data fit the view that building data centers, not using AI,
+drove faster productivity growth. For Greater Cincinnati the lens points two
+ways. The region's advantages when routine office work gets cheap are what it already does at
+scale and in person: advanced manufacturing, health care, logistics and consumer goods, where AI
+is more likely to complement workers. Its exposed professional work sits in the headquarters of a
+few large companies, where the corporate cuts of 2025–26 have fallen. And the channel this lens
+names for local benefit, the tax base, is exactly what Trenton's abatement and the state's
+exemptions reduce.
 
-**The capacity to build (Ezra Klein and Derek Thompson).** *Abundance* (2025) argues that growth
-is limited by the ability to build energy, housing and public capacity. The region's record is
-cautious: 250 MW contracted against thousands around Columbus, a frozen state exemption, local
-moratoria, a zoning control in Cincinnati and a voter-approved cap in Trenton. That caution has a
-cost in investment and a benefit in avoided risk to ratepayers. Whether the region can build
-housing for young workers fast enough is not measured here and is the open half of this lens.
+**The capacity to build.** This argument holds that growth is limited by the ability to build
+energy, housing and public capacity (2025). One of its authors has tracked the AI build-out
+itself. In August 2025 he wrote that AI spending had outpaced the growth of consumer spending in the
+latest quarter,
+and in October 2026 that "practically every AI chip in the country is running," unlike the fiber
+of 2001, of which less than 3 percent was in use, while AI's revenue stays hard to see. The
+region's record is cautious: 250 MW contracted against thousands around Columbus, a frozen state
+exemption, local moratoria, a zoning control in Cincinnati and a voter-approved cap in Trenton.
+That caution has a cost in investment and a benefit in avoided risk to ratepayers. Whether the
+region can build housing for young workers fast enough is not measured here and is the open half
+of this lens.
 
-**AI and workers (Ezra Klein).** In "Why the AI Job Apocalypse (Probably) Won't Happen"
-(*New York Times*, 3 May 2026), Klein argues that AI is likelier to take some jobs than most of
-them, and that this partial displacement is "the possibility we're least prepared for": a broad
-shock brings broad relief, while a narrow one gets a few months of unemployment insurance and
-retraining that often fails. In a February 2026 episode of his show with Jack Clark of
-Anthropic, he worried that AI's productivity gains may be partly an illusion. Applied here, the
-risk is not mass unemployment, of which there is no sign, but concentrated losses — corporate
-roles at a few headquarters, entry-level work — falling on people whom no local institution has
-yet planned for. None of the region's general governments has published rules for its own use
-of AI, and none of its organizations measures AI's effect on jobs.
+**AI and workers.** This argument holds that AI is likelier to take some jobs than most of them,
+and that this partial displacement is "the possibility we're least prepared for": a broad shock
+brings broad relief, while a narrow one gets a few months of unemployment insurance and
+retraining that often fails (May 2026). A second writer's reporting from
+2025 and 2026 follows the same question through young workers. In June 2025 the gap between unemployment for
+recent college graduates and for everyone else reached a modern record, while AI tools flooded
+hiring with applications. In August 2025 a Stanford payroll study found a 13 percent relative
+drop in employment for workers aged 22 to 25 in the most exposed jobs, which its authors called
+observational, not causal. By February 2026 that writer called the evidence unsettled: the
+national data still looked "eerily normal," but little was clear. Applied here, the risk is not mass unemployment, of which there is
+no sign, but concentrated losses (corporate roles at a few headquarters, entry-level work)
+falling on people whom no local institution has yet planned for. None of the region's general
+governments has published rules for its own use of AI, and none of its organizations measures
+AI's effect on jobs.
 
-**The exponential gap (Azeem Azhar).** In *The Exponential Age* (2021), Azhar argues that
-technology improves faster than institutions adapt. In a September 2026 interview he put numbers
-on the firm side: about 18 months to get first successful pilots and another 18 to scale them,
-returns slower than the public narrative, and generative-AI revenue of about $110 billion
-worldwide in the year to June 2026 (Exponential View's estimate, excluding China). The region
-shows the gap clearly. Every large public company named AI in its annual report by 2025; agents
-are still mostly announced; schools moved because a state law forced them to; the City budgets
-for AI without a staff policy; three hospital systems use AI with patients without saying how
-patients are told.
+**The exponential gap.** This argument holds that technology improves faster than institutions
+adapt (2021). Its author's June 2026 report put generative-AI sales at $110 billion in the 12
+months to June, excluding China, growing about three times faster than the mobile or internet
+waves. By 7 December 2026 his newsletter put AI revenue over the past twelve months at $212 billion,
+without saying whether that counts generative AI only or excludes China. In a
+September 2026 interview he put numbers on the firm side: about 18 months to get first
+successful pilots and another 18 to scale them, with returns slower than the public narrative.
+In December 2026 he turned the gap on workers: "AI's harms move at machine speed, its gains at
+the pace of institutions." He expects harms to arrive before gains, "an early hiring squeeze on
+labour," and the threat of harm, including job loss, to be a harm in itself; "in the first
+instances, the gains will go to shareholders." He compares the period to Engels' Pause, the 50
+years from 1790 to 1840 when the average British wage barely rose while the country grew richer.
+His model splits the future into six scenarios. In the most pessimistic, "the typical household
+will wait 29 years before the gains outweigh the harm" (12 December); a follow-up issue put the
+wait at 15 years with every policy lever pulled (13 December). The scenario details and the
+policy sections of all three December posts are paid and were not read. The region shows the gap clearly. Every large public company named AI in its annual
+report by 2025; agents are still mostly announced; schools moved because a state law forced
+them to; the City budgets for AI without a staff policy; three hospital systems use AI with
+patients without saying how patients are told.
 
 **The skeptics.** Acemoglu's expectation of modest gains fits the output data so far: output per
 worker in the region's exposed sectors grew 2.35% in 2022–24, against 5.44% nationally. Autor's
@@ -1007,10 +1035,12 @@ study).
 
 **Commissioned polling.** The Economist/YouGov poll, 28–31 August 2026, [as published by YouGov](https://yougov.com/en-us/articles/55479-nearly-two-thirds-americans-oppose-data-center-construction-in-their-community-august-28-31-2026-economist-yougov-poll) (1 September 2026).
 
-**Commentary.** Noah Smith, *Noahpinion*: [“Plentiful, high-paying jobs in the age of AI”](https://www.noahpinion.blog/p/plentiful-high-paying-jobs-in-the-ff9) (17 March 2024; reposted with clarifications 28 March 2026), [“Something feels weird about this economy”](https://www.noahpinion.blog/p/something-feels-weird-about-this) (7 March 2026), [“Banning data centers would blow up the U.S. economy”](https://www.noahpinion.blog/p/banning-data-centers-would-blow-up) (8 August 2026),
-[“What the AI boom is doing for Americans”](https://www.noahpinion.blog/p/what-the-ai-boom-is-doing-for-americans) (5 October 2026). Ezra Klein, “Why the AI Job Apocalypse (Probably) Won't Happen” (*New York Times*, 3 May 2026; read in [syndication](https://gvwire.com/2026/05/06/why-the-ai-job-apocalypse-probably-wont-happen/)); "How Fast Will A.I. Agents Rip
-Through the Economy?" (*The Ezra Klein Show*, 24 February 2026, with Jack Clark). Ezra Klein and
-Derek Thompson, *Abundance* (2025). Azeem Azhar, *The Exponential Age* (2021); [interview in Microsoft's *Signal* magazine](https://news.microsoft.com/microsoft-signal/magazine/issue/06/azeem-azhar-interview-ai-economy/) (September 2026).
+**Commentary.** The Outlook lenses draw on these writers, credited here and not in the text.
+Comparative advantage: Noah Smith, *Noahpinion*: [“Plentiful, high-paying jobs in the age of AI”](https://www.noahpinion.blog/p/plentiful-high-paying-jobs-in-the-ff9) (17 March 2024; reposted with clarifications 28 March 2026), [“AI and jobs, again”](https://www.noahpinion.blog/p/ai-and-jobs-again) (30 August 2025), [“Something feels weird about this economy”](https://www.noahpinion.blog/p/something-feels-weird-about-this) (7 March 2026), [“Salarymen, specialists, and small businesses”](https://www.noahpinion.blog/p/salarymen-specialists-and-small-businesses) (3 April 2026), [“Banning data centers would blow up the U.S. economy”](https://www.noahpinion.blog/p/banning-data-centers-would-blow-up) (8 August 2026; partly paid),
+[“AI keeps stubbornly refusing to take our jobs”](https://www.noahpinion.blog/p/ai-keeps-stubbornly-refusing-to-take) (7 September 2026), [“What the AI boom is doing for Americans”](https://www.noahpinion.blog/p/what-the-ai-boom-is-doing-for-americans) (5 October 2026), [“Roundup #92”](https://www.noahpinion.blog/p/roundup-92-china-india-and-more) (10 December 2026).
+The capacity to build: Ezra Klein and Derek Thompson, *Abundance* (2025); Derek Thompson, [“How AI Conquered the US Economy: A Visual FAQ”](https://www.derekthompson.org/p/how-ai-conquered-the-us-economy-a) (7 August 2025), [“The AI Story Wall Street Doesn't Want to Hear”](https://www.derekthompson.org/p/the-ai-story-wall-street-doesnt-want) (23 October 2026; partly paid).
+AI and workers: Ezra Klein, “Why the AI Job Apocalypse (Probably) Won't Happen” (*New York Times*, 3 May 2026; read in [syndication](https://gvwire.com/2026/05/06/why-the-ai-job-apocalypse-probably-wont-happen/)). Derek Thompson, [“Young People Face a Hiring Crisis. AI Is Making It Worse.”](https://www.derekthompson.org/p/young-people-face-a-hiring-crisis) (26 June 2025), [“The Evidence That AI Is Destroying Jobs For Young People Just Got Stronger”](https://www.derekthompson.org/p/the-evidence-that-ai-is-destroying) (27 August 2025), [“Nobody Knows Anything”](https://www.derekthompson.org/p/nobody-knows-anything) (25 February 2026; partly paid).
+The exponential gap: Azeem Azhar, *The Exponential Age* (2021); *Exponential View*: [“The state of the AI economy”](https://www.exponentialview.co/p/the-state-of-the-ai-economy) (25 June 2026, with coauthors), [“Monday data: AI revenue hits $372 billion”](https://www.exponentialview.co/p/monday-data-7-dec-2026) (7 December 2026; partly paid), [“The bad news years of artificial intelligence”](https://www.exponentialview.co/p/i-am-an-optimist-the-bad-news-comes) (12 December 2026; partly paid), [issue 614](https://www.exponentialview.co/p/ev-614) (13 December 2026; partly paid); [interview in Microsoft's *Signal* magazine](https://news.microsoft.com/microsoft-signal/magazine/issue/06/azeem-azhar-interview-ai-economy/) (September 2026).
 
 **Private platforms and organizer-reported.** Eventbrite and Meetup public listings; Google
 Trends; AI Tinkerers chapter pages; CincyAI for Humans newsletter archive.
