@@ -10,6 +10,7 @@ Run:  python tests/test_study_3_1.py
 import csv
 import math
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -106,7 +107,7 @@ def test_peer_rule_counts():
     assert (len(hits), len(meet)) == (31, 9), (len(hits), len(meet))
     assert (len(p1), len(meet & p1)) == (18, 4)
     t = text("REPORT_3.1.md")
-    assert "9 of the 31 and 4 of the Chamber's 18 peers" in t and "only 4 of the Chamber's 18 peers" in t
+    assert "9 of the 31 and 4 of the Chamber's 18 peers" in t and "only 4 of the 18 Chamber peers with hiring data" in t
     # on the primary measure alone, one Chamber peer meets the threshold and chance conditions
     prim = [r for r in H1 if r["cbsa"] != CIN and r["measure"] == "lm_aioe" and r["p1"] == "True"
             and float(r["ddd"]) <= -0.05 and r["perm_p10"] and float(r["ddd"]) < float(r["perm_p10"])]
@@ -202,6 +203,18 @@ def test_caic_note_corrected():
     assert "Keti Bakiri" in p
     # the published 1.0 copy stays as it was
     assert "98.0% of projected openings arising from churn" in text("docs", "v1.0", "caic-framework.html")
+
+# ---------- 3.1 page fixes (14 Dec): About at the end, card headlines wrap, peer counts named ----------
+def test_about_is_last_and_page_fixes():
+    t = text("REPORT_3.1.md")
+    assert t.rindex("## ") == t.index("## About this report"), "About this report must be the last section"
+    assert t.index("## About this report") > t.index("## 13. Sources")
+    assert "leaves out Detroit" in t and "of 19 (itself and 18 peers)" in t
+    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    big = re.search(r"\.big\{[^}]*\}", page).group(0)
+    assert "nowrap" not in big, "card headlines must wrap, or long ones are cut off"
+    assert "(18 in the hiring test" in page
+    assert page.index('id="about-this-report"') > page.index('id="13-sources"')
 
 
 if __name__ == "__main__":
