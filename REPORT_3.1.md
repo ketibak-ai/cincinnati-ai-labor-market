@@ -32,7 +32,7 @@ listed in `AUDIT.md`, in the section for version 3.1.
 
 **Economy**
 
-1. **Job growth is ordinary, not slow.** Employment rose 0.7% between September 2024 and
+1. **Job growth kept pace with the nation.** Employment rose 0.7% between September 2024 and
    September 2026, the national rate, and 10th of 20 against the Chamber's peer metros (median
    0.2%). The often-quoted "98% of openings are replacements" is a feature of how projections
    are made; it holds everywhere, including the nation.
