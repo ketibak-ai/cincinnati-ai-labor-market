@@ -23,8 +23,8 @@ November 2026.*
   the standard of a metropolitan policy report. Its critiques are in `reviews/`.
 - **AI tools.** Claude, Anthropic's AI assistant, was used to write and run code, draft and
   edit text, and check figures. Commits it co-wrote are marked in the repository history. Every number in this report is reproduced from `data/` by the tests in `tests/`.
-- **Corrections.** **[TO CONFIRM: report an error by opening an issue on the GitHub
-  repository.]** Corrections are logged with dates in `AUDIT.md`.
+- **Corrections.** Report an error by email to keti.bakiri@outlook.com. Corrections are
+  logged with dates in `AUDIT.md`.
 
 ## What version 3.1 changes
 
