@@ -37,6 +37,19 @@ said AI is reducing employment or hiring, and 23% named AI automation as a facto
 hiring plans (8% in 2025). The attribution row now reads "No named-employer evidence". The review
 also corrected the chance rates for the peer rule and the groups flagged on both measures.
 
+**Change log, 14 December 2026.** Every change made on this date, in order.
+
+| Time (ET) | Pull request | Change |
+|---|---|---|
+| 12:40 | #2 | "About this report" filled with the author's answers: CAIC volunteer, unpaid, no paid role; no funding; no outside reader yet; AI tools line kept as drafted; corrections by email to keti.bakiri@outlook.com, logged in this file. |
+| 12:42 to 12:51 | #2 | The two major findings of the 3.1 review fixed (peer wording, Cleveland Fed survey), as described above. |
+| 12:54 | #2 merged | 3.1 published as the site's front page; 3.0 moved to `docs/v3.0/`. A `v3.0` tag on the 3.0 commit (64d9a18) was refused from the working session and is still to be added. |
+| 13:54 | #3 | Page fixes. The Work card headline "No detectable change" was cut off by a no-wrap rule; card headlines now wrap and size to the card. Peer counts named: the Chamber lists 19 peers, and the hiring test uses 18 because Michigan's hiring data end in 2021 Q4 (Detroit). Figure 2 source: 31 grey metros plus Cincinnati, not 32. Key finding 7: "16th of the 20 metros compared", not "16th of 20 peers". "About this report" moved to the end of the report and page, wording unchanged. |
+| 15:22 | #3 merged | Page fixes published. |
+| 15:38 | #4 merged | Section 2 job growth paragraph replaced with the author's text: "Job growth kept pace with the nation. The region added 8,600 jobs between September 2024 and September 2026, up 0.7%, the same rate as the US. The typical peer metro grew 0.2%, and 7 of the 19 peers lost jobs. Cincinnati ranks 10th of 20." The two sentences on the pre-registered "slow" rule left this paragraph; the rule stays in `PREREGISTRATION.md`. |
+| 15:40 | #5 merged | Key finding 1 headline "Job growth is ordinary, not slow." became "Job growth kept pace with the nation." in the report, page and deck. |
+| 16:05 | issue #6 | Adding Kentucky and Indiana to the 98% replacement figure put on hold at the author's request. The plan and the missing data are recorded in the issue. Kentucky statewide, 2024–2034: 96.7% of annual openings come from replacement. The live text is unchanged. |
+
 ---
 
 # Part 0 — Version 3.0: material restored from 2.1 and 1.0 (11 December 2026)
