@@ -186,7 +186,9 @@ def test_report_structure_and_disclosure():
     t = text("REPORT_3.1.md")
     assert "The problem is general, not an AI problem." not in t
     assert "it is not concentrated in AI-exposed work" in t
-    assert "## About this report" in t and "## What version 3.1 changes" in t
+    assert "## About this report" in t and "## What version 3.1 changes" not in t
+    assert "**What version 3.1 changes.**" in text("AUDIT.md")
+    assert "what-version-3-1-changes" not in text("docs/index.html")
     for s in ("Author.", "Funding.", "Review.", "AI tools.", "Corrections."):
         assert s in t, s
     assert "### The labor-market answer" in t and "Companion tracker" in t

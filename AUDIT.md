@@ -25,6 +25,17 @@ are checked by `tests/test_study_3_1.py`.
 | F6 (major) | No statement of authorship, affiliations, funding, review, AI-tool use or corrections. | New "About this report" section. Facts only the author knows are marked [TO FILL] or [TO CONFIRM] for her to complete before merge. |
 | F7 (major) | The site's root CAIC note carried the 98% churn reading that 2.1 withdrew, and a visible "Byline not set" instruction. | Replaced the 98% clause with the 2.1 reading, added the author's name, removed the instruction and added a dated correction line. The 1.0 copy stays as published. |
 
+**What version 3.1 changes.** This text was the report's opening section until 14 December 2026, when the author asked to take it off the website and keep it here. It is kept word for word.
+
+> Version 3.1 responds to the critical and major findings of the review of 3.0
+> (`reviews/critique-v3.0.md`). The data are unchanged. The hiring test can detect a relative
+> fall of about 17% to 23%, not 11% as 3.0 said, so the entry-door finding is reworded. The gap
+> between an occupation-level effect and the industry-level test is now estimated. The "not an AI
+> problem" wording is narrowed. The rule for calling a result "Cincinnati-specific" is
+> tightened, and ranks from survey data carry a range. The findings are grouped into the
+> labor-market answer and a companion tracker. The note on the report above is new. Each change is
+> listed in `AUDIT.md`, in the section for version 3.1.
+
 **After the review of 3.1 (`reviews/critique-v3.1.md`), 14 December 2026, at the author's request.**
 Its two major findings are fixed. (1) The contrast with peers: applying the registered threshold and chance-range conditions on at
 least two measures (a reading logged in `PREREGISTRATION_3.0.md`), 9 of 31
@@ -54,6 +65,8 @@ also corrected the chance rates for the peer rule and the groups flagged on both
 | 16:45 | #9 | Opening summary under the byline replaced with the author's four paragraphs, word for word (spelling and grammar fixed with her approval, plus two wording fixes she accepted: "as far as the test can detect" and "One outlook we draw on argues"). The page now shows all four paragraphs. New test. |
 | 16:47 | #9 | Two lines fixed at the author's word, after the research critic flagged them: young hiring "held up here relative to older workers" (the test is relative; absolute hiring fell 9%), and the rules line now names the City of Cincinnati and the seven largest counties (Covington has a policy). |
 | 16:47 | #9 merged | Opening summary published. |
+| 16:49 | #10 | "What version 3.1 changes" taken off the website at the author's request and moved word for word into this file (Version 3.1 section). Its link in the page navigation is gone with it. |
+| 16:49 | #10 merged | Published. |
 
 ---
 
