@@ -817,11 +817,14 @@ without saying whether that counts generative AI only or excludes China. In a
 September 2026 interview he put numbers on the firm side: about 18 months to get first
 successful pilots and another 18 to scale them, with returns slower than the public narrative.
 In December 2026 he turned the gap on workers: "AI's harms move at machine speed, its gains at
-the pace of institutions." He expects an early hiring squeeze, gains reaching shareholders before
-wages, and the threat of harm, including job loss, to be a harm in itself. In the bleakest of the futures his newsletter
-sketched on 13 December, the typical household waits 29 years for gains to outweigh harms, or 15 with
-every policy lever pulled. The three December posts are partly paid, and their policy sections
-were not read. The region shows the gap clearly. Every large public company named AI in its annual
+the pace of institutions." He expects harms to arrive before gains, "an early hiring squeeze on
+labour," and the threat of harm, including job loss, to be a harm in itself; "in the first
+instances, the gains will go to shareholders." He compares the period to Engels' Pause, the 50
+years from 1790 to 1840 when the average British wage barely rose while the country grew richer.
+His model splits the future into six scenarios. In the most pessimistic, "the typical household
+will wait 29 years before the gains outweigh the harm" (12 December); a follow-up issue put the
+wait at 15 years with every policy lever pulled (13 December). The scenario details and the
+policy sections of all three December posts are paid and were not read. The region shows the gap clearly. Every large public company named AI in its annual
 report by 2025; agents are still mostly announced; schools moved because a state law forced
 them to; the City budgets for AI without a staff policy; three hospital systems use AI with
 patients without saying how patients are told.
