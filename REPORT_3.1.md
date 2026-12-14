@@ -183,10 +183,7 @@ build-out.
 
 ## 2. The regional economy in comparison
 
-**Job growth is in the middle of the pack.** Total employment rose by 8,600, or 0.7%, between
-September 2024 and September 2026. The nation grew 0.7%. Among the Chamber's 19 peers the
-median was 0.2%, and seven lost jobs. Cincinnati ranks 10th of 20. The pre-registered rule
-called growth "slow" only if the region fell in the bottom quarter. It does not.
+**Job growth kept pace with the nation.** The region added 8,600 jobs between September 2024 and September 2026, up 0.7%, the same rate as the US. The typical peer metro grew 0.2%, and 7 of the 19 peers lost jobs. Cincinnati ranks 10th of 20.
 
 ![Job growth against peers](docs/figures/fig01_job_growth_peers.png)
 
