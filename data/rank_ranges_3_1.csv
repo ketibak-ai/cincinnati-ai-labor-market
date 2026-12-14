@@ -1,0 +1,5 @@
+source,measure,description,rank,rank_p5,rank_p95,of
+ACS 2025 B28001/B28002,broadband,households with broadband (1 = highest),8,4,13,20
+ACS 2025 B28001/B28002,no_internet,households with no internet subscription (1 = lowest),8,5,11,20
+ACS 2025 B28001/B28002,no_computer,households with no computer (1 = lowest),13,13,16,20
+"ACS 2024 microdata, replicate-weight SEs",black_white_gap_lm_aioe,size of the Black-White gap in exposure (1 = smallest),1,1,10,20

@@ -52,3 +52,4 @@ raw/institutions/
 
 # Built web page for 3.0 (rebuild with scripts/build_page_3_0.py)
 output/page_3_0/
+output/page_3_1/

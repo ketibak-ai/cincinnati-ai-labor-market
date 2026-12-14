@@ -1,0 +1,37 @@
+== 1. Power of the hiring test (Cincinnati, new hires, ages 22-24, terciles)
+Language-model exposure    SD 0.095  MDE one-sided 10% 0.202 (18.3%)  two-sided 5% 0.267 (23.4%)  3.0 stated 11.5%  peer median -0.022 (n=18)  P(estimate >= +0.010 | peer median) 0.37
+GPT exposure               SD 0.088  MDE one-sided 10% 0.187 (17.0%)  two-sided 5% 0.246 (21.8%)  3.0 stated 10.7%  peer median -0.077 (n=18)  P(estimate >= +0.014 | peer median) 0.15
+Observed use               SD 0.091  MDE one-sided 10% 0.192 (17.5%)  two-sided 5% 0.254 (22.4%)  3.0 stated 11.0%  peer median -0.056 (n=18)  P(estimate >= +0.029 | peer median) 0.17
+AI applicability           SD 0.089  MDE one-sided 10% 0.190 (17.3%)  two-sided 5% 0.251 (22.2%)  3.0 stated 10.8%  peer median -0.161 (n=18)  P(estimate >= -0.044 | peer median) 0.10
+Range of MDE: 17.0% to 23.4%
+
+== 2. Industry versus occupation: approximate dilution
+Language-model exposure    factor 0.59  a 19% occupation-level shortfall -> about 11.6% at industry level  (MDE 18.3% to 23.4%)
+GPT exposure               factor 0.52  a 19% occupation-level shortfall -> about 10.3% at industry level  (MDE 17.0% to 21.8%)
+Observed use               factor 0.50  a 19% occupation-level shortfall -> about 10.1% at industry level  (MDE 17.5% to 22.4%)
+AI applicability           factor 0.46  a 19% occupation-level shortfall -> about 9.3% at industry level  (MDE 17.3% to 22.2%)
+Factor range 0.46 to 0.59; implied industry-level effect 9.3% to 11.6%
+Exact share-based version: not run (raw/oes/nat3d_M2022.csv is not in this checkout)
+
+== 3. H17 peer rule: Cincinnati's group gaps against the 19 peers
+Comparisons: 40 (All-workers rows excluded). Registered interquartile rule: 19 flagged (3.0 file: 19); expected by chance about 22.
+10th-90th percentile rule: 7 flagged; expected by chance about 11.
+Difference from peer median, Benjamini-Hochberg q < 0.10: 7. Both rules: 4.
+  lm_aioe  White                    gap   +1.2  peers p10..p90   +2.0..  +5.0  median   +3.2  q=0.000  p10-p90:True BH:True
+  lm_aioe  Other                    gap  -10.5  peers p10..p90   -7.2..  +2.5  median   -3.8  q=0.129  p10-p90:True BH:False
+  lm_aioe  No college               gap  -17.5  peers p10..p90  -25.1.. -17.9  median  -20.7  q=0.000  p10-p90:True BH:True
+  lm_aioe  Pay fifth 2              gap   -8.4  peers p10..p90  -13.3..  -8.8  median  -11.4  q=0.129  p10-p90:True BH:False
+  aei      Women                    gap   +7.3  peers p10..p90   +3.2..  +7.7  median   +5.4  q=0.068  p10-p90:False BH:True
+  aei      Men                      gap   -6.9  peers p10..p90   -7.0..  -3.1  median   -5.2  q=0.068  p10-p90:False BH:True
+  aei      White                    gap   +1.1  peers p10..p90   +1.2..  +3.2  median   +2.3  q=0.056  p10-p90:True BH:True
+  aei      Other                    gap   -7.8  peers p10..p90   -4.7..  +5.4  median   -1.1  q=0.129  p10-p90:True BH:False
+  aei      No college               gap  -11.3  peers p10..p90  -18.3.. -13.1  median  -14.9  q=0.000  p10-p90:True BH:True
+  aei      Pay fifth 5              gap   +6.2  peers p10..p90   +4.8.. +12.3  median   +9.0  q=0.068  p10-p90:False BH:True
+
+== H19 under the 10th-90th percentile rule: within the normal range (unfavorable on 0, favorable on 0 of 3)
+
+== 4. Rank ranges (5th-95th percentile of 10,000 draws)
+households with broadband (1 = highest)                    rank  8 of 20  range 4-13
+households with no internet subscription (1 = lowest)      rank  8 of 20  range 5-11
+households with no computer (1 = lowest)                   rank 13 of 20  range 13-16
+size of the Black-White gap in exposure (1 = smallest)     rank  1 of 20  range 1-10
