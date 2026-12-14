@@ -125,7 +125,7 @@ s.addText("Growth, projected openings and the labor force, against the peers", {
 s.addNotes("Before AI, the economy it arrives into. Version 1.0 called the region's growth its real fragility. Tested against the Chamber's own peer metros, that does not hold.");
 
 s = slide("Content", "Economy");
-title(s, "Job growth is ordinary, not slow: the national rate, 10th of 20");
+title(s, "Job growth kept pace with the nation: the national rate, 10th of 20");
 const GP = csv("h9_growth_peers.csv").map((r) => ({ a: r.cbsa === "0" ? "United States" : r.area.split(",")[0].split("-")[0], v: +n(r.growth_pct).toFixed(1), c: r.cbsa }))
   .sort((x, y) => y.v - x.v);
 s.addChart(pres.charts.BAR, [{ name: "Job growth, Sept 2024 to Sept 2026", labels: GP.map((r) => r.a), values: GP.map((r) => r.v) }],
