@@ -3,7 +3,13 @@
 
 **Keti Bakiri** · Draft work, version 3.1, December 2026
 
-This research looks into whether AI is measurably changing work in Greater Cincinnati. What we observe is that hiring of young workers into AI-exposed industries has held up here, as far as the test can detect, while peer metros as a group lean the other way, and that no named employer here attributes job cuts to AI, though 12% of firms in a Cleveland Fed survey of the wider district say AI is reducing their employment or hiring. The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, no published AI rules yet in city and county governments, and AI in hospital care.
+This research looks into whether AI is measurably changing work in Greater Cincinnati. What we observe is that hiring of young workers into AI-exposed industries has held up here, as far as the test can detect. No named employer here attributes job cuts to AI, though 12% of firms in a Cleveland Fed survey of the wider district say AI is reducing their employment or hiring.
+
+The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, and AI in hospital care. However, there are no published AI rules yet in city and county governments.
+
+The study affirms that the workers most exposed to AI are women, graduates and the best-paid.
+
+One outlook we draw on argues that technology improves faster than institutions adapt. A firm needs about 18 months to get its first successful pilots and another 18 to scale them, so returns come slower than the public narrative suggests. AI is moving fast, and the issue might be that people may not reap its benefits as they should. There might be a gap not only in adoption but also in how the benefits of AI are distributed.
 
 *An independent study of the 15-county Greater Cincinnati metro (Ohio, Kentucky and Indiana).
 It follows the format of a metropolitan policy report and has no affiliation with any research

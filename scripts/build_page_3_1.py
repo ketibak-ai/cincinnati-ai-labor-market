@@ -104,9 +104,13 @@ head = md.split("\n## ", 1)[0].split("\n")
 TITLE_LINES = [l[2:].strip() for l in head if l.startswith("# ")]
 by_line = next((l for l in head if l.startswith("**")), "")
 BYLINE = inline(re.sub(r",\s*", " · ", re.sub(r"\*\*", "", by_line).strip()))
-# The opening paragraph: the first plain paragraph after the byline (not italic, not a heading).
-LEAD = inline(next(p.strip().replace("\n", " ") for p in "\n".join(head).split("\n\n")
-                   if p.strip() and not p.strip().startswith(("#", "**", "*", "---"))))
+# The opening summary: every plain paragraph after the byline (not italic, not a heading),
+# each as its own lead paragraph.
+_lead = [inline(p.strip().replace("\n", " ")) for p in "\n".join(head).split("\n\n")
+         if p.strip() and not p.strip().startswith(("#", "**", "*", "---"))]
+LEAD = _lead[0]
+if len(_lead) > 1:
+    LEAD = '</p>\n<p class="lead">'.join(_lead[:-1]) + '</p>\n<p class="lead last">' + _lead[-1]
 if len(TITLE_LINES) > 1:
     TITLE = html.escape(TITLE_LINES[0]) + "<br><span>" + "<br>".join(html.escape(t) for t in TITLE_LINES[1:]) + "</span>"
 else:
@@ -161,7 +165,7 @@ a:hover{text-decoration:underline}
 .hero h1{font:800 clamp(34px,4.8vw,52px)/1.08 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin:0 0 14px;max-width:960px;text-wrap:balance}
 .hero h1 span{color:var(--teal);font-weight:900}
 .by{margin:0 0 18px;color:var(--ink2);font-size:15px}
-.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:780px;margin:0 0 30px}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:780px;margin:0 0 30px}.lead:has(+ .lead){margin-bottom:14px}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .col{background:#fff;border:1px solid var(--soft);border-radius:6px;padding:18px 20px 8px;container-type:inline-size}
 .col h3{font:800 18px/1.2 Mulish,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 6px;color:var(--ink);padding-bottom:8px;border-bottom:3px solid var(--bright)}
