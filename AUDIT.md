@@ -48,6 +48,7 @@ also corrected the chance rates for the peer rule and the groups flagged on both
 | 15:22 | #3 merged | Page fixes published. |
 | 15:38 | #4 merged | Section 2 job growth paragraph replaced with the author's text: "Job growth kept pace with the nation. The region added 8,600 jobs between September 2024 and September 2026, up 0.7%, the same rate as the US. The typical peer metro grew 0.2%, and 7 of the 19 peers lost jobs. Cincinnati ranks 10th of 20." The two sentences on the pre-registered "slow" rule left this paragraph; the rule stays in `PREREGISTRATION.md`. |
 | 15:40 | #5 merged | Key finding 1 headline "Job growth is ordinary, not slow." became "Job growth kept pace with the nation." in the report, page and deck. |
+| 16:05 | issue #6 | Adding Kentucky and Indiana to the 98% replacement figure put on hold at the author's request. The plan and the missing data are recorded in the issue. Kentucky statewide, 2024–2034: 96.7% of annual openings come from replacement. The live text is unchanged. |
 
 ---
 
