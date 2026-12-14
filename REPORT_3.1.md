@@ -3,7 +3,7 @@
 
 **Keti Bakiri** · Draft work, version 3.1, December 2026
 
-This research looks into whether AI is measurably changing work in Greater Cincinnati. What we observe is that hiring of young workers into AI-exposed industries has held up here, as far as the test can detect, while it fell behind in most peers, and that no employer attributes job cuts to AI. The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, no published AI rules yet in city and county governments, and AI in hospital care.
+This research looks into whether AI is measurably changing work in Greater Cincinnati. What we observe is that hiring of young workers into AI-exposed industries has held up here, as far as the test can detect, while peer metros as a group lean the other way, and that no named employer here attributes job cuts to AI, though 12% of firms in a Cleveland Fed survey of the wider district say AI is reducing their employment or hiring. The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, no published AI rules yet in city and county governments, and AI in hospital care.
 
 *An independent study of the 15-county Greater Cincinnati metro (Ohio, Kentucky and Indiana).
 It follows the format of a metropolitan policy report and has no affiliation with any research
@@ -55,7 +55,8 @@ listed in `AUDIT.md`, in the section for version 3.1.
 2. **No detectable narrowing of the entry door to exposed work here, though the test can rule
    out only a large effect.** After 2022, hiring of
    22-to-24-year-olds in the industries most exposed to AI moved no differently from hiring in
-   less-exposed industries. In most of the region's peer metros it fell behind. The result
+   less-exposed industries. Across the peer metros taken together it leans negative, but only
+   4 of the Chamber's 18 peers meet this study's own definition of a narrowing entry door. The result
    survives the checks for the 2022–23 interest-rate shock, but one metro's test is imprecise:
    it can reliably detect only a relative fall of about 17% to 23% or more, and an effect of the
    national size would show up in this industry-level test at about 9% to 12%.
@@ -243,9 +244,12 @@ The series kept cover 97% to 99% of employment in each group. Government data.*
 
 ![The hiring test](docs/figures/fig02_hiring_test_3_1.png)
 
-**The typical peer shows the pattern Cincinnati lacks.** Across 31 other metros the change was
+**Taken together, the peers lean negative.** Across 31 other metros the change was
 negative in 68%, 90%, 77% and 100% of them on the four measures, and at or beyond −0.05 in 10,
-18, 16 and 30 of them. Pooled across the 20 metros, a second test using Census survey data on
+18, 16 and 30 of them. By the full pre-registered rule (at or beyond −0.05, below the metro's
+own chance range, on at least two measures), 9 of the 31 and 4 of the Chamber's 18 peers with
+data show a narrowing entry door. Most single peers, like Cincinnati, show no change their own
+test can detect. Pooled across the 20 metros, a second test using Census survey data on
 occupations points the same way: employment of 22-to-25-year-olds in the most exposed
 occupations fell by 8% to 13% relative to older workers and less-exposed occupations. That
 test measures occupations, as the national research does, so it is the closer match to it. AI
@@ -387,6 +391,14 @@ Kentucky's and 20.2% of Indiana's, against 23.7% nationally. No figure exists fo
 the survey publishes metro estimates only for the 25 largest metros, and Cincinnati is not one
 of them. Mentions of AI in the annual reports of the region's public companies rose from 1
 (fiscal 2020) to 9 (fiscal 2025).
+
+**Effect on jobs, as firms report it.** The [Cleveland Fed](https://www.clevelandfed.org/publications/cleveland-fed-district-data-brief/2026/cfddb-20261123-sorce-insights-update-on-employment-conditions-and-outlook-for-fourth-district-firms)'s survey of firms in its district (Ohio,
+western Pennsylvania, eastern Kentucky and the West Virginia panhandle), fielded 29 October to
+5 November 2026, asked how AI is affecting employment. Of 186 firms answering, 12% said it is
+reducing employment or hiring, 10% that it is increasing employment, 52% that it is
+transforming their workforce and 51% that it has no impact (firms could choose several). The
+share naming AI automation among the three most important factors restraining hiring plans
+rose from 8% in 2025 to 23% in 2026. No figure exists for the metro alone.
 
 **Use by individuals.** Anthropic's index of its own product's use puts Ohio at 0.59 and
 Indiana at 0.61 of the national per-person rate, and Kentucky at 0.39 (April–May 2026). This is
@@ -696,7 +708,7 @@ and the open web on 11 December 2026; "none found" means those searches found no
 | AI has reduced entry-level hiring in exposed industries here | **Not supported**; the single-metro test cannot detect a fall smaller than about 17% to 23%, so an effect of the national size is not ruled out |
 | AI has reduced entry-level hiring in exposed industries in peer metros | **Consistent with the evidence**, not proven: a national shock to young workers in those industries would look the same |
 | Young workers' hiring has fallen here | **Supported**, in every group of industries |
-| AI has caused job losses here | **No evidence**: no employer statement attributes a cut to AI |
+| AI has caused job losses here | **No named-employer evidence**: no employer statement attributes a cut to AI. In a Cleveland Fed survey of the wider district (November 2026), 12% of firms said AI was reducing their employment or hiring |
 | Job growth here is unusually slow | **Not supported**: 10th of 20, at the national rate |
 | The region is unusually exposed to AI | **Not supported**: average on four measures |
 | Exposure rising with pay is a feature of this region | **Not supported**: it holds in all 33 metros examined |
@@ -736,8 +748,9 @@ These are open questions, not findings.
 
 - Items in the agent register marked "reported but not verified" come from summaries of pages
   that would not load; they are not counted.
-- The Cleveland Fed's survey of Fourth District firms was identified but not re-read, and no
-  figure from it is used.
+- The Cleveland Fed's survey of Fourth District firms covers Ohio and parts of neighboring
+  states, not the metro alone, and reports what firms say. Its brief does not describe how firms
+  are chosen.
 - *The Economist*'s own articles could not be read: its site blocks automated access with a
   verification step that this study does not bypass. Only The Economist/YouGov poll, read from
   YouGov's published results, is used.
@@ -822,7 +835,7 @@ small and self-selected, so it describes those leaders, not the region's employe
 ### The bull case
 
 Greater Cincinnati shows, so far, no narrowing of entry-level hiring in exposed work that the
-test can detect, unlike most of its peers. Its exposure is average and its job growth matches the nation. Its firms
+test can detect, and it sits at the favorable end of its peers on three of four measures. Its exposure is average and its job growth matches the nation. Its firms
 have adopted assistants at scale without attributing job losses to them. It trains more
 computing graduates than the typical peer, has a civic AI community that is unusually regular,
 schools that moved quickly once required, and hospitals already using AI in care. Household
@@ -935,6 +948,7 @@ figure for each measure.
 | BEA real GDP by county and industry | County | 2024 | Feb 2026 | Government |
 | EIA Form 861; Form 861M | Utility, state | 2025; August 2026 | 2026 | Government |
 | Census Business Trends and Outlook Survey | State, nation, 25 metros | Period ending 18 Oct 2026 | 5 Nov 2026 | Government |
+| Cleveland Fed survey of regional business conditions (SORCE) | Fourth Federal Reserve District | 29 Oct–5 Nov 2026 | 23 Nov 2026 | Government |
 | Anthropic Economic Index | State | April–May 2026 | 26 June 2026 | Industry |
 | Ohio projections | Ohio counties of the metro | 2022–2032 | June 2025 | Government |
 | BLS national projections | Nation | 2025–2035 | 2026 | Government |
@@ -964,7 +978,9 @@ Economic Analysis: GDP by county and industry. U.S. Energy Information Administr
 long-term projections 2022–2032. US Patent and Trademark Office: Artificial Intelligence Patent
 Dataset, 2023 update; PatentsView. National Science Foundation: Higher Education Research and
 Development Survey, FY2024. National Center for Education Statistics: IPEDS; Common Core of Data
-district directory, 2023 (via the Urban Institute Education Data Portal). US Department of
+district directory, 2023 (via the Urban Institute Education Data Portal). Federal Reserve Bank of
+Cleveland: Hillier, Huettner and Isler, "SORCE Insights: 2026 Update on Employment Conditions
+and Outlook for Fourth District Firms", District Data Brief, 23 November 2026. US Department of
 Labor: CareerOneStop / National Labor Exchange. Securities and Exchange Commission: EDGAR
 full-text search; Fifth Third Bancorp annual report for 2025. Ohio Department of Education and
 Workforce: [AI in Education model policy](https://education.ohio.gov/Topics/AI-in-Ohio-s-Education/Model-Policy); Revised Code 3301.24. Office of the Ohio Consumers'

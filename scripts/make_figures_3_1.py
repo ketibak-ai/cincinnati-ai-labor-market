@@ -91,5 +91,5 @@ ax.set_yticks(range(4), list(MEAS.values())); ax.set_ylim(3.6, -0.75)
 ax.grid(axis="x", color=GRID, lw=0.7); ax.set_axisbelow(True); ax.tick_params(length=0)
 ax.set_xlabel("Change in the young-to-experienced hiring ratio, exposed minus\nless-exposed industries (log points)")
 finish(fig, "fig02_hiring_test_3_1", "Census LEHD Quarterly Workforce Indicators; 2018-19 against 2023-25; 32 metros in the three peer sets (grey), four exposure measures.",
-       "Each grey dot is a peer metro. Negative = 22-24-year-olds lost ground in exposed industries after 2022. A Cincinnati result inside the shaded band is within chance.", title="Most peer metros show a narrowing entry door. Cincinnati shows none that the test can detect.")
+       "Each grey dot is a peer metro. Negative = 22-24-year-olds lost ground in exposed industries after 2022. A Cincinnati result inside the shaded band is within chance. Only 9 of 31 peers meet the study's rule for a narrowing.", title="Peer metros taken together lean negative. Cincinnati shows no change the test can detect.")
 

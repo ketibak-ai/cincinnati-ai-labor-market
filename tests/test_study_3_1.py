@@ -89,6 +89,38 @@ def test_report_states_corrected_threshold():
     assert "fig02_hiring_test_3_1.png" in page and os.path.exists(os.path.join(ROOT, "docs", "figures", "fig02_hiring_test_3_1.png"))
 
 
+def test_peer_rule_counts():
+    """3.1 review F1: by the pre-registered rule (at or beyond -0.05, below the metro's own 10th
+    percentile chance bound, on at least two measures) only a minority of peers show a narrowing."""
+    hits, p1 = {}, set()
+    for r in H1:
+        if r["cbsa"] == CIN:
+            continue
+        hits.setdefault(r["cbsa"], 0)
+        if r["p1"] == "True":
+            p1.add(r["cbsa"])
+        d = float(r["ddd"])
+        if d <= -0.05 and r["perm_p10"] and d < float(r["perm_p10"]):
+            hits[r["cbsa"]] += 1
+    meet = {k for k, v in hits.items() if v >= 2}
+    assert (len(hits), len(meet)) == (31, 9), (len(hits), len(meet))
+    assert (len(p1), len(meet & p1)) == (18, 4)
+    t = text("REPORT_3.1.md")
+    assert "9 of the 31 and 4 of the Chamber's 18 peers" in t and "only 4 of the Chamber's 18 peers" in t
+    for s in ("fell behind in most peers", "In most of the region's peer metros it fell behind",
+              "The typical peer shows the pattern Cincinnati lacks", "unlike most of its peers"):
+        assert s not in t, "REPORT_3.1.md still carries %r" % s
+
+
+def test_cleveland_fed_cited():
+    """3.1 review F2: the district survey is cited with its sample and dates."""
+    t = text("REPORT_3.1.md")
+    for s in ("Of 186 firms answering, 12% said it is reducing employment or hiring", "from 8% in 2025 to 23% in 2026",
+              "29 October to 5 November 2026", "No named-employer evidence", "SORCE Insights"):
+        assert s in t, s
+    assert "identified but not re-read" not in t
+
+
 # ---------- F2: industry measure against occupation measure ----------
 def test_dilution_range():
     d = {r["measure"]: r for r in rows("h1_dilution_3_1.csv")}

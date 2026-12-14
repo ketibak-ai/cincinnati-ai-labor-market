@@ -116,7 +116,7 @@ cols.forEach(([h, c, items], i) => {
   txt(s, h, { x: x + 0.75, y: 1.95, w: 1.9, h: 0.45, fontSize: 20, bold: true, color: K.text2, fontFace: "Cambria", valign: "middle" });
   bullets(s, items, { x: x + 0.25, y: 2.65, w: 2.4, h: 3.5, fontSize: 14 });
 });
-s.addNotes("The answer in brief: this research looks into whether AI is measurably changing work in Greater Cincinnati, and so far it is not. Hiring of young workers into AI-exposed industries has held up here, as far as the test can detect, while it fell behind in most peers, and no employer attributes job cuts to AI. The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, no published AI rules yet in city and county governments, and AI in hospital care. On work, the test designed to catch AI reducing entry-level hiring finds nothing here, though it could miss an effect of the national size, and hiring of young people did fall across the board. On firms, assistants are common and agents mostly announced. In daily life, household electricity prices in Duke Energy Ohio's territory rose twice as fast as the state's, without this study attributing that to data centers. Institutions are moving unevenly: schools because Ohio required it, courts on their own, general governments not yet on the record.");
+s.addNotes("The answer in brief: this research looks into whether AI is measurably changing work in Greater Cincinnati, and so far it is not. Hiring of young workers into AI-exposed industries has held up here, as far as the test can detect, while peer metros as a group lean the other way, and no named employer here attributes job cuts to AI, though 12 percent of firms in a Cleveland Fed survey of the wider district say AI is reducing their employment or hiring. The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, no published AI rules yet in city and county governments, and AI in hospital care. On work, the test designed to catch AI reducing entry-level hiring finds nothing here, though it could miss an effect of the national size, and hiring of young people did fall across the board. On firms, assistants are common and agents mostly announced. In daily life, household electricity prices in Duke Energy Ohio's territory rose twice as fast as the state's, without this study attributing that to data centers. Institutions are moving unevenly: schools because Ohio required it, courts on their own, general governments not yet on the record.");
 
 // ---------- Section: Economy (carried forward from 2.1) ----------
 s = slide("Section dark", "Economy");
@@ -147,7 +147,7 @@ s.addText("Hiring, the entry door, and who holds the jobs AI can do", { placehol
 s.addNotes("First, work: the hiring test, what happened to young workers, and who holds the most exposed jobs.");
 
 s = slide("Content", "Work");
-title(s, "No detectable narrowing of the entry door here; in most peer metros it narrowed");
+title(s, "No detectable narrowing of the entry door here; peer metros as a group lean negative");
 const H1 = csv("h1_ddd.csv").filter((r) => r.outcome === "HirN" && r.young === "A03" && r.grouping === "tercile");
 const meas = [["lm_aioe", "Language-model exposure"], ["eloundou", "GPT exposure"], ["aei", "Observed AI use"], ["ms", "AI applicability"]];
 const med = (v) => { v = v.slice().sort((a, b) => a - b); const k = v.length; return k % 2 ? v[(k - 1) / 2] : (v[k / 2 - 1] + v[k / 2]) / 2; };
@@ -425,7 +425,7 @@ s.addNotes("Version 1.0's local-institutions finding, re-checked. The region con
 s = slide("Content", "Close");
 title(s, "What can and cannot be attributed to AI");
 const att = [["AI reduced entry-level hiring in exposed industries here", "Not detected", HEX.grey], ["Young workers' hiring fell here", "Supported", HEX.copper],
-  ["AI caused job losses here", "No evidence", HEX.grey], ["Most exposed workers are the better-educated and better-paid", "Supported", HEX.copper],
+  ["AI caused job losses here", "No named employer", HEX.grey], ["Most exposed workers are the better-educated and better-paid", "Supported", HEX.copper],
   ["AI agents are doing work at large employers", "Not supported", HEX.grey], ["Household electricity prices rose faster here", "Supported", HEX.copper],
   ["Data centers caused that rise", "Not tested", HEX.grey], ["Data centers create many permanent jobs", "Not supported", HEX.grey],
   ["Hospitals use AI with patients", "3 of 6 systems", HEX.copper], ["General governments govern staff AI use", "Not on the record", HEX.grey]];
@@ -462,7 +462,7 @@ s.addNotes("Each lens is used as a question the evidence answers. Smith: compara
 
 s = slide("Content", "Outlook");
 title(s, "Bull case and bear case: the same evidence, read two ways");
-[["Bull case", HEX.teal, ["No narrowing of the entry door, while most peers show one", "Exposure average; job growth at the national rate", "Assistants at scale with no AI-attributed job cuts", "8th of 20 on computing graduates; a regular civic AI community", "Schools moved quickly; three hospital systems use AI in care"]],
+[["Bull case", HEX.teal, ["No detectable narrowing of the entry door; at the favorable end of peers on three of four measures", "Exposure average; job growth at the national rate", "Assistants at scale with no AI-attributed job cuts", "8th of 20 on computing graduates; a regular civic AI community", "Schools moved quickly; three hospital systems use AI in care"]],
  ["Bear case", HEX.copper, ["Later, not better: AI events, postings, patents and research rank in the lower half", "The test cannot rule out an effect as large as the national one; the headcount version leans negative", "Young people's hiring is already falling", "Output per worker in exposed sectors growing slowly", "Rising household power prices, voter caps, no staff AI rules"]]].forEach(([h, c, items], i) => {
   const x = 0.6 + i * 6.15;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.6, w: 5.95, h: 4.75, fill: { color: K.background2 }, line: { color: c, width: 2 }, rectRadius: 0.08, objectName: h + " card" });
@@ -470,7 +470,7 @@ title(s, "Bull case and bear case: the same evidence, read two ways");
   bullets(s, items, { x: x + 0.3, y: 2.5, w: 5.4, h: 3.7, fontSize: 15, paraSpaceAfter: 8 });
 });
 source(s, "Interpretation of the findings in this deck. Marketplace (6 Jul 2026) reports no real evidence yet of AI eliminating entry-level jobs en masse.");
-s.addNotes("The bull case: Greater Cincinnati shows, so far, no entry-door narrowing that the test can detect, unlike most peers, with average exposure, ordinary growth, wide assistant use and no AI-attributed cuts. The bear case: the region may show no effect because it is adopting later, not better; its AI activity, postings, patents and research rank in the lower half; the test is too imprecise to rule out an effect as large as the national one; young people's hiring is already falling. Marketplace's national reporting matches the evidence more than the alarm: no real evidence yet of mass entry-level elimination, alongside warnings that the training model for young workers could break. The leading indicators on the next slide say which case is unfolding.");
+s.addNotes("The bull case: Greater Cincinnati shows, so far, no entry-door narrowing that the test can detect, at the favorable end of its peers on three of four measures, with average exposure, ordinary growth, wide assistant use and no AI-attributed cuts. The bear case: the region may show no effect because it is adopting later, not better; its AI activity, postings, patents and research rank in the lower half; the test is too imprecise to rule out an effect as large as the national one; young people's hiring is already falling. Marketplace's national reporting matches the evidence more than the alarm: no real evidence yet of mass entry-level elimination, alongside warnings that the training model for young workers could break. The leading indicators on the next slide say which case is unfolding.");
 
 s = slide("Content", "Outlook");
 title(s, "Leading indicators: what would show which case is happening");

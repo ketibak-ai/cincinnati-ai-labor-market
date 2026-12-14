@@ -118,7 +118,7 @@ for f in re.findall(r'src="figures/([^"]+)"', body):
         shutil.copyfile(os.path.join(REPO_DIR, "docs", "figures", f), os.path.join(OUT, "figures", f))
 
 BOARD = [
-    ("Work", [("No detectable change", "in young people's share of hires in AI-exposed industries (the test detects a fall of 17&ndash;23% or more); most peer metros fell"),
+    ("Work", [("No detectable change", "in young people's share of hires in AI-exposed industries (the test detects a fall of 17&ndash;23% or more); peer metros lean negative as a group"),
               ("&minus;9 to &minus;16%", "new hires aged 22&ndash;24, in every group of industries"),
               ("38%", "of workers hold highly exposed jobs: mostly women, graduates, the best-paid")]),
     ("Firms", [("8", "large employers with an AI assistant in production"),
