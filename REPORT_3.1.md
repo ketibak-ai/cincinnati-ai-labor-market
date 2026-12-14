@@ -3,9 +3,9 @@
 
 **Keti Bakiri** · Draft work, version 3.1, December 2026
 
-This research looks into whether AI is measurably changing work in Greater Cincinnati. What we observe is that hiring of young workers into AI-exposed industries has held up here, as far as the test can detect. No named employer here attributes job cuts to AI, though 12% of firms in a Cleveland Fed survey of the wider district say AI is reducing their employment or hiring.
+This research looks into whether AI is measurably changing work in Greater Cincinnati. What we observe is that hiring of young workers into AI-exposed industries has held up here relative to older workers, as far as the test can detect. No named employer here attributes job cuts to AI, though 12% of firms in a Cleveland Fed survey of the wider district say AI is reducing their employment or hiring.
 
-The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, and AI in hospital care. However, there are no published AI rules yet in city and county governments.
+The clearer changes are outside the labor market: data-center investment with few jobs, AI rules in schools and courts, and AI in hospital care. However, the City of Cincinnati and the seven largest counties have no published AI rules yet.
 
 The study affirms that the workers most exposed to AI are women, graduates and the best-paid.
 
