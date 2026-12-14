@@ -235,6 +235,18 @@ def test_outlook_lenses_named_by_idea():
         assert name not in deck, name
 
 
+def test_opening_summary_is_authors_text():
+    """Keti, 14 Dec 2026: her four-paragraph opening summary, on the report and the page."""
+    r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    for line in ("has held up here relative to older workers, as far as the test can detect.",
+                 "However, the City of Cincinnati and the seven largest counties have no published AI rules yet.",
+                 "The study affirms that the workers most exposed to AI are women, graduates and the best-paid.",
+                 "One outlook we draw on argues that technology improves faster than institutions adapt."):
+        assert line in r, line
+        assert line in page, line
+    assert page.count('<p class="lead') == 4
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0
