@@ -84,7 +84,7 @@ def test_report_states_corrected_threshold():
     for s in ("more than about 11%", "AI has not narrowed the entry door", "imprecise below a fall of about 11%",
               "cannot rule out a modest effect", "falls to −0.05 or below", "falls to -0.05 or below"):
         assert s not in t, "REPORT_3.1.md still carries the withdrawn claim %r" % s
-    page = text("docs", "index.html")
+    page = text("docs", "v3.1", "index.html")
     assert "17&ndash;23%" in page or "17% to 23%" in page, "the front page should carry the corrected threshold"
     assert "more than about 11%" not in page
     assert "fig02_hiring_test_3_1.png" in page and os.path.exists(os.path.join(ROOT, "docs", "figures", "fig02_hiring_test_3_1.png"))
@@ -188,7 +188,7 @@ def test_report_structure_and_disclosure():
     assert "it is not concentrated in AI-exposed work" in t
     assert "## About this report" in t and "## What version 3.1 changes" not in t
     assert "**What version 3.1 changes.**" in text("AUDIT.md")
-    assert "what-version-3-1-changes" not in text("docs/index.html")
+    assert "what-version-3-1-changes" not in text("docs/v3.1/index.html")
     for s in ("Author.", "Funding.", "Review.", "AI tools.", "Corrections."):
         assert s in t, s
     assert "### The labor-market answer" in t and "Companion tracker" in t
@@ -212,7 +212,7 @@ def test_about_is_last_and_page_fixes():
     assert t.rindex("## ") == t.index("## About this report"), "About this report must be the last section"
     assert t.index("## About this report") > t.index("## 12. Sources")
     assert "leaves out Detroit" in t and "of 19 (itself and 18 peers)" in t
-    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
     big = re.search(r"\.big\{[^}]*\}", page).group(0)
     assert "nowrap" not in big, "card headlines must wrap, or long ones are cut off"
     assert "(18 in the hiring test" in page
@@ -246,7 +246,7 @@ def test_outlook_lenses_named_by_idea():
 def test_opening_summary_is_authors_text():
     """Keti, 14 Dec 2026: her four-paragraph opening summary, on the report and the page."""
     r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
-    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
     for line in ("has held up here relative to older workers, as far as the test can detect.",
                  "However, the City of Cincinnati and the seven largest counties have no published AI rules yet.",
                  "The study affirms that the workers most exposed to AI are women, graduates and the best-paid.",
@@ -260,7 +260,7 @@ def test_chatgpt_baseline_labels():
     The 3.1 charts are new files, so the 3.0 archive keeps its own charts."""
     r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
     r30 = open(os.path.join(ROOT, "REPORT_3.0.md"), encoding="utf-8").read()
-    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
     for f in ("fig15_hiring_timing_3_1.png", "fig12_electricity_prices_3_1.png"):
         assert os.path.exists(os.path.join(ROOT, "docs", "figures", f)), f
         assert f in r and f in page, f
@@ -277,7 +277,7 @@ def test_reads_as_final_with_no_version_talk():
     AUDIT.md and the repository. The archive link stays until she decides on it."""
     import html as _h
     r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
-    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
     deck = open(os.path.join(ROOT, "scripts", "make_deck_3_1.js"), encoding="utf-8").read()
     ptext = _h.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", "", page)))
     for label, t in (("report", r), ("page", ptext)):
@@ -328,7 +328,7 @@ def test_section3_plain_and_statistical_appendix():
     # critic, 15 Dec: the study's reading of the decision rule is named as its reading
     assert "as this study reads it" in sec3 and "22 of the 31 other metros and 14 of the 18 Chamber peers" in app
     assert "no sampling error in the usual sense" not in app and "confidentiality noise" in app
-    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
     assert 'id="13-statistical-appendix"' in page and '<pre class="eq">' in page
     assert page.index('id="12-sources"') < page.index('id="13-statistical-appendix"') < page.index('id="about-this-report"')
     assert "methods-in-brief" not in page
@@ -360,7 +360,7 @@ def test_section3_terms_moved_and_explained():
     assert "%.0fth percentile" % float(h["perm_pctile"]) in a13
     flat = " ".join(a13.split()).replace("−", "-")
     assert "from %+.3f to %+.3f" % (float(h["perm_p10"]), float(h["perm_p90"])) in flat
-    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
     assert 'id="a13-terms-explained"' in page and page.index('id="a13-terms-explained"') < page.index('id="about-this-report"')
 
 

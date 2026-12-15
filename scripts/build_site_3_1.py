@@ -7,7 +7,9 @@ What it does (all local; nothing is pushed):
                         one folder up; created once from docs/index.html while that is still 3.0
   docs/v2.1/index.html, docs/v1.0/index.html
                         their banners now name the newest version as 3.1
-  docs/index.html       the 3.1 report (scripts/build_page_3_1.py --public)
+  docs/v3.1/index.html  the 3.1 report (scripts/build_page_3_1.py --public), unlinked from the front page.
+                        Since 15 December 2026 the front page (docs/index.html) carries 1.0 with its
+                        corrected figures: run scripts/build_site_1_0_live.py after this script.
   docs/archive.html     the list of every version
 GitHub Pages serves docs/ on the main branch, so the public site changes only when main is pushed.
 """
@@ -50,14 +52,14 @@ subprocess.run([sys.executable, P("scripts", "build_page_3_1.py"), "--public"], 
 arch = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>All versions - AI and Greater Cincinnati</title><link rel="stylesheet" href="report21.css"></head><body>
-<div class="top"><strong>AI and Greater Cincinnati</strong><a href="index.html">Version 3.1</a><a href="archive.html">All versions</a>
+<div class="top"><strong>AI and Greater Cincinnati</strong><a href="index.html">Front page</a><a href="archive.html">All versions</a>
 <a href="%(repo)s">Data, code and tests</a></div>
 <main><h1>All versions</h1>
 <p>Each version stays reachable as it was published. Later versions build on and correct earlier ones; corrections are
 listed in the <a href="%(repo)s/blob/main/AUDIT.md">audit log</a>, and every change after a plan was registered is
 dated in the pre-registrations.</p>
 <div class="tw"><table><thead><tr><th>Version</th><th>Date</th><th>What it is</th></tr></thead><tbody>
-<tr><td><a href="index.html">3.1</a></td><td>December 2026</td><td>Corrects 3.0 after an outside-standard review: what the hiring test can detect,
+<tr><td><a href="v3.1/index.html">3.1</a></td><td>December 2026</td><td>Corrects 3.0 after an outside-standard review: what the hiring test can detect,
 the gap between occupation and industry measures, the peer rule and rank ranges. Adds a note on authorship, review, funding and AI tools.
 The data are unchanged.</td></tr>
 <tr><td><a href="v3.0/index.html">3.0</a></td><td>19 November 2026</td><td>The complete study: work, firms and capability, awareness,
@@ -66,9 +68,10 @@ household electricity prices, data centers, digital access, schools, local gover
 a register of AI agents at large employers, capability measures and a full data-center section.
 Its <a href="Cincinnati_AI_Labor_Market_2.1_Dataset.xlsx">dataset workbook</a> is unchanged.</td></tr>
 <tr><td>2.0</td><td>13 November 2026</td><td>Design stage only: a research design memo and pre-registration. Never published as a report.</td></tr>
-<tr><td><a href="v1.0/index.html">1.0</a></td><td>November 2026</td><td>The first published study. Kept unchanged.
+<tr><td><a href="v1.0/index.html">1.0</a></td><td>November 2026</td><td>The first published study. Kept unchanged here.
+Since 15 December 2026 the <a href="index.html">front page</a> carries it with every corrected figure in place.
 Its <a href="Cincinnati_AI_Labor_Market_Dataset.xlsx">dataset workbook</a> is also unchanged.</td></tr>
 </tbody></table></div></main></body></html>
 """ % {"repo": REPO}
 open(P("docs", "archive.html"), "w", encoding="utf-8").write(arch)
-print("docs/index.html = 3.1 | docs/v3.0/index.html:", os.path.exists(os.path.join(v30, "index.html")), "| archive rewritten")
+print("docs/v3.1/index.html = 3.1 | docs/v3.0/index.html:", os.path.exists(os.path.join(v30, "index.html")), "| archive rewritten")

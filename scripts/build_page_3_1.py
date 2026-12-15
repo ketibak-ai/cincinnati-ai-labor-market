@@ -3,9 +3,11 @@ the record of how 3.0 was built).
 
 Two outputs from the same report:
   python scripts/build_page_3_1.py            -> output/page_3_1/ (git-ignored), a private preview
-  python scripts/build_page_3_1.py --public   -> docs/index.html, the front page of the public site
-                                                 https://ketibak-ai.github.io/cincinnati-ai-labor-market/
-                                                 (charts are already in docs/figures/)
+  python scripts/build_page_3_1.py --public   -> docs/v3.1/index.html, an unlinked page on the public site
+                                                 https://ketibak-ai.github.io/cincinnati-ai-labor-market/v3.1/
+                                                 (charts stay in docs/figures/ and are linked one folder up).
+                                                 The front page carries version 1.0 with corrected figures
+                                                 (scripts/build_site_1_0_live.py).
 The summary board at the top (BOARD below) is written by hand from the report's key findings:
 update it if a headline figure changes.
 
@@ -19,9 +21,9 @@ import sys
 
 REPO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PUBLIC = "--public" in sys.argv
-OUT = os.path.join(REPO_DIR, "docs") if PUBLIC else os.path.join(REPO_DIR, "output", "page_3_1")
+OUT = os.path.join(REPO_DIR, "docs", "v3.1") if PUBLIC else os.path.join(REPO_DIR, "output", "page_3_1")
 REPO = "https://github.com/ketibak-ai/cincinnati-ai-labor-market"
-os.makedirs(OUT + "/figures", exist_ok=True)
+os.makedirs(OUT if PUBLIC else OUT + "/figures", exist_ok=True)
 
 
 def inline(t):
@@ -126,6 +128,8 @@ else:
 for f in re.findall(r'src="figures/([^"]+)"', body):
     if not PUBLIC:
         shutil.copyfile(os.path.join(REPO_DIR, "docs", "figures", f), os.path.join(OUT, "figures", f))
+if PUBLIC:
+    body = body.replace('src="figures/', 'src="../figures/')
 
 BOARD = [
     ("Work", [("No detectable change", "in young people's share of hires in AI-exposed industries (the test detects a fall of 17&ndash;23% or more); peer metros lean negative as a group"),
@@ -142,8 +146,8 @@ BOARD = [
                       ("3 of 6", "hospital systems using AI with patients, on their own record")]),
 ]
 board = "".join('<div class="col"><h3>%s</h3>%s</div>' % (h, "".join('<div class="fig1"><p class="big">%s</p><p class="lab">%s</p></div>' % (b, l) for b, l in rows)) for h, rows in BOARD)
-CAIC = "caic-framework.html" if PUBLIC else "https://ketibak-ai.github.io/cincinnati-ai-labor-market/caic-framework.html"
-ARCH = "archive.html" if PUBLIC else "https://ketibak-ai.github.io/cincinnati-ai-labor-market/archive.html"
+CAIC = "../caic-framework.html" if PUBLIC else "https://ketibak-ai.github.io/cincinnati-ai-labor-market/caic-framework.html"
+ARCH = "../archive.html" if PUBLIC else "https://ketibak-ai.github.io/cincinnati-ai-labor-market/archive.html"
 nav = "".join('<a href="#%s">%s</a>' % (s, html.escape(t)) for s, t in toc)
 
 PAGE = """<!DOCTYPE html>
@@ -228,4 +232,4 @@ footer a{color:var(--bright)}
 </body></html>
 """
 open(OUT + "/index.html", "w", encoding="utf-8").write(PAGE.replace("%(board)s", board).replace("%(nav)s", nav).replace("%(repo)s", REPO).replace("%(arch)s", ARCH).replace("%(caic)s", CAIC).replace("%(title)s", TITLE).replace("%(byline)s", BYLINE).replace("%(lead)s", LEAD).replace("%(body)s", body))
-print("sections:", [t for _, t in toc]); print("figures:", sorted(os.listdir(OUT + "/figures"))); print("bytes:", os.path.getsize(OUT + "/index.html"))
+print("sections:", [t for _, t in toc]); print("figures:", sorted(re.findall(r'src="(?:\.\./)?figures/([^"]+)"', body))); print("bytes:", os.path.getsize(OUT + "/index.html"))
