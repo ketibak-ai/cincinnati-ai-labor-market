@@ -396,6 +396,28 @@ def test_young_worker_hiring_kept_separate():
     assert re.findall(r"(?m)^(\d+)\. \*\*", r[r.index("## Key findings"):r.index("## 1. ")]) == [str(i) for i in range(1, 14)]
 
 
+def test_review_round_two_numbers_explained():
+    """Keti, 15 Dec 2026, second round: each figure in Sections 2 and 3 says where it comes from,
+    the region's numbers match the data, and the Cleveland Fed survey is labeled as its district."""
+    r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
+    s2 = r[r.index("## 2."):r.index("## 3. Work")]
+    for words in ("| Cincinnati, Ohio counties | 101,316 | 2,074 | 98.0% |", "| Ohio | 636,978 | 5,867 | 99.1% |",
+                  "| United States | 17,461,800 | 591,760 | 96.6% |", "above 100% means the area is projected to lose jobs"):
+        assert words in s2, words
+    s3 = r[r.index("## 3. Work"):r.index("### Who holds the exposed jobs")]
+    assert "How the numbers are made" in s3 and "33" not in s3
+    for m in ("Felten", "Eloundou", "Anthropic", "Microsoft"):
+        assert m in s3, m
+    g = {x["cbsa"]: x for x in rows("h10_wage_gradient.csv")}
+    c, us = g[CIN], g["0"]
+    for v in (c["lm_aioe_q5"], c["lm_aioe_q1"], c["lm_aioe_gradient"], us["lm_aioe_gradient"]):
+        assert ("%.2f" % float(v)).replace("-", "\u2212") in s3, v
+    s4 = r[r.index("## 4. Firms"):r.index("## 5.")]
+    assert "western Pennsylvania" in s4 and "publishes no figure for the Cincinnati metro" in s4
+    for src in ("Anthropic Economic Index", "Microsoft Research"):
+        assert src in r[r.index("## 12. Sources"):], src
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0

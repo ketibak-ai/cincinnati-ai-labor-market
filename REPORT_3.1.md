@@ -25,14 +25,15 @@ Information is as of 30 November 2026.*
 
 1. **Job growth kept pace with the nation.** Employment rose 0.7% between September 2024 and
    September 2026, the national rate, and 10th of 20 against the Chamber's peer metros (median
-   0.2%). The often-quoted "98% of openings are replacements" is a feature of how projections
-   are made; it holds everywhere, including the nation.
+   0.2%). The often-quoted figure that 98% of job openings come from replacing
+   workers who leave reflects how projections are made. It is close to that everywhere: 96.6% for
+   the nation.
 
 **Work**
 
 2. **The region's exposure to AI is average, and its rise with pay is national.** On four
    measures Greater Cincinnati sits just below the nation and inside the normal range of its
-   peers. The best-paid jobs are the most exposed in every one of 33 metros examined.
+   peers. The best-paid jobs are the most exposed in Cincinnati and in every one of its 19 peers.
 3. **The workers most exposed to AI are women, graduates and the best-paid.** 38% of the
    region's workers hold highly exposed jobs. Women are 6 points above that share, graduate
    degree holders 22 points above and the best-paid fifth 19 points above; workers aged 16–24
@@ -83,7 +84,7 @@ affecting jobs, and they are updated on their own schedule.
 10. **Schools have moved fastest, because Ohio required it.** Of the 16 large Ohio districts in
     the region, 8 have an AI policy on the record, 2 have published guidance only and for 6 none
     was found after the 1 July 2026 deadline. No policy was found for the three large Kentucky
-    districts, where none is required.
+    districts.
 11. **Local governments have budgets for AI but no published rules for staff.** No staff AI
     policy was found for the City of Cincinnati or any of the seven largest counties. The
     county's main trial court requires anyone filing to disclose AI help. The City budgets
@@ -92,17 +93,18 @@ affecting jobs, and they are updated on their own schedule.
     record.** Bon Secours Mercy Health, The Christ Hospital and TriHealth document AI in visit
     notes, cancer detection, virtual nursing and a patient assistant. Cincinnati Children's
     reports research. Nothing qualifying was found for UC Health or St. Elizabeth.
-13. **The region's own organizations act on AI but do not measure its effects.** They convene,
-    train and plan. None of the regional reports, indexes or frameworks reviewed publishes a
-    measure of what AI is doing to the region's jobs.
+13. **No regional measure of AI's effect on jobs exists yet. Building one is the work in
+    progress.** The region's organizations convene, train and plan. None of the regional reports
+    reviewed publishes a measure of what AI is doing to the region's jobs. This study is a first
+    step toward that framework.
 
 ---
 
 ## 1. What this study asks and how
 
-The question is how AI is affecting Greater Cincinnati: its jobs, its firms and its capacity to
-build AI, and the parts of daily life and public institutions where AI already shows up. The
-central question is what AI is doing to jobs here; sections 2 to 4 answer it. Sections 5 to 7
+The question is how AI is affecting Greater Cincinnati: its jobs, its firms, its capacity to
+build AI, its data centers, its public institutions and its daily life. The central question is
+what AI is doing to jobs in the regional economy; sections 2 to 4 answer it. Sections 5 to 7
 are a companion tracker of AI in the region's daily life and institutions. Three
 kinds of evidence are used and kept apart:
 
@@ -113,19 +115,18 @@ kinds of evidence are used and kept apart:
 - **Signals of awareness** (meetings, members, searches), treated as early indicators, never as
   evidence of an economic effect.
 
-Each test had a decision rule written down before its data were downloaded. Results are
-reported whatever they show. Where a search found nothing, the finding is "none found", never
+Results are reported whatever they show. Where a search found nothing, the finding is "none found", never
 "none exists".
 
-Four terms are kept apart throughout, because most writing on AI and jobs blurs them:
-**potential exposure** (how much of a job's tasks AI could do), **observed use** (AI actually
-being used), **attributed displacement** (an employer's own words about its own job cuts) and
-**awareness** (people convening around AI).
+Four terms are kept separate throughout, because much writing on AI and jobs mixes them up:
 
-**Peers.** The primary comparison is the Chamber's 19 peers in *State of the Region 2026*.
-Two
-further sets, one chosen by population and one by industry structure, were fixed by rule in
-advance; together they hold 32 metros besides Cincinnati.
+- **Potential exposure:** how much of a job's tasks AI could do.
+- **Observed use:** how much AI is actually being used, by firms or by people.
+- **Attributed displacement:** job cuts that an employer itself says AI caused.
+- **Awareness:** people meeting, learning and talking about AI.
+
+**Peers.** The comparison is the 19 metros the Cincinnati Regional Chamber uses as its peers in
+*State of the Region 2026*.
 
 **Sources** are labeled by type: government, academic, industry or advocacy, journalism,
 commissioned polling, commentary, and private platform or organizer-reported. Section 12 lists
@@ -133,25 +134,39 @@ them by type.
 
 ### What the research says
 
-**Exposure.** Felten, Raj and Seamans score each occupation by how much its abilities overlap
-with what language models do. Eloundou, Manning, Mishkin and Rock rate tasks by whether a
-language model could halve the time they take. Both measure what AI *could* touch. Two newer
-measures record what it *is* used for: Anthropic's Economic Index and Microsoft Research's
-applicability score (Tomlinson, Jaffe, Wang, Counts and Suri), built from records of real
-conversations with AI systems. This study runs every test on all four.
+**What exposure means.** A job's exposure to AI is the share of its tasks that AI can do, or is
+already used to do. A highly exposed job is not a job that will disappear: AI can take over some
+tasks, help with others and add new ones. Researchers score exposure in two ways, and this study
+uses both.
 
-**Skeptics.** Acemoglu ("The Simple Macroeconomics of AI", 2024) estimates that AI will raise
-productivity only modestly over a decade. Autor ("Applying AI to Rebuild Middle Class Jobs",
-2024) argues that AI could restore middle-skill work if it is used to extend workers'
-expertise, and treats that as a possibility that depends on choices, not a forecast.
+- **Could AI do the work?** Felten, Raj and Seamans start from the abilities each job needs,
+  such as reading comprehension or reasoning, and score how far those abilities overlap with what
+  language models can do. Eloundou, Manning, Mishkin and Rock (2024) had people rate each task in
+  a job: could a language model cut the time it takes by at least half? A job's score is the
+  share of its tasks that pass.
+- **Is AI being used for the work?** Anthropic's Economic Index matches conversations with
+  Claude, Anthropic's AI assistant, to the work tasks they help with. Microsoft Research's
+  applicability score (Tomlinson, Jaffe, Wang, Counts and Suri, 2025) does the same with
+  conversations with Microsoft's Copilot. Both show where AI is used today, not where it could be.
+- **How this study uses them.** Each occupation's score is weighted by how many people hold that
+  job in the region. That gives the region's average exposure, compared with the nation and the
+  19 peers (Section 3). Every test is run on all four scores.
 
-**Data centers.** Three 2026 studies of data centers and local jobs reach compatible
-conclusions. Bahar and Wright (Brookings) find about 100 to 200 jobs in a typical county that
-gains a large facility. Buechler, Rolheiser and co-authors find about 2.7 local
-non-construction jobs per megawatt of eventual capacity, counting all jobs in the county, not
-on-site staff. Alvarez, Argente, Chow and Van Patten (NBER) find positive effects on county
-employment, strongest for construction. All three cover facilities that mostly predate the AI
-build-out.
+**Why effects may come slowly.** Two economists argue that exposure does not turn quickly into
+large changes. Acemoglu ("The Simple Macroeconomics of AI", 2024) estimates that AI will raise
+US productivity only modestly over a decade, because the tasks it can do at a profit are a small
+share of all work. Autor ("Applying AI to Rebuild Middle Class Jobs", 2024) argues that AI could
+restore middle-skill work if employers use it to extend workers' expertise, and treats that as a
+choice, not a forecast. This study uses them as a check: output per worker in the region's most
+exposed sectors has grown more slowly than the nation's so far (Section 4).
+
+**Data centers.** Three 2026 studies estimate how many local jobs a large data center brings.
+Bahar and Wright (Brookings) find about 100 to 200 jobs in a typical county that gains a large
+facility. Buechler, Rolheiser and co-authors find about 2.7 jobs outside construction per
+megawatt of eventual capacity, counting all jobs in the county, not only staff on site. Alvarez,
+Argente, Chow and Van Patten (NBER) find that county employment rises, most in construction. This
+study uses them as the yardstick for the region's own data-center plans in Section 6. All three
+cover facilities built mostly before the AI build-out.
 
 ## 2. The regional economy in comparison
 
@@ -159,12 +174,26 @@ build-out.
 
 ![Job growth against peers](docs/figures/fig01_job_growth_peers.png)
 
-**The "98% replacement" figure describes the method.** Ohio's projections for the Ohio part of
-the metro (the Kentucky and Indiana counties are not in them, although the file is titled
-"Cincinnati MSA") put 2.0% of annual openings down to growth and 98.0% to replacing workers who
-leave or change occupation. The same calculation gives 96.6% replacement nationally, 99.1% for
-Ohio, and between 96.3% and 101.3% for the seven other Ohio metros. Only Columbus has a higher
-growth share than Cincinnati. Projections are model output and are labeled so here.
+**Most job openings come from people leaving, not from growth.** Ohio projects about 101,300 job
+openings a year in the Ohio part of the metro from 2022 to 2032. About 2,100 are new jobs from
+growth. The other 99,200, or 98%, open when someone retires or stops working (43,700) or moves to
+a different occupation (55,500). The same split elsewhere:
+
+| Area | Openings a year | From growth | Share from replacing workers |
+|---|---|---|---|
+| Cincinnati, Ohio counties | 101,316 | 2,074 | 98.0% |
+| Ohio | 636,978 | 5,867 | 99.1% |
+| United States | 17,461,800 | 591,760 | 96.6% |
+| Columbus (highest growth share in Ohio) | 132,255 | 4,828 | 96.3% |
+| Youngstown (lowest) | 19,134 | −245 | 101.3% |
+
+*Source: Ohio Department of Job and Family Services projections, 2022–2032; BLS national
+projections, 2025–2035. Government. Projections are model output.*
+
+Replacement dominates everywhere, because people leave jobs every year while the economy grows
+slowly. A share above 100% means the area is projected to lose jobs. So 98% says nothing special
+about Cincinnati or about AI. The Kentucky and Indiana counties are not in Ohio's file, although
+it is titled "Cincinnati MSA".
 
 **The labor force.** The monthly series shows the labor force 9,400 lower in September 2026
 than two years earlier. All of that fall comes after September 2025, in model-based figures due
@@ -179,27 +208,35 @@ confirmed until the monthly series is revised and the 2026 survey is published.
 
 ### How exposed is the region?
 
-Greater Cincinnati's exposure to AI is average. On each of the four measures the region's
-score, weighted by how many people hold each job, sits just below the nation's. On three of the
-four it falls inside the middle half of the Chamber's peers; on the fourth, observed use, it
-falls just below. The share of jobs above a high-exposure line is close to the nation's
-wherever the line is drawn on the observed-use scale: 18.3% against 18.7% at 0.30, 10.0%
-against 10.3% at 0.40, and 4.5% against 4.1% at 0.50.
+**Greater Cincinnati's exposure to AI is close to the nation's, and in the lower half of its
+peers.**
 
-| Measure | Cincinnati | United States | Rank among 20 (1 = most exposed) |
-|---|---|---|---|
-| Language-model exposure (Felten et al.) | 0.079 | 0.095 | 14 |
-| GPT exposure (Eloundou et al.) | 0.306 | 0.309 | 15 |
-| Observed use (Anthropic) | 0.127 | 0.131 | 16 |
-| AI applicability (Microsoft) | 0.171 | 0.172 | 12 |
+How the numbers are made:
+
+1. Each occupation gets a score from each of the four measures in Section 1.
+2. The region's score is the average over all its jobs, with each occupation counted by how many
+   people in the region hold it (BLS, May 2025). The US score is the same average for all US jobs.
+3. The rank places Cincinnati among 20 metros, itself and its 19 peers. 1 is the most exposed.
+
+| Measure | What the score means | Cincinnati | United States | Rank of 20 |
+|---|---|---|---|---|
+| Language-model exposure (Felten et al.) | Relative score; 0 is the average occupation | 0.079 | 0.095 | 14 |
+| Tasks a language model could speed up (Eloundou et al.) | Share of a worker's tasks, 0 to 1 | 0.306 | 0.309 | 15 |
+| Observed use (Anthropic) | 0 to 1: how much of a job's tasks show up in use of Claude | 0.127 | 0.131 | 16 |
+| AI applicability (Microsoft) | 0 to 1: how much of a job's work shows up in use of Copilot | 0.171 | 0.172 | 12 |
 
 *Source: BLS OEWS May 2025; exposure measures as cited. Government and academic data.*
 
-**Exposure rises with pay everywhere.** The best-paid fifth of jobs is more exposed than the
-worst-paid fifth in every one of the 33 metros examined and in the nation. The step up from the
-worst-paid to the best-paid fifth is smaller here (1.03 on the language-model score) than in
-the nation (1.20) and in most peers. This is a
-feature of the technology, not of the region.
+How to read it: on the second measure, 0.306 means that for the average worker here, about 31%
+of tasks could be done in half the time with a language model. For the US it is 30.9%. On all
+four measures Cincinnati sits just below the US and ranks 12th to 16th of 20.
+
+**Exposure rises with pay, here and in every peer.** Sort all jobs by median pay and split them
+into five groups with equal numbers of workers. On the language-model score, the best-paid fifth
+here averages 0.72 and the worst-paid fifth −0.31. The difference, 1.03, is the pay gap in exposure. For
+the US it is 0.81 against −0.39, a difference of 1.20. The difference is positive in Cincinnati
+and in all 19 peers, so it is a feature of the technology, not of the region. Cincinnati's is
+17th of 20. A difference of 1 is about the gap between two typical occupations on this score.
 
 ### Who holds the exposed jobs
 
@@ -254,16 +291,19 @@ the survey publishes metro estimates only for the 25 largest metros, and Cincinn
 of them. Mentions of AI in the annual reports of the region's public companies rose from 1
 (fiscal 2020) to 9 (fiscal 2025).
 
-**Effect on jobs, as firms report it.** The [Cleveland Fed](https://www.clevelandfed.org/publications/cleveland-fed-district-data-brief/2026/cfddb-20261123-sorce-insights-update-on-employment-conditions-and-outlook-for-fourth-district-firms)'s survey of firms in its district (Ohio,
-western Pennsylvania, eastern Kentucky and the West Virginia panhandle), fielded 29 October to
-5 November 2026, asked how AI is affecting employment. Of 186 firms answering, 12% said it is
-reducing employment or hiring, 10% that it is increasing employment, 52% that it is
-transforming their workforce and 51% that it has no impact (firms could choose several). The
-share naming AI automation among the three most important factors restraining hiring plans
-rose from 8% in 2025 to 23% in 2026. No figure exists for the metro alone.
+**Effect on jobs, as firms report it.** The [Cleveland Fed](https://www.clevelandfed.org/publications/cleveland-fed-district-data-brief/2026/cfddb-20261123-sorce-insights-update-on-employment-conditions-and-outlook-for-fourth-district-firms)
+surveys firms across its district: Ohio, western Pennsylvania, eastern Kentucky and the West
+Virginia panhandle. It publishes no figure for the Cincinnati metro, so these numbers describe
+the wider area, not the region. In its survey of 29 October to 5 November 2026, firms were asked
+how AI is affecting employment. Of 186 firms answering, 12% said it is reducing employment or
+hiring and 10% that it is increasing employment; 52% said it is changing what their workers do
+and 51% that it has no impact (firms could pick more than one). The share naming AI automation
+among their top three reasons for holding back hiring rose from 8% in 2025 to 23% in 2026.
 
-**Use by individuals.** Anthropic's index of its own product's use puts Ohio at 0.59 and
-Indiana at 0.61 of the national per-person rate, and Kentucky at 0.39 (April–May 2026). This is
+**Use by individuals.** Anthropic's Economic Index counts how often people in each state use
+Claude, Anthropic's AI assistant, for each working-age resident, and divides by the national
+rate. Ohio is at 0.59, meaning 59% of the national rate. Indiana is at 0.61 and Kentucky at
+0.39 (April–May 2026). This is
 one company's product and a state-level figure; no metro figure exists, and none is reported.
 
 **What Ohio's tech industry reports.** OhioX, the state's technology industry association,
@@ -282,8 +322,10 @@ nothing that could be found.
 
 **Capability.** The region ranks 16th of 20 on AI patents per resident, 14th on university
 computing research and 8th on computing and data degrees. It has 4,906 fewer computing jobs
-than the national rate implies: 2,839 of the gap comes from its industry mix, 2,066 from
-lower computing employment within industries. Output per worker in the most exposed sectors
+than the national rate implies: 2,839 of that gap (58%) is industry mix: the region
+has more of the industries that employ few computing workers anywhere. The other 2,066 (42%)
+is within industries: the region's firms employ fewer computing workers than the same
+industries do nationally. Output per worker in the most exposed sectors
 grew 2.35% from 2022 to 2024, against 5.44% nationally: no sign yet of an AI productivity gain.
 
 ### Job postings that name AI, and who places them
@@ -548,7 +590,8 @@ reading scans. None of the records found says how patients are told or asked.
 ### Regional organizations
 
 The region's economic-development and civic organizations are active on AI. None publishes a
-measure of what AI is doing to regional employment.
+measure of what AI is doing to regional employment. No regional index exists yet. Building that
+measure is the work in progress this study is part of.
 
 | Organization | What exists | What it measures |
 |---|---|---|
@@ -568,7 +611,7 @@ and the open web on 11 December 2026; "none found" means those searches found no
 | AI has caused job losses here | **No named-employer evidence**: no employer statement attributes a cut to AI. In a Cleveland Fed survey of the wider district (November 2026), 12% of firms said AI was reducing their employment or hiring |
 | Job growth here is unusually slow | **Not supported**: 10th of 20, at the national rate |
 | The region is unusually exposed to AI | **Not supported**: average on four measures |
-| Exposure rising with pay is a feature of this region | **Not supported**: it holds in all 33 metros examined |
+| Exposure rising with pay is a feature of this region | **Not supported**: it holds in all 20 metros compared |
 | The region's most exposed workers are its better-educated and better-paid | **Supported** (exposure, not harm) |
 | Local firms use AI | **Supported** for named large employers and at state level; no metro rate exists |
 | AI agents are doing work at large employers here | **Not supported** by the evidence rule |
@@ -861,11 +904,8 @@ from `data/`.
 - **Geography:** CBSA 17140 (15 counties). For survey microdata, a metro is the set of PUMAs
   (Census public-use areas) with at least half their tracts in the metro's counties: 18 PUMAs
   for Cincinnati. This approximates the metro.
-- **Peers:** three sets, fixed by rule before any data were seen. P1 is the Cincinnati Regional
-  Chamber's 19 peers. P2 is every metro whose July 2025 population is between 0.6 and 1.4 times
-  Cincinnati's. P3 is the 10 metros among the 60 most populous whose mix of private employment
-  across sectors is closest to Cincinnati's (lowest Duncan dissimilarity index, 2025 QCEW).
-  Together they hold 32 metros besides Cincinnati (`data/peer_sets.csv`).
+- **Peers:** the Cincinnati Regional Chamber's 19 peers in *State of the Region 2026*, fixed
+  before any data were seen (`data/peer_sets.csv`).
 - **Data:** ACS 1-year 2024 microdata with 80 replicate weights (exposure
   by group), ACS 2025 1-year and 2020–24 5-year tables B28001/B28002 (access), EIA Form 861
   and 861M (electricity), federal school-district directory 2023 (school sample), QCEW, BEA,
@@ -933,8 +973,7 @@ a combined code, it takes the mean of the detailed codes it contains
   and 0.50 on observed use (`data/h4_bands.csv`).
 - **Pay gradient:** occupations are sorted by median wage and cut into fifths holding equal
   employment. The gradient is the average language-model exposure of the top fifth minus that of
-  the bottom fifth. It is 1.03 for Cincinnati and 1.20 for the nation, and positive in all 33
-  metros and the nation (`data/h10_wage_gradient.csv`).
+  the bottom fifth. It is 1.03 for Cincinnati and 1.20 for the nation, and positive in all 20 metros and the nation (`data/h10_wage_gradient.csv`).
 
 ### A4. Who holds the exposed jobs
 
@@ -1057,8 +1096,7 @@ gap in exposure is the smallest of 20 (1st), and ranks between 1st and 10th.
 **Pay gradient.** How much more exposed the best-paid jobs are than the worst-paid. Jobs are
 sorted by median wage and cut into five groups holding equal numbers of workers. The gradient
 is the average language-model exposure score of the best-paid fifth minus that of the
-worst-paid fifth (A3). It is 1.03 here and 1.20 for the nation. It is positive in all 33 metros
-examined, so in every one the best-paid fifth is more exposed than the worst-paid fifth. The
+worst-paid fifth (A3). It is 1.03 here and 1.20 for the nation. It is positive in all 20 metros compared, so in every one the best-paid fifth is more exposed than the worst-paid fifth. The
 language-model score has no natural unit. Across the 895 scored occupations it runs from about
 −1.9 to +1.9 and averages about 0, and occupations typically differ from that average by about 1.
 So a step of 1.03 is roughly one typical difference between occupations.
