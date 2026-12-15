@@ -272,6 +272,27 @@ def test_chatgpt_baseline_labels():
     assert "adapt (2021)" not in r
 
 
+def test_reads_as_final_with_no_version_talk():
+    """Keti, 15 Dec 2026: the report, page and deck read as the final version; history stays in
+    AUDIT.md and the repository. The archive link stays until she decides on it."""
+    import html as _h
+    r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    deck = open(os.path.join(ROOT, "scripts", "make_deck_3_1.js"), encoding="utf-8").read()
+    ptext = _h.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", "", page)))
+    for label, t in (("report", r), ("page", ptext)):
+        for bad in ("Version 1.0", "version 1.0", "Version 3.0", "version 3.", "versions 3.0", "Draft work",
+                    "adopted in 3.1", "Every version", "carries forward", "supersedes"):
+            assert bad not in t, (label, bad)
+    body = deck.split("\n", 3)[-1]   # past the build comment at the top
+    for bad in ("Version 1.0", "Version 3.0", "Draft work", "version 3.1", "version 1.0"):
+        assert bad not in body, ("deck", bad)
+    assert "archive.html" not in page and "v3.0/" not in page   # no links to earlier versions
+    assert os.path.exists(os.path.join(ROOT, "docs", "archive.html"))        # but they are kept
+    assert os.path.exists(os.path.join(ROOT, "docs", "v3.0", "index.html"))
+    assert "Corrections are\n  logged with dates in `AUDIT.md`." in r
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0
