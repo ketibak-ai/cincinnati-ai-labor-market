@@ -1,4 +1,7 @@
-"""Make version 1.0 the front page of the public site, with its corrected figures.
+"""SUPERSEDED on 15 December 2026 by scripts/build_site_2_1_live.py; kept for the record.
+Its output is on the branch front-1.0-corrected. Run with --force to rebuild it.
+
+Make version 1.0 the front page of the public site, with its corrected figures.
 
 Run from the repository root:  python scripts/build_site_1_0_live.py
 
@@ -20,6 +23,10 @@ docs/v1.0/index.html stays as published. The 3.1 report is built to docs/v3.1/ b
 scripts/build_page_3_1.py --public and is kept on the branch report-3.1.
 Each corrected figure is read from data/ and checked by tests/test_front_page.py.
 """
+import sys
+
+if "--force" not in sys.argv:
+    sys.exit("Superseded by scripts/build_site_2_1_live.py. Use --force to rebuild the 1.0 front page.")
 import html
 import os
 import re

@@ -1,154 +1,162 @@
-# Front page: 1.0 with corrected figures, every change
+# Front page: 2.1 with corrected claims, every change
 
 1. Top of page: version banner removed
-   Before: This is version 1.0 (November 2026), kept as published. Several of its claims were corrected in version 2.1 . The newest full report is version 3.1 . The front page carries this study with its corrected figures. All versions
+   Before: This is version 2.1 (17 November 2026), kept as published. The newest is version 3.1 . All versions
    After: (removed)
 
-2. Opening line (job growth, C7)
-   Before: Cincinnati’s occupational mix is almost exactly as exposed to AI as the nation’s. The region’s distinctive risk is not unusual exposure — it is a labour market with almost no job creation to absorb a shock.
-   After: Cincinnati’s occupational mix is about as exposed to AI as the nation’s, and its job growth kept pace with the nation’s.
+2. Page title
+   Before: Cincinnati AI Labor Market 2.1
+   After: Cincinnati AI Labor Market
 
-3. Workbook link: the workbook with the corrected figures (scripts/build_workbook_corrected.py)
-   Before: href="../Cincinnati_AI_Labor_Market_Dataset.xlsx"
-   After: href="Cincinnati_AI_Labor_Market_Data.xlsx"
-
-4. Workbook size
-   Before: a 20-sheet workbook whose summary sheets recalculate from live formulas
-   After: a 27-sheet workbook whose summary sheets recalculate from live formulas, with a sheet that lists every corrected figure
-
-5. Task force row: the chair is not named
-   Before: City’s director of performance and data analytics, chaired by Rob Richardson of Disruption Now, with
-   After: City’s director of performance and data analytics, with
-
-6. Byline and date
-   Before: Published November 2026
-   After: Author Keti Bakiri Published December 2026
-
-7. Card 1: exposure gap (C6)
-   Before: 0.005 standard deviations The gap between Cincinnati’s generative-AI exposure and the national average. The region is ordinary.
-   After: 0.016 standard deviations The gap between Cincinnati’s language-model exposure and the national average. The region is ordinary.
-
-8. Card 2: the 98% figure (C8)
-   Before: of openings are churn Just 2,074 of 101,316 projected annual openings come from growth. The rest exist because someone leaves.
-   After: of projected openings replace workers Just 2,074 of 101,316 projected annual openings come from growth. The share is 96.6% for the nation and 99.1% for Ohio. It reflects how projections are built.
-
-9. Card 3: computing jobs (C10)
-   Before: 13% fewer computer and maths jobs than the metro’s size implies. AI capability is bought, not built.
-   After: 13% fewer computer and math jobs than the metro’s size implies. 58% of that gap comes from the region’s industry mix.
-
-10. Card 4: job growth (C7)
-   Before: 8,600 jobs added in two years across a metro of 1.18 million. Observed, not projected.
-   After: 8,600 jobs added in two years across a metro of 1.18 million. The national rate, 10th of 20 peer metros.
-
-11. Exposure heading (C6)
-   Before: Cincinnati sits within five thousandths of the national average
-   After: Cincinnati sits close to the national average
-
-12. Exposure paragraph (C6)
-   Before: On every measure the metro is indistinguishable from the nation, and slightly below it on both generative-AI measures.
-   After: On both measures the metro sits close to the nation and slightly below it.
-
-13. Exposure table (C6): language-model scores carried across with the BLS crosswalk; the general AIOE column and the Ohio and Kentucky rows have no corrected figures, so they are removed
-   Before: AIOE scores are standardised across occupations (mean 0, sd 1), so units are standard deviations. Observed exposure runs 0–1. Geography AIOE Language models Observed use Cincinnati MSA 0.032 0.088 0.127 Ohio 0.010 0.066 0.123 Kentucky −0.063 −0.003 0.118 United States 0.033 0.093 0.131 Cincinnati minus US −0.000 −0.005 −0.004
-   After: Language-model scores are standardized across occupations (mean 0, sd 1), so units are standard deviations. Observed exposure runs 0–1. Geography Language models Observed use Cincinnati MSA 0.079 0.127 United States 0.095 0.131 Cincinnati minus US −0.016 −0.004
-
-14. Pay chart caption (C11)
-   Before: Generative AI points at the region’s better-paid desk jobs, not its low-wage work — reversing the pattern of every previous automation wave.
-   After: Exposure rises with pay in every metro compared and in the nation. The step up from the lowest- to the best-paid fifth is smaller here than nationally.
-
-15. Pay chart source line (C6)
-   Before: AIOE language-model index (Felten, Raj & Seamans 2023);
-   After: AIOE language-model index (Felten, Raj & Seamans 2023), carried to 2018 occupation codes with the BLS crosswalk;
-
-16. Job growth heading (C7)
-   Before: Since 2024 the metro has added almost nothing
-   After: Since 2024 the metro has grown at the national rate
-
-17. Job growth lede (C7)
-   Before: Cincinnati added 8,600 jobs between September 2024 and September 2026 — growth of 0.7% across two years, on a base of 1.18 million.
-   After: Cincinnati added 8,600 jobs between September 2024 and September 2026, growth of 0.7% across two years on a base of 1.18 million. That is the national rate, and 10th of 20 peer metros.
-
-18. What it does establish (C7, C9)
-   Before: The labour market this technology is arriving into is flat. Unemployment is low at 3.6%, but the labour force has shrunk by about 9,400 since September 2024, and total employment has grown 0.7% in two years. A slowdown in hiring does not need to destroy jobs to do damage here — there is no expansion underneath it to absorb one.
-   After: The labor market this technology is arriving into grew at the national rate. Unemployment is low at 3.6%, and total employment grew 0.7% in two years. The monthly series shows the labor force about 9,400 lower than in September 2024. All of that fall comes after September 2025, in model-based figures due for revision. The Census Bureau’s annual survey shows the labor force growing through 2025.
-
-19. Projections kicker (C8)
-   Before: The structural finding
-   After: Projections
-
-20. Projections heading (C8)
-   Before: 98% of job openings exist only because someone leaves
-   After: 98% of projected openings replace workers, as they do everywhere
-
-21. Projections note (C8)
-   Before: Why this is the number that matters Where openings come from growth, a technology that slows hiring reduces the rate of expansion. Where 98% come from churn, the same slowdown attacks the only door into employment that exists. Entry-level hiring in a replacement-driven market is not a share of growth — it is the market.
-   After: What the number shows The same calculation gives 96.6% replacement for the nation, 99.1% for Ohio, and between 96.3% and 101.3% for the seven other Ohio metros. Only Columbus has a higher growth share than Cincinnati. The share describes how projections are built, not a weakness of this region.
-
-22. Hiring demand heading (C10)
-   Before: The region is buying AI capability, not building it
-   After: Most AI hiring here runs through national firms
-
-23. Hiring demand, last paragraph (C10)
-   Before: That is consistent with the metro’s computing location quotient of 0.87, and it makes capturing AI work locally an economic development question rather than a workforce training one.
-   After: The metro’s computing location quotient is 0.87. 58% of that gap comes from its industry mix and 42% from fewer computing jobs within industries.
-
-24. Employers table, Kroger (C4)
-   Before: Partly — the memo cites organisational layers, not AI headcount
-   After: Technology named, AI not named. The memo cites organizational layers, not AI headcount
-
-25. Employers table, Fifth Third (C3)
-   Before: Fifth Third None announced No — the CEO says AI is not driving current productivity gains
-   After: Fifth Third Merger-related layoffs after the Comerica acquisition. None reported in Cincinnati No. The layoffs are merger-related, and the CEO says AI is not driving current productivity gains
-
-26. Employers paragraph (C3)
-   Before: with 56% of colleagues using AI tools daily — and it has announced no reductions at all.
-   After: with 56% of colleagues using AI tools daily. Its layoffs after the Comerica acquisition are merger-related, not AI-related.
-
-27. Local activity table, AI Ready Ohio (withdrawn 1,209 count)
-   Before: AI Ready Ohio free certification — about 1,209 certificates awarded in Cincinnati in 2026, more than 2,000 statewide
-   After: AI Ready Ohio free certification. 1,500 certified statewide in 2026 by 10 September. No Cincinnati count is published
-
-28. Vice Mayor quote (the meeting is now named here)
-   Before: Vice Mayor Jan-Michele Lemon Kearny told that meeting:
-   After: Vice Mayor Jan-Michele Lemon Kearny told a May 2026 council committee meeting:
-
-29. Data-center capacity (C1)
-   Before: The region’s nineteen facilities hold about 565 MW of capacity; Columbus alone exceeds 3,000 MW.
-   After: The Chamber’s figure of about 565 MW adds 17 existing facilities to 2 planned ones, the two planned hyperscalers being the largest. Columbus alone exceeds 3,000 MW.
-
-30. What this study does not claim: job losses (C4)
-   Before: Beyond Kroger’s announcement, no employer attributes reductions to AI and no regional dataset isolates AI-caused separations.
-   After: No employer attributes reductions to AI, Kroger included, and no regional dataset isolates AI-caused separations.
-
-31. What this study does not claim: entry-level hiring (C12)
-   Before: National posting evidence shows no AI-specific break in junior hiring, and no Cincinnati-specific test is possible with available data.
-   After: National posting evidence shows no AI-specific break in junior hiring. A Cincinnati test of hiring 22-to-24-year-olds finds no narrowing in AI-exposed industries, though it can rule out only a large effect.
-
-32. The honest summary (C4, C7)
-   Before: Greater Cincinnati shows extensive, documented and in places quantified AI deployment, one partially attributed corporate reduction, and no measurable aggregate employment effect separable from a labour market that was already slowing. The risk worth planning for is not that AI destroys Cincinnati jobs — it is that AI slows hiring in an economy with no growth cushion.
-   After: Greater Cincinnati shows extensive, documented and in places quantified AI deployment, no corporate reduction attributed to AI, and no measurable aggregate employment effect. Job growth kept pace with the nation. The risk worth planning for is not that AI destroys Cincinnati jobs. It is that AI slows hiring, and the hiring test here can so far rule out only a large effect.
-
-33. Method: exposure coverage (C6)
-   Before: Published exposure measures are joined on six-digit SOC, covering 82.9% of that employment for AIOE and 95.4% for observed exposure.
-   After: Published exposure measures are joined on six-digit SOC, covering 82.9% of that employment for the general AIOE and 95.4% for observed exposure. The language-model scores are published on 2010 occupation codes and are carried to 2018 codes with the BLS crosswalk, covering 97.5%.
-
-34. Footer: byline placeholder replaced by the author note
-   Before: Byline not set. To add your name and affiliation, edit the <p class="eyebrow"> line near the top of docs/index.html and this footer.
-   After: Keti Bakiri · December 2026. Keti writes independently. She volunteers with the Cincinnati AI Catalyst, unpaid, and holds no paid role with any organization named here. The study is unfunded. No outside reader has reviewed it yet. Claude, Anthropic’s AI assistant, was used to write and run code, draft and edit text, and check figures. Report an error to keti.bakiri@outlook.com. Corrections are logged in AUDIT.md .
-
-35. Pay chart, left panel (C6, C11)
-   Before: metro average 0.088 −0.311 −0.364 −0.163 +0.521 +0.703 Q1 Q2 Q3 Q4 Q5 $27–37k $37–46k $46–62k $62–82k $83k+
-   After: Lowest-paid fifth −0.31 Best-paid fifth +0.72 Step up 1.03 Nation: −0.39 to +0.81, a step of 1.20. Units are standard deviations.
-
-36. City AI-readiness grade paragraph removed (it names the task force chair; it also held the budget claim C2)
-   Before: The one public assessment of the City’s AI readiness has no method behind it Cincinnati has been widely reported as scoring a D-minus on AI readiness. That grade was given verbally at a May 2026 committee meeting by the task force chair, when Councilman Seth Walsh asked him on the spot to grade the city from A to F on its willingness to embrace AI . There is no index, no survey and no methodology behind it, and the person grading the city was the person requesting at least $200,000 from it. Council took no funding vote, and neither the task force nor a training lab appears in the approved FY2026–2027 budget. None of that makes the grade wrong. It makes it an opinion, and it is now circulating as a measurement — which is the same failure this study was written to avoid.
+3. Top bar: version and archive links removed
+   Before: Version 2.1 All versions
    After: (removed)
 
-37. Spelling
-   Before: British spellings (labour, modelled, centre, maths and others)
-   After: American spellings, 18 words
+4. Stylesheet path
+   Before: href="../report21.css"
+   After: href="report21.css"
 
-38. Companion note (caic-framework.html): line about an earlier version removed
-   Before: Corrected December 2026: an earlier version described 98.0% of projected openings as churn rather than growth. Study version 2.1 withdrew that reading, because the share comes from how the projections are built. The earlier version is kept as it was.
+5. Report title
+   Before: Cincinnati AI Labor Market 2.1: Early
+   After: Cincinnati AI Labor Market: Early
+
+6. Byline
+   Before: Keti Bakiri · Draft work, 17 November 2026
+   After: Keti Bakiri · December 2026
+
+7. Standfirst
+   Before: Version 2.0 was an unpublished design stage; this report supersedes version 1.0 (November 2026).
    After: (removed)
+
+8. Contents: first entry
+   Before: Corrections to version 1.0
+   After: Claims checked
+
+9. Contents: author note
+   Before: 16. Sources
+   After: 16. Sources About this report
+
+10. Claims table: heading
+   Before: Corrections to version 1.0
+   After: Claims checked
+
+11. Claims table: introduction
+   Before: Version 2.1 re-tested 1.0's claims against peer metros. These statements in 1.0 are corrected or withdrawn. Each is logged with its evidence in AUDIT.md .
+   After: Nine claims about the region, several of them widely quoted, were tested against peer metros and the record. Each is logged with its evidence in AUDIT.md .
+
+12. Claims table: column heads
+   Before: 1.0 said 2.1 finds
+   After: Claim What the evidence shows
+
+13. Claims table: job growth
+   Before: "The real fragility is slow growth": jobs grew only 0.7% in two years Growth of 0.7% matches the nation (0.7%) and ranks 10th of 20 against the Chamber's own peers, whose median was 0.2%. Withdrawn.
+   After: Job growth is slow: jobs grew only 0.7% in two years Growth of 0.7% matches the nation (0.7%) and ranks 10th of 20 against the Chamber's own peers, whose median was 0.2%. Job growth kept pace with the nation.
+
+14. Claims table: 98%
+   Before: 98% of projected openings are replacements, "the most consequential number in this study"
+   After: 98% of projected openings are replacements, a sign of regional weakness
+
+15. Claims table: language-model row removed (a method artifact, not a claim; the corrected figures are in section 4)
+   Before: Language-model exposure 0.088 (nation 0.093) 0.079 (nation 0.095) once occupation codes are matched with the official crosswalk, which raises coverage from 80% to 97%. The conclusion, average exposure, stands.
+   After: (removed)
+
+16. Claims table: Kroger
+   Before: Kroger's cuts attributed to AI: "Partly"
+   After: Kroger's cuts are partly attributed to AI
+
+17. Key finding 1: entry door (3.1 review; F1)
+   Before: Greater Cincinnati shows no narrowing of the entry door to AI-exposed work. Most of its peers do. After 2022, the share of new hires going to 22-to-24-year-olds in AI-exposed industries moved by between −0.04 and +0.03 log points relative to less-exposed industries, inside the range chance alone produces. Across 31 peer metros the typical change was negative on all four exposure measures.
+   After: No detectable narrowing of the entry door to AI-exposed work here. Taken together, the peers lean negative. After 2022, the share of new hires going to 22-to-24-year-olds in AI-exposed industries moved by between −0.04 and +0.03 log points relative to less-exposed industries, inside the range chance alone produces. Across 31 peer metros the typical change was negative on all four exposure measures, but only 9 of the 31, and 4 of the Chamber's 18 peers, meet the test's conditions for a narrowing entry door. One metro's test is imprecise: it can reliably detect only a relative fall of about 17% to 23% or more.
+
+18. Job growth: the author's wording (14 December)
+   Before: Job growth is ordinary, not slow.
+   After: Job growth kept pace with the nation.
+
+19. Introduction: the design
+   Before: Version 1.0 could not answer the first half. It measured employment levels and compared the region only with the nation, so it had no test that could have detected an effect. Version 2.1 is built on comparisons:
+   After: Employment levels, compared only with the nation, cannot answer the first half, because no such comparison could detect an effect. This study is built on comparisons:
+
+20. Method: test count
+   Before: covered by a regression test: 24 checks for 2.1, alongside the 16 for 1.0.
+   After: covered by a regression test: 40 checks in all.
+
+21. Research: Brynjolfsson, Chandar and Chen (D4)
+   Before: Brynjolfsson, Chandar and Chen ("Canaries in the Coal Mine?", Stanford Digital Economy Lab, 2025) use payroll records and report that employment of workers aged 22 to 25 fell in the most exposed occupations after late 2022, relative to older workers and less-exposed occupations.
+   After: Brynjolfsson, Chandar and Chen ("Canaries in the Coal Mine?", Stanford Digital Economy Lab, 2025; revised August 2026) use payroll records and report that employment of workers aged 22 to 25 fell in the most exposed occupations after late 2022, relative to older workers and less-exposed occupations. The August 2026 update puts the shortfall at about 19% and calls it a descriptive pattern, not a causal estimate.
+
+22. Projections: model output
+   Before: Version 1.0 treated its own projection as a finding while dismissing the Chamber's modeled jobs figure as model output. Both are model output, and this report labels them so.
+   After: This projection and the Chamber's modeled jobs figure are both model output, and this report labels them so.
+
+23. Postings: denominator (D1)
+   Before: 7.8 job postings per 100,000 adults naming
+   After: 7.8 job postings per 100,000 residents aged 18 to 64 naming
+
+24. Capability: the claim
+   Before: Version 1.0 said the region buys AI capability rather than building it, pointing to a low share of computing jobs.
+   After: A common reading says the region buys AI capability rather than building it, pointing to a low share of computing jobs.
+
+25. Hiring: the question
+   Before: Version 1.0 argued that AI's main risk here was fewer entry-level hires in exposed professional work, and said the risk was hard to see in job counts.
+   After: AI's main risk here may be fewer entry-level hires in exposed professional work, a risk that is hard to see in job counts.
+
+26. Hiring: the peers (3.1 review; F1)
+   Before: Most peers show the pattern Cincinnati lacks. Across 31 other metros, the change was negative in 68% to 100% of them depending on the measure, and at or beyond the 0.05 threshold in about half on two measures and in all but one on a third. Cincinnati sits at or near the favorable end on every measure.
+   After: Taken together, the peers lean negative. Across 31 other metros, the change was negative in 68% to 100% of them depending on the measure, and at or beyond the 0.05 threshold in about half on two measures and in all but one on a third. Applying all the test's conditions on at least two measures, 9 of the 31, and 4 of the Chamber's 18 peers, show a narrowing entry door. Cincinnati sits at the favorable end on three of four measures. One metro's test is imprecise: it can reliably detect only a relative fall of about 17% to 23% or more.
+
+27. Data centers: the starting view
+   Before: Version 1.0 said data centers are not a jobs story.
+   After: The starting view here was that data centers are not a jobs story.
+
+28. Data centers: the finding
+   Before: Version 1.0's finding stands:
+   After: The finding stands:
+
+29. Attribution: job losses (Cleveland Fed, 23 November 2026)
+   Before: AI has caused job losses in Greater Cincinnati No evidence. No employer statement verified here attributes a cut to AI
+   After: AI has caused job losses in Greater Cincinnati No named-employer evidence. No employer statement verified here attributes a cut to AI. In a Cleveland Fed survey of the wider district (November 2026), 12% of 186 firms said AI was reducing their employment or hiring
+
+30. Outlook: comparative advantage
+   Before: Comparative advantage (Noah Smith). Smith argues that people can keep well-paid work even where AI is better at a task, provided something limits how much AI there is, and he stresses that
+   After: Comparative advantage. This argument holds that people can keep well-paid work even where AI is better at a task, provided something limits how much AI there is, and stresses that
+
+31. Outlook: the capacity to build (D5)
+   Before: The capacity to build (Ezra Klein and Derek Thompson). Abundance argues that
+   After: The capacity to build. This argument holds that
+
+32. Outlook: AI and workers (D5)
+   Before: Klein has also discussed AI's risks to workers and to institutions; no specific piece was confirmed for this report, so none is cited.
+   After: One of its writers argued in May 2026 that AI is likelier to take some jobs than most of them, and that this partial displacement is “the possibility we’re least prepared for”.
+
+33. Outlook: the exponential gap
+   Before: The exponential gap (Azeem Azhar). Azhar argues that
+   After: The exponential gap. This argument holds that
+
+34. Bull case: peers (3.1 review)
+   Before: avoided the narrowing of entry-level hiring in exposed work that most of its peers show.
+   After: shown no detectable narrowing of entry-level hiring in exposed work, while its peers as a group lean negative.
+
+35. Not verified: Cleveland Fed now read
+   Before: The Cleveland Fed's survey figures and the OhioX and Marketplace material identified at the design stage were not re-read in this round and are not used for any number in this report.
+   After: The OhioX and Marketplace material identified at the design stage was not re-read and is not used for any number in this report.
+
+36. Sources: Cleveland Fed
+   Before: City of Cincinnati budget documents.
+   After: City of Cincinnati budget documents. Federal Reserve Bank of Cleveland: Hillier, Huettner and Isler, “SORCE Insights: 2026 Update on Employment Conditions and Outlook for Fourth District Firms”, District Data Brief, 23 November 2026.
+
+37. Sources: Brynjolfsson revision
+   Before: "Canaries in the Coal Mine?" (2025).
+   After: "Canaries in the Coal Mine?" (2025; revised August 2026).
+
+38. Sources: Klein
+   Before: Klein and Thompson, Abundance (2025).
+   After: Klein and Thompson, Abundance (2025). Klein, “Why the AI Job Apocalypse (Probably) Won’t Happen” ( New York Times , 3 May 2026).
+
+39. About this report (author note)
+   Before: </p></main></body></html>
+   After: About this report Keti Bakiri · December 2026. Keti writes independently. She volunteers with the Cincinnati AI Catalyst, unpaid, and holds no paid role with any organization named here. The study is unfunded. No outside reader has reviewed it yet. Claude, Anthropic’s AI assistant, was used to write and run code, draft and edit text, and check figures. Report an error to keti.bakiri@outlook.com. Corrections are logged in AUDIT.md .
+
+40. Figure paths
+   Before: ../figures/ (10 figures)
+   After: figures/
 

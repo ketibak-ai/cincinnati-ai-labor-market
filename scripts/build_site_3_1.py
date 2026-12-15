@@ -8,8 +8,8 @@ What it does (all local; nothing is pushed):
   docs/v2.1/index.html, docs/v1.0/index.html
                         their banners now name the newest version as 3.1
   docs/v3.1/index.html  the 3.1 report (scripts/build_page_3_1.py --public), unlinked from the front page.
-                        Since 15 December 2026 the front page (docs/index.html) carries 1.0 with its
-                        corrected figures: run scripts/build_site_1_0_live.py after this script.
+                        Since 15 December 2026 the front page (docs/index.html) carries 2.1 with the
+                        claims later work corrected: run scripts/build_site_2_1_live.py after this script.
   docs/archive.html     the list of every version
 GitHub Pages serves docs/ on the main branch, so the public site changes only when main is pushed.
 """
@@ -66,10 +66,10 @@ The data are unchanged.</td></tr>
 household electricity prices, data centers, digital access, schools, local government, courts and hospitals.</td></tr>
 <tr><td><a href="v2.1/index.html">2.1</a></td><td>17 November 2026</td><td>Re-tests 1.0 against peer metros with pre-registered tests. Adds AI awareness and participation,
 a register of AI agents at large employers, capability measures and a full data-center section.
+Since 15 December 2026 the <a href="index.html">front page</a> carries it with the claims later work corrected.
 Its <a href="Cincinnati_AI_Labor_Market_2.1_Dataset.xlsx">dataset workbook</a> is unchanged.</td></tr>
 <tr><td>2.0</td><td>13 November 2026</td><td>Design stage only: a research design memo and pre-registration. Never published as a report.</td></tr>
 <tr><td><a href="v1.0/index.html">1.0</a></td><td>November 2026</td><td>The first published study. Kept unchanged here.
-Since 15 December 2026 the <a href="index.html">front page</a> carries it with every corrected figure in place.
 Its <a href="Cincinnati_AI_Labor_Market_Dataset.xlsx">dataset workbook</a> is also unchanged.</td></tr>
 </tbody></table></div></main></body></html>
 """ % {"repo": REPO}
