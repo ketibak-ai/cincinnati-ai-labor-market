@@ -130,7 +130,7 @@ BOARD = [
                ("16th of 20", "on AI patents per resident; 8th on computing graduates")]),
     ("Daily life", [("+14.3%", "Duke Energy Ohio household price, 2023&ndash;25 (Ohio +6.1%, US +7.3%)"),
                     ("95.2%", "of households with broadband, 8th of 20 (4th&ndash;13th allowing for survey error); 81&ndash;95% across counties"),
-                    ("+401", "data-center jobs in 2022&ndash;25; 120 promised for 250 MW")]),
+                    ("+401", "data-center jobs since ChatGPT: 1,576 in 2022 to 1,977 in 2025; 120 promised for 250 MW")]),
     ("Institutions", [("8 of 16", "large Ohio districts with an AI policy on the record"),
                       ("0 of 8", "city and county governments with a published staff AI policy"),
                       ("3 of 6", "hospital systems using AI with patients, on their own record")]),

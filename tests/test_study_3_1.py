@@ -249,6 +249,23 @@ def test_opening_summary_is_authors_text():
         assert line in page, line
     assert page.count('<p class="lead') == 4
 
+def test_chatgpt_baseline_labels():
+    """Keti, 14 Dec 2026: 2022 reads as the year before ChatGPT; 2021-22 marked as the before period.
+    The 3.1 charts are new files, so the 3.0 archive keeps its own charts."""
+    r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
+    r30 = open(os.path.join(ROOT, "REPORT_3.0.md"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    for f in ("fig15_hiring_timing_3_1.png", "fig12_electricity_prices_3_1.png"):
+        assert os.path.exists(os.path.join(ROOT, "docs", "figures", f)), f
+        assert f in r and f in page, f
+    for f in ("fig15_hiring_timing.png", "fig12_electricity_prices.png"):
+        assert f in r30 and f not in r, f
+    assert "rose by 401 since ChatGPT: from 1,576 in 2022, the last full year before it, to 1,977 in 2025." in r
+    assert "before ChatGPT, and had turned positive" in r
+    assert "2022–2025" not in r and "2022&ndash;25" not in page
+    assert "adapt (2021)" not in r
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0
