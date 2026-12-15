@@ -28,3 +28,20 @@ she says merge.
 | 18 | "The skeptic ... the old study from 2024 from ICAM [Acemoglu] group ... I'm not sure what the argue is in here and how is it being used." | Section 1, What the research says | reframe | Now "Why effects may come slowly": what Acemoglu and Autor argue, and how the study uses them as a check (Section 4 productivity). |
 | 19 | "The data center study. I don't know what you're meaning here." | Section 1, What the research says | reframe | Now says what the three studies estimate and that they are the yardstick for Section 6. |
 | 20 | "I don't understand what is the point of all this, what the research says, because I don't make sense of this." | Section 1, What the research says | open | Rewrite drafted (16 to 19). Keep it, or cut the section: her call. |
+
+## Second round, 15 December 2026 (19:30 and 19:32 ET)
+
+Draft edits: `scripts/review_edits_2026_12_15b.py`, run after the first script.
+
+| # | Her words | Where | Status | What was done |
+|---|---|---|---|---|
+| 21 | "I still don't understand 96% replacement nationality and 99%. I need a better understanding what these numbers mean." | Section 2 | edit | Table of openings, growth and replacement share for the region, Ohio, the US, Columbus and Youngstown, with sources. Says why replacement dominates everywhere and what a share over 100% means. |
+| 22 | "You don't have Indiana and Kentucky, which it's okay for now." | Section 2 | keep | One sentence says the Kentucky and Indiana counties are not in Ohio's file. Issue 6 tracks adding them. |
+| 23 | "I don't understand how this percentages come from ... how they're disvalues United States versus scenario, the rank among 20, how they come up with these values." | Section 3 | edit | Three numbered steps: score each occupation, average over the region's jobs, rank among 20. Table gains a column on what each score means, with one worked example. |
+| 24 | "Same thing with the exposure, the paying ... the smallest here, 1.03, then the nation ... how are these values?" | Section 3 | edit | Pay gap in plain steps: five equal pay groups, top fifth 0.72, bottom fifth −0.31, difference 1.03; US 0.81, −0.39, 1.20; 17th of 20. |
+| 25 | "I see the three metros examining, which I thought we were comparing only the one that 20" | Section 3 | question | The live page still says 33. The draft says 20 everywhere (comment 2). |
+| 26 | "It's too wordy and too loosey-goosey. It's slop. Too long." | Section 3 | edit | Exposure part cut and rebuilt around the steps and the table. Threshold bands sentence left in appendix A3 only. |
+| 27 | "The Fed Cleveland. It's kind of for Cleveland area ... it's kind of existence or metro." | Section 4 | edit | Says the survey covers the Fourth District (Ohio, western Pennsylvania, eastern Kentucky, West Virginia panhandle) and gives no Cincinnati figure. |
+| 28 | "The anthropic index. How do you cope with the capabilities?" | Section 1; Section 3; Section 4 | question | Anthropic gives two numbers: use per resident by state (Section 4, Ohio 0.59) and use by occupation (Section 3 observed use). The capability ranks in Section 4 come from patents, research and graduates, not from Anthropic. |
+| 29 | "Firmson's adoption. Okay ... This industry makes fewer computing jobs ... no scientific AI productivity gain." | Section 4 | keep | No change. |
+| 30 | "what happen to antrhopic indexx and microsot.. i need to keep those. i need them as refernce" | Section 1; Section 3; Sources; A1 | keep | Neither was removed. Both are explained in Section 1, both are rows in the Section 3 table, and both stay in Sources and the data table. |
