@@ -1,4 +1,5 @@
-"""Checks for the front page: version 1.0 with its corrected figures (scripts/build_site_1_0_live.py).
+"""Checks for the front page: the 3.1 report, young-worker hiring out (scripts/build_site_3_1_live.py),
+and for the corrected workbook (scripts/build_workbook_corrected.py).
 
 Run: python tests/test_front_page.py
 """
@@ -19,53 +20,44 @@ def page_text(*rel):
     return re.sub(r"\s+", " ", t).replace("−", "-")
 
 
-def test_withdrawn_claims_gone():
+def test_front_page_is_3_1():
+    """Keti, 15 Dec 2026: "I want 3.1 live", with young-worker hiring out and the
+    recursive self-improvement lens kept (scripts/build_site_3_1_live.py)."""
+    s = open(P("docs", "index.html"), encoding="utf-8").read()
+    v31 = open(P("docs", "v3.1", "index.html"), encoding="utf-8").read()
+    assert s == v31.replace('src="../figures/', 'src="figures/').replace('href="../caic-framework.html"', 'href="caic-framework.html"')
     t = page_text("docs", "index.html")
-    for phrase in ["almost no job creation", "exist only because someone leaves", "has shrunk by about 9,400",
-                   "buying AI capability", "bought, not built", "Partly", "1,209", "nineteen facilities",
-                   "D-minus", "$200,000", "announced no reductions", "no growth cushion", "already slowing",
-                   "no Cincinnati-specific test is possible", "0.005", "0.088", "0.093", "labour",
-                   "Byline not set"]:
-        assert phrase not in t, phrase
+    for phrase in ["Job growth kept pace with the nation", "Statistical appendix", "About this report",
+                   "Mayor Aftab Pureval and County Clerk of Courts Pavan Parikh", "self-improvement"]:
+        assert phrase in t, phrase
+
+
+def test_young_worker_hiring_kept_separate():
+    """At the author's word (15 Dec 2026): young-worker hiring is a separate topic, not part of the study."""
+    s = open(P("docs", "index.html"), encoding="utf-8").read()
+    t = page_text("docs", "index.html")
+    for gone in ["entry door", "entry-door", "22-to-24", "Canaries", "Workforce Indicators", "QWI", "oung workers' hiring",
+                 "fig02_hiring_test", "fig03_hires_by_age", "fig15_hiring_timing", "hiring test"]:
+        assert gone not in s and gone not in t, gone
+    for f in ("from-the-study-page.html", "from-report-3.1.md"):
+        assert os.path.exists(P("separate-topics", "young-worker-hiring", f)), f
 
 
 def test_one_finished_report():
     s = open(P("docs", "index.html"), encoding="utf-8").read()
-    assert "version" not in page_text("docs", "index.html").lower()
-    assert "../" not in s and "archive.html" not in s and "v3.1/" not in s
-    assert "Keti Bakiri" in s and "December 2026" in s
-
-
-def test_corrected_figures_match_data():
     t = page_text("docs", "index.html")
-    h4 = pd.read_csv(P("data", "h4_exposure_peers.csv")).set_index("cbsa")
-    cin, us = h4.loc[17140], h4.loc[0]
-    assert "%.3f" % cin.lm_aioe in t and "%.3f" % us.lm_aioe in t          # 0.079, 0.095
-    assert "%.3f" % (us.lm_aioe - cin.lm_aioe) in t                       # 0.016
-    assert "%.1f%%" % (cin.lm_aioe_cov * 100) in t                         # 97.5%
-    g = pd.read_csv(P("data", "h10_wage_gradient.csv")).set_index("cbsa")
-    for v in (g.loc[17140].lm_aioe_q1, g.loc[17140].lm_aioe_q5, g.loc[0].lm_aioe_q1, g.loc[0].lm_aioe_q5):
-        assert ("%+.2f" % v) in t, v
-    assert "a step of %.2f" % g.loc[0].lm_aioe_gradient in t and "%.2f" % g.loc[17140].lm_aioe_gradient in t
-    pr = pd.read_csv(P("data", "h9_projection_growth_share.csv")).set_index("area")
-    assert "%.1f%%" % pr.loc["United States"].replacement_share_pct in t   # 96.6%
-    assert "%.1f%%" % pr.loc["Ohio"].replacement_share_pct in t            # 99.1%
-    gr = pd.read_csv(P("data", "h9_growth_peers.csv"))
-    metros = gr[gr.area != "United States"].sort_values("growth_pct", ascending=False).reset_index(drop=True)
-    rank = metros.index[metros.cbsa == 17140][0] + 1
-    assert "%dth of %d peer metros" % (rank, len(metros)) in t             # 10th of 20
-    ss = pd.read_csv(P("data", "h6_shift_share.csv")).set_index("cbsa").loc[17140]
-    assert "%d%% of that gap comes from" % round(100 * ss.industry_mix / ss.gap) in t   # 58%
-    assert "%d%% from fewer computing jobs" % round(100 * ss.within_share_of_gap) in t   # 42%
-    assert "%.2f" % ss.lq_actual in t                                      # 0.87
+    assert not re.search(r"version \d|\bversions\b|draft work", t, re.I)
+    assert "../" not in s and "archive.html" not in s and "v3.1/" not in s and "v2.1/" not in s
+    assert "About this report" in t
+    for name in ["(Noah Smith)", "(Ezra Klein", "(Azeem Azhar)", "Smith argues", "Azhar argues"]:
+        assert name not in t, name   # Outlook lenses named by idea only
+    for src in re.findall(r'src="([^"]+)"', s):
+        assert os.path.exists(P("docs", src)), src
 
 
-def test_leftovers_fixed():
-    """At the author's word ("Fix leftovers first"): workbook, task force row, companion note."""
+def test_corrected_workbook():
+    """The workbook with the corrected figures, and the companion note without version wording."""
     import openpyxl
-    s = open(P("docs", "index.html"), encoding="utf-8").read()
-    assert 'href="Cincinnati_AI_Labor_Market_Data.xlsx"' in s and "27-sheet workbook" in s
-    assert "Richardson" not in page_text("docs", "index.html")
     note = page_text("docs", "caic-framework.html")
     assert "version" not in note.lower() and "Keti Bakiri" in note
     wb = openpyxl.load_workbook(P("docs", "Cincinnati_AI_Labor_Market_Data.xlsx"))
@@ -89,10 +81,11 @@ def test_leftovers_fixed():
 
 
 def test_archive_copies_kept():
+    v21 = page_text("docs", "v2.1", "index.html")
+    assert "This is version 2.1" in v21 and "Most of its peers do" in v21     # 2.1 kept as published
     v1 = page_text("docs", "v1.0", "index.html")
-    assert "98% of job openings exist only because someone leaves" in v1   # 1.0 kept as published
-    assert "D-minus" in v1
-    assert os.path.exists(P("docs", "v3.1", "index.html"))
+    assert "98% of job openings exist only because someone leaves" in v1      # 1.0 kept as published
+    assert "front page carries version 3.1" in v1
     assert "Statistical appendix" in page_text("docs", "v3.1", "index.html")
 
 

@@ -132,8 +132,8 @@ if PUBLIC:
     body = body.replace('src="figures/', 'src="../figures/')
 
 BOARD = [
-    ("Work", [("No detectable change", "in young people's share of hires in AI-exposed industries (the test detects a fall of 17&ndash;23% or more); peer metros lean negative as a group"),
-              ("&minus;9 to &minus;16%", "new hires aged 22&ndash;24, in every group of industries"),
+    ("Work", [("+0.7%", "jobs, Sept 2024 to Sept 2026, the national rate; 10th of 20 peer metros"),
+              ("Average", "exposure to AI on four measures, inside the peers' normal range"),
               ("38%", "of workers hold highly exposed jobs: mostly women, graduates, the best-paid")]),
     ("Firms", [("8", "large employers with an AI assistant in production"),
                ("1", "with AI agents in production, a technology vendor"),
@@ -153,7 +153,7 @@ nav = "".join('<a href="#%s">%s</a>' % (s, html.escape(t)) for s, t in toc)
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI and Greater Cincinnati</title>
-<meta name="claude:search" content="A regional policy report on how AI is affecting Greater Cincinnati: hiring and the entry door for young workers, exposure and adoption, data centers and electricity prices, and AI in schools, local government and hospitals. Readers scroll one long page with a summary board, charts, tables and sourced findings compared against 19 peer metros. Also called a metro economic research study or white paper.">
+<meta name="claude:search" content="A regional policy report on how AI is affecting Greater Cincinnati: job growth, exposure and adoption, data centers and electricity prices, and AI in schools, local government and hospitals. Readers scroll one long page with a summary board, charts, tables and sourced findings compared against 19 peer metros. Also called a metro economic research study or white paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -218,7 +218,7 @@ footer a{color:var(--bright)}
 <p class="by">%(byline)s</p>
 <p class="lead">%(lead)s</p>
 <div class="board">%(board)s</div>
-<p class="note">The 15-county metro, compared with the 19 peer metros the Cincinnati Regional Chamber uses (18 in the hiring test, since Michigan's hiring data end in 2021). Every test was registered before its data were seen.</p>
+<p class="note">The 15-county metro, compared with the 19 peer metros the Cincinnati Regional Chamber uses. Every test was registered before its data were seen.</p>
 </div></header>
 <nav class="nav" aria-label="Sections"><div class="scroll">%(nav)s</div></nav>
 <main>

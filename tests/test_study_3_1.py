@@ -15,6 +15,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda f: os.path.join(ROOT, "data", f)
+# Keti, 15 Dec 2026: young-worker hiring is its own study, later. Its text left REPORT_3.1.md
+# and is kept whole here; the hiring checks below now read this file.
+KEPT = ("separate-topics", "young-worker-hiring", "from-report-3.1.md")
 CIN = "17140"
 Z10, Z05, Z80 = 1.2815516, 1.9599640, 0.8416212  # as in scripts/analyze_review_3_1.py
 
@@ -78,16 +81,16 @@ def test_peer_shifted_probabilities():
 
 
 def test_report_states_corrected_threshold():
-    t = text("REPORT_3.1.md")
+    t = text(*KEPT)
     for s in ("17% to 23%", "37%, 15%, 17%", "10%", "though the test can rule out only a large effect"):
         assert s in t, "REPORT_3.1.md should say %r" % s
     for s in ("more than about 11%", "AI has not narrowed the entry door", "imprecise below a fall of about 11%",
               "cannot rule out a modest effect", "falls to −0.05 or below", "falls to -0.05 or below"):
         assert s not in t, "REPORT_3.1.md still carries the withdrawn claim %r" % s
     page = text("docs", "v3.1", "index.html")
-    assert "17&ndash;23%" in page or "17% to 23%" in page, "the front page should carry the corrected threshold"
-    assert "more than about 11%" not in page
-    assert "fig02_hiring_test_3_1.png" in page and os.path.exists(os.path.join(ROOT, "docs", "figures", "fig02_hiring_test_3_1.png"))
+    assert "17&ndash;23%" not in page and "17% to 23%" not in page and "more than about 11%" not in page
+    assert "fig02_hiring_test_3_1.png" in t and "fig02_hiring_test_3_1.png" not in page
+    assert os.path.exists(os.path.join(ROOT, "docs", "figures", "fig02_hiring_test_3_1.png"))
 
 
 def test_peer_rule_counts():
@@ -106,7 +109,7 @@ def test_peer_rule_counts():
     meet = {k for k, v in hits.items() if v >= 2}
     assert (len(hits), len(meet)) == (31, 9), (len(hits), len(meet))
     assert (len(p1), len(meet & p1)) == (18, 4)
-    t = text("REPORT_3.1.md")
+    t = text(*KEPT)
     assert "9 of the 31 and 4 of the Chamber's 18 peers" in t and "only 4 of the 18 Chamber peers with hiring data" in t
     # on the primary measure alone, one Chamber peer meets the threshold and chance conditions
     prim = [r for r in H1 if r["cbsa"] != CIN and r["measure"] == "lm_aioe" and r["p1"] == "True"
@@ -138,7 +141,7 @@ def test_dilution_range():
         close(d[m]["implied_industry_pct"], implied, 1e-9, m + " implied industry-level shortfall")
         assert 0.09 <= implied <= 0.12, m
         assert implied < float(POWER[m]["mde_one_sided_10_pct"]), "the national effect should sit below what the test detects"
-    t = text("REPORT_3.1.md")
+    t = text(*KEPT)
     assert "9% to 12%" in t and "0.46" in t and "0.59" in t
 
 
@@ -185,7 +188,7 @@ def test_rank_ranges_published():
 def test_report_structure_and_disclosure():
     t = text("REPORT_3.1.md")
     assert "The problem is general, not an AI problem." not in t
-    assert "it is not concentrated in AI-exposed work" in t
+    assert "it is not concentrated in AI-exposed work" in text(*KEPT)
     assert "## About this report" in t and "## What version 3.1 changes" not in t
     assert "**What version 3.1 changes.**" in text("AUDIT.md")
     assert "what-version-3-1-changes" not in text("docs/v3.1/index.html")
@@ -211,11 +214,12 @@ def test_about_is_last_and_page_fixes():
     t = text("REPORT_3.1.md")
     assert t.rindex("## ") == t.index("## About this report"), "About this report must be the last section"
     assert t.index("## About this report") > t.index("## 12. Sources")
-    assert "leaves out Detroit" in t and "of 19 (itself and 18 peers)" in t
+    k = text(*KEPT)
+    assert "leaves out Detroit" in k and "of 19 (itself and 18 peers)" in k and "leaves out Detroit" not in t
     page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
     big = re.search(r"\.big\{[^}]*\}", page).group(0)
     assert "nowrap" not in big, "card headlines must wrap, or long ones are cut off"
-    assert "(18 in the hiring test" in page
+    assert "(18 in the hiring test" not in page
     assert page.index('id="about-this-report"') > page.index('id="12-sources"')
 
 
@@ -247,8 +251,9 @@ def test_opening_summary_is_authors_text():
     """Keti, 14 Dec 2026: her four-paragraph opening summary, on the report and the page."""
     r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
     page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
-    for line in ("has held up here relative to older workers, as far as the test can detect.",
-                 "However, the City of Cincinnati and the seven largest counties have no published AI rules yet.",
+    gone = "has held up here relative to older workers, as far as the test can detect."
+    assert gone in text(*KEPT) and gone not in r and gone not in page
+    for line in ("However, the City of Cincinnati and the seven largest counties have no published AI rules yet.",
                  "The study affirms that the workers most exposed to AI are women, graduates and the best-paid.",
                  "One outlook we draw on argues that technology improves faster than institutions adapt."):
         assert line in r, line
@@ -261,13 +266,15 @@ def test_chatgpt_baseline_labels():
     r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
     r30 = open(os.path.join(ROOT, "REPORT_3.0.md"), encoding="utf-8").read()
     page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
+    k = open(os.path.join(ROOT, *KEPT), encoding="utf-8").read()
     for f in ("fig15_hiring_timing_3_1.png", "fig12_electricity_prices_3_1.png"):
         assert os.path.exists(os.path.join(ROOT, "docs", "figures", f)), f
-        assert f in r and f in page, f
+    assert "fig12_electricity_prices_3_1.png" in r and "fig12_electricity_prices_3_1.png" in page
+    assert "fig15_hiring_timing_3_1.png" in k and "fig15_hiring_timing_3_1.png" not in r + page
     for f in ("fig15_hiring_timing.png", "fig12_electricity_prices.png"):
         assert f in r30 and f not in r, f
     assert "rose by 401 since ChatGPT: from 1,576 in 2022, the last full year before it, to 1,977 in 2025." in r
-    assert "before ChatGPT, and had turned positive" in r
+    assert "before ChatGPT, and had turned positive" in k
     assert "2022–2025" not in r and "2022&ndash;25" not in page
     assert "adapt (2021)" not in r
 
@@ -304,14 +311,20 @@ def test_section3_plain_and_statistical_appendix():
     sec3 = r[r.index("## 3. Work"):r.index("## 4. Firms")]
     for jargon in ("log points", "permutation", "percentile of it", "replicate", "Benjamini", "interquartile", "```"):
         assert jargon not in sec3, jargon
-    for s in ("**The question.**", "**The answer.**", "**What the test can and cannot detect.**", "Section 13"):
-        assert s in sec3, s
+    assert "Section 13" in sec3
     app = r[i_app:i_about]
-    for s in ("### A1.", "### A4.", "### A5.", "### A6.", "### A7.", "### A9.", "### A12.",
-              "σ    = (p90 − p10) / (2 × 1.2816)", "seed 20261114",
-              "σ = 0.244 / 2.563 = 0.095", "SE = √( (4/80) × Σ_r (D_r − D)² )",
-              "Nothing is extrapolated past its last data point.", "| Census QWI, hires by age and industry |"):
+    for s in ("### A1.", "### A2.", "### A3.", "### A4.", "### A5.", "### A6.",
+              "SE = √( (4/80) × Σ_r (G_r − G)² )", "Nothing is extrapolated past its last data point."):
         assert s in app, s
+    for s in ("### A7.", "QWI", "seed 20261114"):
+        assert s not in app, s
+    # the hiring test's statistics are kept whole for the separate study
+    kept = open(os.path.join(ROOT, *KEPT), encoding="utf-8").read()
+    for s in ("**The question.**", "**The answer.**", "**What the test can and cannot detect.**",
+              "σ    = (p90 − p10) / (2 × 1.2816)", "seed 20261114", "σ = 0.244 / 2.563 = 0.095",
+              "SE = √( (4/80) × Σ_r (D_r − D)² )", "| Census QWI, hires by age and industry |"):
+        assert s in kept, s
+    app = kept
     # every figure the appendix tables print comes from the data files
     pw = {x["measure"]: x for x in rows("h1_power_3_1.csv")}
     for m in MEAS:
@@ -326,7 +339,7 @@ def test_section3_plain_and_statistical_appendix():
         x = acs[m]
         assert ("%+.3f (%.3f)" % (float(x["ddd"]), float(x["se"]))).replace("-", "−") in app, m
     # critic, 15 Dec: the study's reading of the decision rule is named as its reading
-    assert "as this study reads it" in sec3 and "22 of the 31 other metros and 14 of the 18 Chamber peers" in app
+    assert "as this study reads it" in kept and "22 of the 31 other metros and 14 of the 18 Chamber peers" in app
     assert "no sampling error in the usual sense" not in app and "confidentiality noise" in app
     page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
     assert 'id="13-statistical-appendix"' in page and '<pre class="eq">' in page
@@ -335,17 +348,19 @@ def test_section3_plain_and_statistical_appendix():
 
 def test_section3_terms_moved_and_explained():
     """Keti, 15 Dec 2026: no technical terms left in Section 3; each is explained in the appendix
-    (A13) in plain words, with the study's own numbers as examples."""
+    (A6, A13 before hiring left the study) in plain words, with the study's own numbers as examples."""
     r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
     sec3 = r[r.index("## 3. Work"):r.index("## 4. Firms")]
     for jargon in ("90th", "percentile", "1.96", "standard error", "gradient"):
         assert jargon not in sec3, jargon
-    assert "A13" in sec3 and "7 of 40" in sec3 and "19 of 40" in sec3
-    i13, iab = r.index("### A13. Terms explained"), r.index("## About this report")
+    assert "A6" in sec3 and "7 of 40" in sec3 and "19 of 40" in sec3
+    i13, iab = r.index("### A6. Terms explained"), r.index("## About this report")
     a13 = r[i13:iab]
-    assert r.index("### A12.") < i13 < iab
-    for term in ("**Change in logs (D).**", "**Percentile.**", "**Median.**", "**Chance range.**",
-                 "**What the test can detect.**", "**Standard error.**", "**1.96 standard errors.**",
+    assert r.index("### A5.") < i13 < iab
+    kept = open(os.path.join(ROOT, *KEPT), encoding="utf-8").read()
+    for term in ("**Change in logs (D).**", "**Chance range.**", "**What the test can detect.**"):
+        assert term in kept and term not in a13, term
+    for term in ("**Percentile.**", "**Median.**", "**Normal distribution.**", "**Standard error.**", "**1.96 standard errors.**",
                  "**Margin of error.**", "**Many tests at once.**", "**Outside the peers' range.**",
                  "**Rank range.**", "**Pay gradient.**"):
         assert term in a13, term
@@ -357,11 +372,28 @@ def test_section3_terms_moved_and_explained():
         assert "%.1f standard errors" % (abs(float(x["gap"])) / float(x["se"])) in a13, grp
     h = [x for x in rows("h1_ddd.csv") if x["cbsa"] == CIN and x["outcome"] == "HirN" and x["young"] == "A03"
          and x["grouping"] == "tercile" and x["measure"] == "lm_aioe"][0]
-    assert "%.0fth percentile" % float(h["perm_pctile"]) in a13
-    flat = " ".join(a13.split()).replace("−", "-")
+    assert "%.0fth percentile" % float(h["perm_pctile"]) in kept
+    flat = " ".join(kept.split()).replace("−", "-")
     assert "from %+.3f to %+.3f" % (float(h["perm_p10"]), float(h["perm_p90"])) in flat
     page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
-    assert 'id="a13-terms-explained"' in page and page.index('id="a13-terms-explained"') < page.index('id="about-this-report"')
+    assert 'id="a6-terms-explained"' in page and page.index('id="a6-terms-explained"') < page.index('id="about-this-report"')
+
+
+def test_young_worker_hiring_kept_separate():
+    """Keti, 15 Dec 2026: young-worker hiring is not part of the study; it becomes its own study
+    later. It is out of the report and page, and kept whole, with its data and scripts."""
+    import html as _h
+    r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
+    page = open(os.path.join(ROOT, "docs", "v3.1", "index.html"), encoding="utf-8").read()
+    ptext = _h.unescape(re.sub(r"<[^>]+>", " ", page))
+    for gone in ("entry door", "entry-door", "22-to-24", "QWI", "Canaries", "hiring test", "Young workers' hiring",
+                 "young people's hiring", "fig02_hiring_test", "fig03_hires_by_age", "fig15_hiring_timing", "Detroit"):
+        assert gone not in r and gone not in ptext and gone not in page, gone
+    kept = open(os.path.join(ROOT, *KEPT), encoding="utf-8").read()
+    assert kept.count("<!-- From: ") >= 30 and "### The entry-door test" in kept and "### A3. The hiring test" in kept
+    for f in ("scripts/analyze_hiring.py", "data/h1_ddd.csv", "data/h1_power_3_1.csv", "scripts/separate_hiring_3_1.py"):
+        assert os.path.exists(os.path.join(ROOT, f)), f
+    assert re.findall(r"(?m)^(\d+)\. \*\*", r[r.index("## Key findings"):r.index("## 1. ")]) == [str(i) for i in range(1, 14)]
 
 
 if __name__ == "__main__":
