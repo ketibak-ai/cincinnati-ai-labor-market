@@ -215,7 +215,7 @@ narrower: a fall of about 5% or more, a result outside the chance range, and the
 direction on at least two measures. **None of the three is met.** A fall as small as 5% lies
 inside the chance range, so the test could not have confirmed it on its own.
 
-| Exposure measure | Cincinnati | Range chance produces (10th–90th percentile) | Median of Chamber peers | Cincinnati's rank from the bottom, of 19 (itself and 18 peers) |
+| Exposure measure | Cincinnati | Range chance produces | Median of Chamber peers | Cincinnati's rank from the bottom, of 19 (itself and 18 peers) |
 |---|---|---|---|---|
 | Language-model exposure | +0.010 | −0.115 to +0.129 | −0.022 | 14 |
 | GPT exposure | +0.014 | −0.109 to +0.116 | −0.077 | 18 |
@@ -224,7 +224,8 @@ inside the chance range, so the test could not have confirmed it on its own.
 
 *How to read the numbers: a value of −0.05 is a fall of about 5% in young people's hires
 relative to older people's, beyond the same change in the least exposed industries; +0.010 is
-a rise of about 1%. Section 13 gives the formula. Source: Census LEHD Quarterly Workforce
+a rise of about 1%. Section 13 gives the formula. Its part A13 explains the chance range and
+the other terms. Source: Census LEHD Quarterly Workforce
 Indicators, private sector, new hires, 2018Q1–2025Q4. The series kept cover 97% to 99% of
 employment in each group. Government data.*
 
@@ -317,8 +318,9 @@ against 10.3% at 0.40, and 4.5% against 4.1% at 0.50.
 *Source: BLS OEWS May 2025; exposure measures as cited. Government and academic data.*
 
 **Exposure rises with pay everywhere.** The best-paid fifth of jobs is more exposed than the
-worst-paid fifth in every one of the 33 metros examined and in the nation. Cincinnati's
-gradient (1.03) is smaller than the nation's (1.20) and smaller than most peers'. This is a
+worst-paid fifth in every one of the 33 metros examined and in the nation. The step up from the
+worst-paid to the best-paid fifth is smaller here (1.03 on the language-model score) than in
+the nation (1.20) and in most peers. This is a
 feature of the technology, not of the region.
 
 ### Who holds the exposed jobs
@@ -330,7 +332,7 @@ region's employed people with a scored occupation hold highly exposed jobs (2024
 
 ![Who holds exposed jobs](docs/figures/fig11_exposure_by_group.png)
 
-| Group | Share highly exposed, minus all workers | Reading (at least 5 points and large against survey error) |
+| Group | Share highly exposed, minus all workers | Reading |
 |---|---|---|
 | Women / men | +6.2 / −5.7 | more / less exposed |
 | Bachelor's / graduate degree | +17.6 / +22.4 | more exposed |
@@ -342,13 +344,15 @@ region's employed people with a scored occupation hold highly exposed jobs (2024
 
 *How to read the table: a group's figure is its share in highly exposed jobs minus the share
 for all workers, in percentage points. A difference counts only if it is at least 5 points and
-large against its survey error (at least 1.96 standard errors).*
+large enough that sampling alone would produce it less than 1 time in 20. Section 13 (A13)
+explains the test.*
 
 The same pattern holds in every peer metro, and on a second measure, observed use of an AI
 assistant from the Anthropic Economic Index. Few of these group differences are specific to
-Cincinnati. Of 40 comparisons with the peers, 7 of 40 fall outside the peers' 10th to 90th
-percentile, fewer than chance alone would give, so they are exploratory. (A looser rule, outside
-the middle half of peers, flags 19 of 40, about what chance gives; section 13 explains both.)
+Cincinnati. Of 40 comparisons with the peers, 7 of 40 fall outside the range that holds the middle 8 in 10
+peers. That is fewer than chance alone would give, so they are exploratory. (A looser rule,
+outside the middle half of peers, flags 19 of 40. That is about what chance gives. Section 13
+explains both.)
 Two differences hold on both measures, outside the peer range and on a test against the peer
 median: workers without college are a little less under-represented in exposed jobs than
 elsewhere, and White workers a little less over-represented. The second is why the Black-White
@@ -1435,6 +1439,124 @@ differ by little, and small moves in rank should not be read as change. Results:
 - **A check not run.** The pre-registered 2022 sensitivity before-period was not run (A3).
 - **Exposure is not displacement.** The measures say which jobs contain tasks AI can do, not
   which jobs will shrink.
+
+### A13. Terms explained
+
+Each term below is used in Section 3 or in this appendix. Each entry says what the term means,
+how it is worked out here, and how to read it, with this study's own numbers.
+
+**Change in logs (D).** The hiring test measures change as a difference in logarithms, not in
+percent. Logs treat multiplying and dividing by the same number alike. Doubling is +0.69 and
+halving is −0.69. Logs also turn a ratio into a difference, so several comparisons can be
+subtracted from one another cleanly (A4). To turn D into percent, take
+100 × (e^D − 1). For small values it is close to 100 × D. Here, D = −0.05 is a relative fall of
+4.9%, Cincinnati's +0.010 on language-model exposure is a rise of 1.0%, and −0.044 on AI
+applicability is a fall of 4.3%.
+
+**Percentile.** Line up a set of values from lowest to highest. The 10th percentile is the
+value with 10% of them below it. The 90th percentile has 90% below it. The two together mark
+off the middle 80% of the values. The 25th and 75th percentiles mark off the middle half.
+
+**Median.** The middle value: half lie above it and half below. On language-model exposure,
+the median of the 18 Chamber peers is −0.022, so 9 peers lie below it and 9 above.
+
+**Middle half of peers.** The range from the 25th to the 75th percentile of the peers. The
+report calls Cincinnati's exposure level average because it sits in this range on three of the
+four measures (A10).
+
+**Chance range.** The range of results the hiring test gives when industries are put into the
+"exposed" and "less exposed" groups at random instead of by exposure (A5). It shows how far the
+result can move for no reason but which industries happen to fall in each group. It leaves out
+the noise the Census Bureau adds to the counts to protect confidentiality, so the full
+uncertainty is somewhat wider (A5). The industries
+are shuffled 1,000 times and D is worked out each time. The chance range runs from the 10th to
+the 90th percentile of those 1,000 values. On language-model exposure it runs from −0.115 to
++0.129, so about 100 of the shuffles gave less than −0.115 and about 100 gave more than
++0.129. Cincinnati's
++0.010 is at the 45th percentile: 45% of the random groupings gave a lower value. A result
+"outside the chance range" on the low side is one below the 10th percentile, which random
+groupings produce only 1 time in 10. All four of Cincinnati's results lie well inside the range.
+
+**What the test can detect.** A small true fall can hide inside the chance range. The smallest
+fall the test would catch 4 times in 5 is worked out from the width of the range (A6). On
+language-model exposure the range is 0.244 wide, which gives a spread of 0.095. From that, the
+test would catch a true fall of 18.3% or more 4 times in 5. Across the four measures and two
+bars for a result, the report's own (below the 10th percentile) and the stricter usual one (5%,
+counting both directions), the figure is 17% to 23%. A smaller fall, such as the 5% line set in advance, could be
+real and still go unseen. So Cincinnati's results, near the middle of the chance range, show no
+sign of a large fall. They do not prove there was no fall.
+
+**Normal distribution.** The familiar bell-shaped curve. Two sets of figures in A6, the smallest
+fall the test can detect and the peer-median check, treat the chance range as if it had this shape, because the full set of
+1,000 shuffled values was not stored. The figures are approximate for that reason.
+
+**Peer-median check.** Suppose Cincinnati's true change equalled the median of its peers. How
+often would chance alone give a result as high as Cincinnati's or higher? On language-model
+exposure, 37% of the time. On GPT exposure, observed use and AI applicability, 15%, 17% and 10%. A share this large means
+Cincinnati's favorable position among its peers could be luck, so the report calls it
+suggestive, not firm.
+
+**Standard error.** A survey asks a sample of households, not everyone. A different sample would
+give a somewhat different answer. The standard error measures how much an estimate would move
+from one sample to the next. Larger samples give smaller standard errors. The Census Bureau
+publishes 80 extra sets of survey weights, called replicate weights, for this purpose. The
+estimate is worked out 80 more times, once with each set, and the spread of those 80 answers
+gives the standard error (formula in A9). Women's share in highly exposed jobs is 6.2 points
+above all workers', with a standard error of 0.70 points.
+
+**1.96 standard errors.** If the true difference were zero, sampling alone would produce an
+estimate 1.96 or more standard errors away from zero, in either direction, only 5% of the time.
+So a difference of at least 1.96 standard errors is unlikely to come from sampling alone. The
+report calls a group more or less exposed only if its difference passes this test and is also
+at least 5 points (A11). Three examples:
+
+- Women: +6.2 points, standard error 0.70. That is 8.8 standard errors, and more than 5
+  points. More exposed.
+- Hispanic workers: −9.4 points, standard error 3.20. That is 2.9 standard errors, and more
+  than 5 points. Less exposed.
+- Black workers: −3.4 points, standard error 2.36. That is 1.4 standard errors and less than 5
+  points. No clear difference.
+
+**More than twice its standard error.** The same idea, rounded. In the occupation test (A9),
+the pooled fall of −0.088 on language-model exposure has a standard error of 0.035, so it is 2.5
+standard errors from zero. Cincinnati's own +0.069 has a standard error of 0.152, so it is less
+than half a standard error from zero and cannot be read.
+
+**Margin of error.** Census tables publish a margin of error instead of a standard error. It
+equals 1.645 standard errors, the 90% version of the same idea. To use a published margin of
+error here, it is divided by 1.645 (A11).
+
+**Many tests at once.** Run enough tests and some will pass by luck. The 40 comparisons of
+Cincinnati's groups with the peers' (20 groups on two measures) are adjusted for this with a
+method from Benjamini and Hochberg. It keeps the expected share of false findings among those
+flagged below 10%. Each test asks whether Cincinnati's gap differs from the peers' median by more
+than its own survey error. The peers' median is treated as exact, so the test leans slightly
+toward flagging. After the adjustment, 7 of the 40 are flagged (A11).
+
+**Outside the peers' range.** Two simpler checks compare each of Cincinnati's 40 group
+differences with the 19 Chamber peers' values. "Outside the middle half" means below the peers'
+25th or above their 75th percentile. A metro like the others lands there by chance about 55% of
+the time, so about 22 of 40 would be flagged. Cincinnati has 19. "Outside the range where most
+peers sit" means below the 10th or above the 90th percentile. By chance that happens about 28%
+of the time, so about 11 of 40. Cincinnati has 7. These shares are above 50% and 20% because
+with only 19 peers the edges of each range are set by a few values. Both counts are at or below what chance gives,
+so the report treats single group differences as exploratory.
+
+**Rank range.** A rank built from survey estimates moves with survey error. To show how much,
+every metro's estimate is redrawn 10,000 times, each time shifted at random by an amount in line
+with its survey error, and Cincinnati is ranked
+each time. The report gives the range that holds 9 in 10 of those ranks. Households with
+broadband rank 8th of 20, and between 4th and 13th once error is allowed for. The Black-White
+gap in exposure is the smallest of 20 (1st), and ranks between 1st and 10th.
+
+**Pay gradient.** How much more exposed the best-paid jobs are than the worst-paid. Jobs are
+sorted by median wage and cut into five groups holding equal numbers of workers. The gradient
+is the average language-model exposure score of the best-paid fifth minus that of the
+worst-paid fifth (A10). It is 1.03 here and 1.20 for the nation. It is positive in all 33 metros
+examined, so in every one the best-paid fifth is more exposed than the worst-paid fifth. The
+language-model score has no natural unit. Across the 895 scored occupations it runs from about
+−1.9 to +1.9 and averages about 0, and occupations typically differ from that average by about 1.
+So a step of 1.03 is roughly one typical difference between occupations.
 
 ## About this report
 
