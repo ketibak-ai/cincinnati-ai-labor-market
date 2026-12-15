@@ -1,7 +1,7 @@
 # AI and Greater Cincinnati:
 # Work, Institutions and Daily Life
 
-**Keti Bakiri** · Draft work, version 3.1, December 2026
+**Keti Bakiri** · December 2026
 
 This research looks into whether AI is measurably changing work in Greater Cincinnati. What we observe is that hiring of young workers into AI-exposed industries has held up here relative to older workers, as far as the test can detect. No named employer here attributes job cuts to AI, though 12% of firms in a Cleveland Fed survey of the wider district say AI is reducing their employment or hiring.
 
@@ -14,10 +14,8 @@ One outlook we draw on argues that technology improves faster than institutions 
 *An independent study of the 15-county Greater Cincinnati metro (Ohio, Kentucky and Indiana).
 It follows the format of a metropolitan policy report and has no affiliation with any research
 institution. Every test was registered before its data were seen (`PREREGISTRATION.md`,
-`PREREGISTRATION_3.0.md`); every number is reproduced by the scripts and tests in this
-repository. This version carries forward the comparative tests of version 2.1 and the
-regional-institutions record of version 1.0, and supersedes both. Information is as of 30
-November 2026.*
+`PREREGISTRATION_3.0.md`); every number is reproduced by the scripts and tests in this repository.
+Information is as of 30 November 2026.*
 
 ## Key findings
 
@@ -342,10 +340,10 @@ region's employed people with a scored occupation hold highly exposed jobs (2024
 | Hispanic workers | −9.4 | less exposed |
 
 The same pattern holds in every peer metro, and on the second measure (observed use of an AI
-assistant, from the Anthropic Economic Index). Version 3.0 called a value Cincinnati-specific
-if it fell outside the middle half of peers. That rule flags about half of any set of
-comparisons by chance, and it flagged 19 of 40. Under the stricter rule adopted in 3.1 (outside
-the 10th to 90th percentile of peers), 7 of 40 stand out, fewer than the 11 or so chance alone
+assistant, from the Anthropic Economic Index). A rule that calls a value Cincinnati-specific
+when it falls outside the middle half of peers flags about half of any set of comparisons by
+chance, and it flags 19 of 40. Under the stricter rule this report uses (outside the 10th to
+90th percentile of peers), 7 of 40 stand out, fewer than the 11 or so chance alone
 would give, so these group comparisons are exploratory. Two differences hold on both measures,
 outside the peer range and on a test against the peer median: workers without college are a
 little less under-represented in exposed jobs than elsewhere, and White workers a little less
@@ -486,8 +484,8 @@ capacity applies in AEP Ohio's territory; no equivalent was confirmed for Duke E
 
 ### Data centers
 
-Version 1.0 said data centers are not a jobs story. The pre-registration set three ways that
-finding could be overturned. None is met.
+The study tests whether data centers are a jobs story. The pre-registration set three ways a
+jobs story could be shown. None is met.
 
 **Facilities and capacity.** Operating, contracted and announced capacity are kept apart, and
 each megawatt figure says what it counts.
@@ -530,7 +528,7 @@ earlier (11 August 2026, citing the BLS average-hourly-earnings series for const
 
 The research in section 1 would lead one to expect a few hundred additional jobs in a county
 that gains a large facility, most of them outside the building. That is consistent with what
-the region's records show. **Version 1.0's finding stands: data centers bring investment and
+the region's records show. **Data centers bring investment and
 tax base, and few permanent jobs.** The industry's own statewide estimate is larger because it
 counts differently: a study for the Ohio Chamber of Commerce Research Foundation (October 2025)
 reports more than 95,000 jobs "across construction, operations and supply chains", a modeled
@@ -598,7 +596,7 @@ Using AI tools needs a computer and an internet connection. On all three measure
 inside the normal range of its peers (ACS 2025): 95.2% of households have broadband (8th of 20),
 4.7% have no internet subscription (8th), 3.1% have no computer (13th). Allowing for survey error,
 those ranks lie between 4th and 13th, 5th and 11th, and 13th and 16th in 9 of 10 simulations. The result is the
-same under the stricter peer rule adopted in 3.1.
+same under the stricter peer rule (outside the 10th to 90th percentile).
 
 ![Broadband across metros](docs/figures/fig13_broadband_metros.png)
 
@@ -670,13 +668,11 @@ measure of what AI is doing to regional employment.
 |---|---|---|
 | Cincinnati Regional Chamber | *State of the Region 2026* (15 October 2026), the flagship regional report | Contains no mention of "artificial intelligence", "automation", "displacement", "reskilling" or "upskilling". Its data-center report mentions AI six times, all on power and siting |
 | REDI Cincinnati | Peer benchmarking of 40 metros: "only 3 percent" of workers in computer and math jobs, 27th of 40 on technology employment (Lightcast, 2022 Q2) | Agrees with federal data: 2.94% (32,340 of 1,101,030 jobs, BLS OEWS May 2025) |
-| Cincinnati AI Catalyst | An *AI Blueprint for the Cincinnati Region* with 12 elements and six action teams | No measured values found; version 1.0 recorded its draft metrics as "Baseline TBD" |
+| Cincinnati AI Catalyst | An *AI Blueprint for the Cincinnati Region* with 12 elements and six action teams | No measured values found; its draft metrics listed "Baseline TBD" |
 | RUDI | A Greater Cincinnati AI Readiness Index, announced | No results found; the only public page found is a library survey preview filled with sample data (May 2026) |
 | JobsOhio and the Enterprise Technology Association | AI Ready Ohio, free AI certification: more than 2,000 Ohioans started or completed it since November 2025, and 1,500 were certified in 2026 by 10 September (target 3,000). Greater Cincinnati is one of three in-person training areas | Training delivered, not its effect on employment. No Cincinnati count is published |
 
-Version 1.0 reported about 1,209 AI Ready Ohio certificates in Cincinnati alone. That figure
-cannot be reconciled with the program's own statewide count of 1,500 certified in 2026 and is
-not carried forward. Searches for RUDI and Catalyst results were run on the organizations' sites
+Searches for RUDI and Catalyst results were run on the organizations' sites
 and the open web on 11 December 2026; "none found" means those searches found nothing.
 
 ## 8. What can and cannot be attributed to AI
@@ -886,7 +882,7 @@ The same evidence has a second reading. The region may show no AI effect on hiri
 adopting later, not better: its public AI activity, its postings naming AI tools, its patents and
 its research all rank in the lower half of its peers, and output per worker in its exposed
 sectors is growing more slowly. The hiring test cannot rule out an effect as large as the national one, and the
-headcount version leans negative. Young workers' hiring is already falling, whatever the cause.
+headcount measure leans negative. Young workers' hiring is already falling, whatever the cause.
 Household electricity prices in Duke Energy Ohio's territory are rising faster than the state's,
 local voters are capping new data centers, and the general governments have no rules for their
 own use of AI. If the peers are early and Cincinnati is late, the entry-door effect may still
@@ -947,10 +943,9 @@ The monitoring sheet (`MONITORING.md`) says how to update each.
 - **Registers:** schools, governments and hospitals coded from their own sites and two web
   searches each, 19 November 2026. Source URLs are in `data/h20_*.csv`, `data/h21_*.csv` and
   `data/h22_*.csv`.
-- **Checks:** `tests/test_study_3_1.py`, `tests/test_study_3_0.py`, `tests/test_study_2_1.py` and
-  `tests/test_study.py` reproduce every published figure from `data/`. The 3.1 recomputations
-  (power, the industry-versus-occupation gap, peer rules and rank ranges) are in
-  `scripts/analyze_review_3_1.py`.
+- **Checks:** the tests in `tests/` reproduce every published figure from `data/`. The
+  recomputations of power, the industry-versus-occupation gap, peer rules and rank ranges are
+  in `scripts/analyze_review_3_1.py`.
 - **Ranks:** ranks from survey estimates are reported with the range in which 90% of 10,000
   simulated draws fall, each metro drawn with its published standard error. Ranks on full counts
   (patents, university research, graduates, events) carry no sampling error, but neighbouring
@@ -1069,16 +1064,16 @@ Recursive self-improvement: Charles I. Jones, Johannes Hermle, Benjamin F. Jones
 **Private platforms and organizer-reported.** Eventbrite and Meetup public listings; Google
 Trends; AI Tinkerers chapter pages; CincyAI for Humans newsletter archive.
 
-**Study repository and website.** Every version's code, data and tests: [github.com/ketibak-ai/cincinnati-ai-labor-market](https://github.com/ketibak-ai/cincinnati-ai-labor-market). Website: [ketibak-ai.github.io/cincinnati-ai-labor-market](https://ketibak-ai.github.io/cincinnati-ai-labor-market/).
+**Study repository and website.** Code, data, tests and the full change history: [github.com/ketibak-ai/cincinnati-ai-labor-market](https://github.com/ketibak-ai/cincinnati-ai-labor-market). Website: [ketibak-ai.github.io/cincinnati-ai-labor-market](https://ketibak-ai.github.io/cincinnati-ai-labor-market/).
 
 ## About this report
 
 - **Author.** Keti Bakiri, writing independently. She volunteers with the Cincinnati AI
   Catalyst, unpaid. She holds no paid role with any organization named in this report.
 - **Funding.** None. The study is unfunded.
-- **Review.** No outside reader has reviewed this version yet. An automated reviewer set up in
-  this repository (`.claude/agents/research-critic.md`) critiqued versions 3.0 and 3.1 against
-  the standard of a metropolitan policy report. Its critiques are in `reviews/`.
+- **Review.** No outside reader has reviewed this report yet. An automated reviewer set up in
+  this repository (`.claude/agents/research-critic.md`) critiqued it against the standard of a
+  metropolitan policy report. Its critiques are in `reviews/`.
 - **AI tools.** Claude, Anthropic's AI assistant, was used to write and run code, draft and
   edit text, and check figures. Commits it co-wrote are marked in the repository history. Every number in this report is reproduced from `data/` by the tests in `tests/`.
 - **Corrections.** Report an error by email to keti.bakiri@outlook.com. Corrections are

@@ -138,7 +138,7 @@ BOARD = [
 board = "".join('<div class="col"><h3>%s</h3>%s</div>' % (h, "".join('<div class="fig1"><p class="big">%s</p><p class="lab">%s</p></div>' % (b, l) for b, l in rows)) for h, rows in BOARD)
 CAIC = "caic-framework.html" if PUBLIC else "https://ketibak-ai.github.io/cincinnati-ai-labor-market/caic-framework.html"
 ARCH = "archive.html" if PUBLIC else "https://ketibak-ai.github.io/cincinnati-ai-labor-market/archive.html"
-nav = "".join('<a href="#%s">%s</a>' % (s, html.escape(t)) for s, t in toc) + '<a href="%s">All versions</a>' % ARCH
+nav = "".join('<a href="#%s">%s</a>' % (s, html.escape(t)) for s, t in toc)
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -214,9 +214,9 @@ footer a{color:var(--bright)}
 %(body)s
 </main>
 <footer class="band"><div class="in">
-<p>Keti Bakiri &middot; Draft work, version 3.1. An independent study with no affiliation with any research institution. See &ldquo;About this report&rdquo; at the end.</p>
+<p>Keti Bakiri &middot; December 2026. An independent study with no affiliation with any research institution. See &ldquo;About this report&rdquo; at the end.</p>
 <p>Companion note for the Cincinnati AI Catalyst&rsquo;s draft metrics: <a href="%(caic)s">measuring against the regional AI framework</a>.</p>
-<p>Code, data and tests: <a href="%(repo)s">github.com/ketibak-ai/cincinnati-ai-labor-market</a>. Earlier versions: <a href="%(arch)s">all versions</a>.</p>
+<p>Code, data, tests and change history: <a href="%(repo)s">github.com/ketibak-ai/cincinnati-ai-labor-market</a>.</p>
 </div></footer>
 </body></html>
 """

@@ -41,7 +41,7 @@ pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
 pres.author = "Keti Bakiri"; pres.title = "AI and Greater Cincinnati: Work, Institutions and Daily Life";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const K = pres.SchemeColor;
-const FOOT = "AI and Greater Cincinnati  ·  Keti Bakiri  ·  Draft work";
+const FOOT = "AI and Greater Cincinnati  ·  Keti Bakiri  ·  December 2026";
 
 pres.defineSlideMaster({
   title: "Title dark", background: { color: K.text2 },
@@ -97,7 +97,7 @@ const AX = { catAxisLabelColor: HEX.ink2, valAxisLabelColor: HEX.ink2, catAxisLa
 // ---------- 1. Title ----------
 let s = slide("Title dark", "Opening");
 title(s, "AI and Greater Cincinnati: Work, Institutions and Daily Life");
-s.addText("Keti Bakiri  ·  Draft work, version 3.1  ·  December 2026\nThe 15-county metro compared with the region's 19 peer metros", { placeholder: "body" });
+s.addText("Keti Bakiri  ·  December 2026\nThe 15-county metro compared with the region's 19 peer metros", { placeholder: "body" });
 s.addNotes("This study asks how AI is affecting Greater Cincinnati: not just jobs, but firms, the region's capacity to build AI, household costs, digital access, schools, local government and hospitals. Every test was written down before its data were downloaded, and every number in this deck is reproduced by scripts and tests in the repository. Comparisons are with the 19 metros the Cincinnati Regional Chamber uses as its peers.");
 
 // ---------- 2. The answer in one slide ----------
@@ -122,7 +122,7 @@ s.addNotes("The answer in brief: this research looks into whether AI is measurab
 s = slide("Section dark", "Economy");
 title(s, "The regional economy");
 s.addText("Growth, projected openings and the labor force, against the peers", { placeholder: "body" });
-s.addNotes("Before AI, the economy it arrives into. Version 1.0 called the region's growth its real fragility. Tested against the Chamber's own peer metros, that does not hold.");
+s.addNotes("Before AI, the economy it arrives into. Tested against the Chamber's own peer metros, the region's growth is not a weakness.");
 
 s = slide("Content", "Economy");
 title(s, "Job growth kept pace with the nation: the national rate, 10th of 20");
@@ -169,7 +169,7 @@ s.addImage({ path: path.join(ROOT, "docs", "figures", "fig15_hiring_timing_3_1.p
 bullets(s, ["Rates: without information, finance and real estate the result is unchanged (+0.02 to +0.05; -0.03 on one measure); rate-sensitive, low-exposure industries show no young-worker decline",
   "Timing: the gap was lowest in 2021-22, before generative AI, and positive on three measures by 2025",
   "Precision: chance alone spans about 0.23 log points, so one metro's test reliably flags only a fall of about 17% to 23% or more",
-  "Headcount version leans negative (-0.01 to -0.12): reported as mixed"], { x: 8.3, y: 1.6, w: 4.4, h: 4.8, fontSize: 13, paraSpaceAfter: 6 });
+  "Headcount measure leans negative (-0.01 to -0.12): reported as mixed"], { x: 8.3, y: 1.6, w: 4.4, h: 4.8, fontSize: 13, paraSpaceAfter: 6 });
 source(s, "Census Quarterly Workforce Indicators; 1,000-draw permutation test; peers: the Chamber's 19, 18 with hiring data.");
 s.addNotes("Three checks a skeptical economist would ask for. First, the 2022-23 rate rises hit finance and tech, the most exposed industries, just as generative AI arrived. Remove information, finance and real estate and the result does not change, and the rate-sensitive industries with little exposure show no young-worker decline. Second, timing: the gap was lowest before generative AI and had turned positive on three of four measures by 2025, while the peer median fell. Third, precision: chance alone spans about a quarter of a log point, so a single metro's test can reliably detect only a relative fall of about 17 to 23 percent or more. The national estimate, 19 percent across occupations, would show up in this industry-level test at about 9 to 12 percent, so the test could miss it. What supports reading Cincinnati as favorable is the combination of estimates near zero on all four measures and a position near the favorable end of the peers on every one. The consistency of the peers' negative results shows a widespread pattern, but a national shock to young workers would look the same, so it does not prove AI caused it.");
 
@@ -211,9 +211,9 @@ s.addTable([[hdr("Measure"), hdr("Greater Cincinnati"), hdr("United States"), hd
 bullets(s, ["High-exposure share close to the nation's wherever the line is drawn: 18.3% vs 18.7% at 0.30, 10.0% vs 10.3% at 0.40, 4.5% vs 4.1% at 0.50",
   "The best-paid jobs are the most exposed in all 33 metros examined; Cincinnati's gradient (1.03) is flatter than the nation's (1.20)"], { x: 0.6, y: 4.95, w: 7.9, h: 1.5, fontSize: 13 });
 stat(s, 8.9, 1.7, 3.8, "3 of 4", "measures inside the middle half of the peers; the fourth just below", HEX.teal);
-txt(s, "A national pattern visible in Cincinnati is not a Cincinnati finding. Version 1.0's \"exposure rises with pay\" is withdrawn as a local result.", { x: 8.9, y: 3.75, w: 3.8, h: 2.4, fontSize: 15 });
+txt(s, "Exposure rises with pay in every metro: a feature of the technology, not a Cincinnati result.", { x: 8.9, y: 3.75, w: 3.8, h: 2.4, fontSize: 15 });
 source(s, "BLS OEWS May 2025, detailed occupations; exposure measures as cited. Peers: the Chamber's 19.");
-s.addNotes("Exposure, measured four ways, is average: just below the nation on every measure and inside the middle half of the peers on three of four. The share of jobs above a high-exposure line is close to the nation's wherever the line is drawn, which answers the question of whether 1.0's choice of a 0.40 cut mattered. Exposure rising with pay holds in every metro examined and nationally; Cincinnati's gradient is in fact flatter. That is a feature of the technology, not of the region.");
+s.addNotes("Exposure, measured four ways, is average: just below the nation on every measure and inside the middle half of the peers on three of four. The share of jobs above a high-exposure line is close to the nation's wherever the line is drawn, so the choice of cut does not change the result. Exposure rising with pay holds in every metro examined and nationally; Cincinnati's gradient is in fact flatter. That is a feature of the technology, not of the region.");
 
 // ---------- Section: Firms ----------
 s = slide("Section dark", "Firms and capability");
@@ -259,7 +259,7 @@ stat(s, 8.2, 1.7, 4.5, "+" + BPC.ai_posting_growth_1yr_pct + "%", "AI-skill post
 txt(s, "Postings naming AI tools: 7.8 per 100,000 residents aged 18-64, 13th of 20. Consultancies and staffing firms place most AI postings here; that describes who hires for AI work, not whether the region builds it.",
   { x: 8.2, y: 3.75, w: 4.5, h: 2.6, fontSize: 14 });
 source(s, "CareerOneStop / National Labor Exchange, 30 Oct 2026, 25 miles (upper bounds: false positives, staffing re-posts); Bipartisan Policy Center dashboard (private data via third party).");
-s.addNotes("Three posting measures, never combined. Growth in AI-skill postings was fast, fourth of the 50 largest-posting metros, from a small base. Postings naming AI tools per working-age resident rank 13th of 20. And the employers placing AI and data-analytics postings are mostly national consultancies and staffing firms; GE Aerospace is the one regional employer near the top. Version 1.0 read that as 'buying, not building'. The shift-share restates it: most of the computing-job gap is industry mix.");
+s.addNotes("Three posting measures, never combined. Growth in AI-skill postings was fast, fourth of the 50 largest-posting metros, from a small base. Postings naming AI tools per working-age resident rank 13th of 20. And the employers placing AI and data-analytics postings are mostly national consultancies and staffing firms; GE Aerospace is the one regional employer near the top. Most of the computing-job gap is industry mix (shift-share).");
 
 s = slide("Content", "Firms and capability");
 title(s, "The region trains for AI more than it invents it");
@@ -419,7 +419,7 @@ s.addTable([[hdr("Organization"), hdr("What exists"), hdr("What it measures")],
 ], { x: 0.6, y: 1.6, w: 12.1, colW: [2.9, 5.0, 4.2], fontSize: 13, color: HEX.ink, fontFace: "Calibri", border: { type: "solid", pt: 0.75, color: HEX.grid },
   fill: { color: "FFFFFF" }, rowH: 0.72, valign: "middle", margin: 0.08 });
 source(s, "Organizations' own publications; JobsOhio, 10 Sept 2026. Searches for RUDI and Catalyst results, 11 Dec 2026: \"none found\" is not \"none exists\".");
-s.addNotes("Version 1.0's local-institutions finding, re-checked. The region convenes, trains and plans around AI. What none of its organizations publishes is a measure of what AI is doing to regional jobs. The Chamber's flagship report does not mention AI; REDI's computing-share benchmark agrees with federal data; the Catalyst's blueprint and RUDI's index publish no measured values. AI Ready Ohio reports statewide training counts only. Version 1.0's figure of about 1,209 Cincinnati certificates cannot be reconciled with the program's statewide count and is withdrawn.");
+s.addNotes("The local-institutions record. The region convenes, trains and plans around AI. What none of its organizations publishes is a measure of what AI is doing to regional jobs. The Chamber's flagship report does not mention AI; REDI's computing-share benchmark agrees with federal data; the Catalyst's blueprint and RUDI's index publish no measured values. AI Ready Ohio reports statewide training counts only.");
 
 // ---------- Close ----------
 s = slide("Content", "Close");
@@ -476,7 +476,7 @@ s.addNotes("Recursive self-improvement is the argument that AI speeds up its own
 s = slide("Content", "Outlook");
 title(s, "Bull case and bear case: the same evidence, read two ways");
 [["Bull case", HEX.teal, ["No detectable narrowing of the entry door; at the favorable end of peers on three of four measures", "Exposure average; job growth at the national rate", "Assistants at scale with no AI-attributed job cuts", "8th of 20 on computing graduates; a regular civic AI community", "Schools moved quickly; three hospital systems use AI in care"]],
- ["Bear case", HEX.copper, ["Later, not better: AI events, postings, patents and research rank in the lower half", "The test cannot rule out an effect as large as the national one; the headcount version leans negative", "Young people's hiring is already falling", "Output per worker in exposed sectors growing slowly", "Rising household power prices, voter caps, no staff AI rules"]]].forEach(([h, c, items], i) => {
+ ["Bear case", HEX.copper, ["Later, not better: AI events, postings, patents and research rank in the lower half", "The test cannot rule out an effect as large as the national one; the headcount measure leans negative", "Young people's hiring is already falling", "Output per worker in exposed sectors growing slowly", "Rising household power prices, voter caps, no staff AI rules"]]].forEach(([h, c, items], i) => {
   const x = 0.6 + i * 6.15;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.6, w: 5.95, h: 4.75, fill: { color: K.background2 }, line: { color: c, width: 2 }, rectRadius: 0.08, objectName: h + " card" });
   txt(s, h, { x: x + 0.3, y: 1.8, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: c, fontFace: "Cambria" });
