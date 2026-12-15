@@ -11,6 +11,9 @@ What it does (all local; nothing is pushed):
                         the byline placeholder removed, the paragraph on the City's AI-readiness
                         grade removed, and British spellings made American
   docs/v1.0/, v2.1/, v3.0/   archive banners point to the unlinked 3.1 page at docs/v3.1/
+  docs/caic-framework.html   the line about an earlier version removed
+The front page links docs/Cincinnati_AI_Labor_Market_Data.xlsx, built by
+scripts/build_workbook_corrected.py (run that first).
   output/front_page_changes.md   every changed sentence, before and after
 
 docs/v1.0/index.html stays as published. The 3.1 report is built to docs/v3.1/ by
@@ -33,9 +36,15 @@ EDITS = [
     ("Opening line (job growth, C7)",
      "Cincinnati&rsquo;s occupational mix is almost exactly as exposed to AI as the nation&rsquo;s. The region&rsquo;s distinctive risk is not unusual exposure &mdash; it is a labour market with almost no job creation to absorb a shock.",
      "Cincinnati&rsquo;s occupational mix is about as exposed to AI as the nation&rsquo;s, and its job growth kept pace with the nation&rsquo;s."),
-    ("Workbook link (path)",
+    ("Workbook link: the workbook with the corrected figures (scripts/build_workbook_corrected.py)",
      'href="../Cincinnati_AI_Labor_Market_Dataset.xlsx"',
-     'href="Cincinnati_AI_Labor_Market_Dataset.xlsx"'),
+     'href="Cincinnati_AI_Labor_Market_Data.xlsx"'),
+    ("Workbook size",
+     "a 20-sheet workbook whose summary sheets recalculate from live formulas",
+     "a 27-sheet workbook whose summary sheets recalculate from live formulas, with a sheet that lists every corrected figure"),
+    ("Task force row: the chair is not named",
+     "City&rsquo;s director of performance and data analytics, chaired by Rob Richardson of Disruption Now, with",
+     "City&rsquo;s director of performance and data analytics, with"),
     ("Byline and date",
      "<span><b>Published</b> November 2026</span>",
      "<span><b>Author</b> Keti Bakiri</span>\n      <span><b>Published</b> December 2026</span>"),
@@ -219,6 +228,17 @@ b = a.replace('The newest is <a href="../index.html">version 3.1</a>.',
               'The <a href="../index.html">front page</a> carries this study with its corrected figures.')
 if b != a:
     open(p, "w", encoding="utf-8").write(b)
+
+# Companion note: the line about an earlier version is removed
+p = P("docs", "caic-framework.html")
+a = open(p, encoding="utf-8").read()
+m = re.search(r"\n\n    <p>Corrected December 2026: an earlier version.*?</p>", a, re.S)
+if m:
+    log.append(("Companion note (caic-framework.html): line about an earlier version removed",
+                text(m.group(0)), "(removed)"))
+    a = a[:m.start()] + a[m.end():]
+    open(p, "w", encoding="utf-8").write(a)
+assert "version" not in text(a).lower(), "version wording left in the companion note"
 
 os.makedirs(P("output"), exist_ok=True)
 with open(P("output", "front_page_changes.md"), "w", encoding="utf-8") as fh:

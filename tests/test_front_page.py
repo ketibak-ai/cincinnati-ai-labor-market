@@ -60,6 +60,34 @@ def test_corrected_figures_match_data():
     assert "%.2f" % ss.lq_actual in t                                      # 0.87
 
 
+def test_leftovers_fixed():
+    """At the author's word ("Fix leftovers first"): workbook, task force row, companion note."""
+    import openpyxl
+    s = open(P("docs", "index.html"), encoding="utf-8").read()
+    assert 'href="Cincinnati_AI_Labor_Market_Data.xlsx"' in s and "27-sheet workbook" in s
+    assert "Richardson" not in page_text("docs", "index.html")
+    note = page_text("docs", "caic-framework.html")
+    assert "version" not in note.lower() and "Keti Bakiri" in note
+    wb = openpyxl.load_workbook(P("docs", "Cincinnati_AI_Labor_Market_Data.xlsx"))
+    assert len(wb.sheetnames) == 27 and wb.sheetnames[1] == "Corrections"
+    h4 = pd.read_csv(P("data", "h4_exposure_peers.csv")).set_index("cbsa")
+    v = wb["Verification"]
+    assert v["D17"].value == "%.4f" % h4.loc[17140, "lm_aioe"] == "0.0792"
+    assert v["D18"].value == "%.4f" % h4.loc[0, "lm_aioe"] == "0.0948"
+    assert wb["Summary_KeyFindings"]["B17"].value.startswith("=H4_Exposure_Peers!D")
+    assert wb["AI_Adoption_Employers"]["J5"].value.startswith("TECHNOLOGY NAMED, AI NOT NAMED")
+    assert "Comerica" in wb["AI_Adoption_Employers"]["I6"].value
+    for ws in wb.worksheets:
+        if ws.title in ("README", "Corrections", "Sources", "AI_Adoption_Employers") or ws.title.startswith("Summary"):
+            for row in ws.iter_rows(values_only=True):
+                for c in row:
+                    if isinstance(c, str):
+                        assert not re.search(r"\b(labour|Labour|programme|centre|optimisation|essentially at the national)", c), c
+    # the workbook as first published stays for the archive page
+    old = openpyxl.load_workbook(P("docs", "Cincinnati_AI_Labor_Market_Dataset.xlsx"))
+    assert old["Verification"]["D17"].value == "0.0884"
+
+
 def test_archive_copies_kept():
     v1 = page_text("docs", "v1.0", "index.html")
     assert "98% of job openings exist only because someone leaves" in v1   # 1.0 kept as published
