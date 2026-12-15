@@ -234,7 +234,7 @@ employment in each group. Government data.*
 from chance alone, so the test has limits. It flags a relative fall 4 times in 5 only if the
 fall is about 17% to 23% or larger. National payroll data show a shortfall of about 19% for young
 workers in exposed occupations, so an effect of the national size sits at or below what this
-test can see. The test also counts industries, not occupations, as the national research does.
+test can see. The test also counts industries, while the national research counts occupations.
 Exposed industries employ many young people in jobs with little exposure, so a 19% shortfall in
 exposed occupations would show up here at roughly 9% to 12% (an approximation; Section 13,
 A7), about half of what the test can detect. The fair reading: no sign here of a relative fall
