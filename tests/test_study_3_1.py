@@ -333,6 +333,37 @@ def test_section3_plain_and_statistical_appendix():
     assert page.index('id="12-sources"') < page.index('id="13-statistical-appendix"') < page.index('id="about-this-report"')
     assert "methods-in-brief" not in page
 
+def test_section3_terms_moved_and_explained():
+    """Keti, 15 Dec 2026: no technical terms left in Section 3; each is explained in the appendix
+    (A13) in plain words, with the study's own numbers as examples."""
+    r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
+    sec3 = r[r.index("## 3. Work"):r.index("## 4. Firms")]
+    for jargon in ("90th", "percentile", "1.96", "standard error", "gradient"):
+        assert jargon not in sec3, jargon
+    assert "A13" in sec3 and "7 of 40" in sec3 and "19 of 40" in sec3
+    i13, iab = r.index("### A13. Terms explained"), r.index("## About this report")
+    a13 = r[i13:iab]
+    assert r.index("### A12.") < i13 < iab
+    for term in ("**Change in logs (D).**", "**Percentile.**", "**Median.**", "**Chance range.**",
+                 "**What the test can detect.**", "**Standard error.**", "**1.96 standard errors.**",
+                 "**Margin of error.**", "**Many tests at once.**", "**Outside the peers' range.**",
+                 "**Rank range.**", "**Pay gradient.**"):
+        assert term in a13, term
+    g = {(x["measure"], x["group"]): x for x in rows("h17_exposure_by_group.csv") if x["cbsa"] == CIN}
+    for grp, words in (("Women", "+6.2 points, standard error 0.70"), ("Hispanic", "−9.4 points, standard error 3.20"),
+                       ("Black", "−3.4 points, standard error 2.36")):
+        x = g[("lm_aioe", grp)]
+        assert words in a13, grp
+        assert "%.1f standard errors" % (abs(float(x["gap"])) / float(x["se"])) in a13, grp
+    h = [x for x in rows("h1_ddd.csv") if x["cbsa"] == CIN and x["outcome"] == "HirN" and x["young"] == "A03"
+         and x["grouping"] == "tercile" and x["measure"] == "lm_aioe"][0]
+    assert "%.0fth percentile" % float(h["perm_pctile"]) in a13
+    flat = " ".join(a13.split()).replace("−", "-")
+    assert "from %+.3f to %+.3f" % (float(h["perm_p10"]), float(h["perm_p90"])) in flat
+    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    assert 'id="a13-terms-explained"' in page and page.index('id="a13-terms-explained"') < page.index('id="about-this-report"')
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0
