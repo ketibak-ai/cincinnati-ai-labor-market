@@ -72,6 +72,7 @@ also corrected the chance rates for the peer rule and the groups flagged on both
 | 15 Dec 19:09 | #12 | At the author's word: a fifth Outlook lens, recursive self-improvement and the intelligence explosion, from The Anthropic Institute Working Paper 2026-04 (dated 10 December 2026; 2026-04 is the series number, not a month) with the strongest counter-view (Imas and Garicano, 13 November 2026), both read at the source. Interpretation, not a finding; writers credited in Sources only; the Anthropic tie disclosed in Sources and on the deck slide. Figures quoted as the sources state them. Review: no critical points; one major (the authors' pacing condition) and seven minor points fixed. Heading now "Five lenses"; new deck slide; test extended. |
 | 15 Dec 19:16 | #12 merged | Merged at the author's word (a thumbs-up on the merge question). |
 | 15 Dec 19:18 | #13 | At the author's word, the report, page and deck read as one finished report: every mention of earlier versions (1.0, 2.1, 3.0, 3.1, "draft work", rules "adopted in 3.1", findings that "stand" or are "withdrawn") reworded to state the current finding. The page's links to the archive removed from the menu and footer. All earlier versions kept as they are: the archive page, `docs/v3.0/`, `docs/v2.1/`, `docs/v1.0/`, branches and this log. No numbers or methods changed. New test. |
+| 15 Dec 19:27 | #13 merged | Merged at the author's word ("Merge"). |
 
 ---
 
