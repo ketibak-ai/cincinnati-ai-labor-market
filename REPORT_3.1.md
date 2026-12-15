@@ -734,7 +734,8 @@ These are open questions, not findings.
   YouGov's published results, is used.
 - The commentary behind the Outlook lenses was read at its source, posts from 2024 to December
   2026, except where a post is paid. Paid sections were not read, and Section 13 marks each
-  partly paid post. The two books are cited for their central arguments only. The New York Times
+  partly paid post. The working paper on recursive self-improvement and its counter-view were read
+  in full at their sources, apart from the counter-view's online appendix. The two books are cited for their central arguments only. The New York Times
   site could not be read for this study, so no new columns or show transcripts from it were read.
   The May 2026 column was read in full in syndication. A February 2026 episode of that
   columnist's show was read only in a machine summary and is not cited.
@@ -748,7 +749,7 @@ These are open questions, not findings.
 
 *This section is interpretation. It is separate from the findings above.*
 
-### Four lenses
+### Five lenses
 
 **Comparative advantage.** This argument holds that people keep well-paid work even where AI is
 better at a task, because what matters is relative advantage, provided something limits how much
@@ -820,6 +821,36 @@ policy sections of all three December posts are paid and were not read. The regi
 report by 2025; agents are still mostly announced; schools moved because a state law forced
 them to; the City budgets for AI without a staff policy; three hospital systems use AI with
 patients without saying how patients are told.
+
+**Recursive self-improvement.** This argument holds that AI has begun to speed up its own
+research, and that if the feedback grows strong enough, capabilities could accelerate without
+limit, what is called an intelligence explosion. A December 2026 working paper from Anthropic's
+research institute (Anthropic makes Claude, used to prepare this study) reduces the question to one ratio: gains from more research inputs and from
+AI doing research, against how much harder new ideas get to find. Above one, progress explodes.
+Below one, it can speed up but settles at a steady pace. Its evidence is Anthropic's
+version of a public capability index, which rose about 15 points a year before October 2025 and
+32 points a year since, from 133 to 186 over two years, while Anthropic reports that its AI
+writes more than 90 percent of the code added to its own codebase. In 69 percent of the 216 parameter
+cases in its main grid, the index exceeds 300 by the end of 2028, against 254 if the 2026 pace holds.
+The paper says the data cannot yet tell an explosion from a one-time step up, that its grid of
+cases is "not probabilities," and that "acceleration is a choice": a three-month wait from 2027 before
+using new models in AI research cuts the share of cases past 300 by 2028 to 39 percent. The
+authors' own guess is "a better than even chance" that by the end of 2028 AI will be vastly more
+capable than the best humans on most cognitive tasks, unless AI progress is deliberately paced. They add that this need not bring fast
+gains in economy-wide productivity, since experiments, proof and approvals take time. The
+strongest counter-view comes from two economists who fitted the same index to the company's
+spending and staff (November 2026). Its research spending rose more than fivefold from the first nine months of 2025 to the same
+months of 2026, and its technical staff about threefold between the periods before and after
+October 2025, so the speedup fits more inputs and a one-time gain in
+effectiveness, with ideas still getting harder to find: "we do not yet see convincing evidence
+that AI is supplying its own research input." They do not rule out a sudden burst. The paper
+answers that fast progress is likely whether or not it explodes. For Greater Cincinnati, this
+lens changes the time frame, not the evidence. If it holds, the slow, firm-by-firm adoption the
+other lenses describe would meet far more capable tools within about two years, and a region
+whose AI patents and research rank in the lower half of its peers would adopt that progress,
+not shape it. If the counter-view holds, the speedup is bought with spending in one
+company elsewhere, and the region's question stays the one this study measures. This
+study's data test neither reading.
 
 **The skeptics.** Acemoglu's expectation of modest gains fits the output data so far: output per
 worker in the region's exposed sectors grew 2.35% from 2022, the last full year before ChatGPT, to 2024, against 5.44% nationally. Autor's
@@ -1033,6 +1064,7 @@ Comparative advantage: Noah Smith, *Noahpinion*: [“Plentiful, high-paying jobs
 The capacity to build: Ezra Klein and Derek Thompson, *Abundance* (2025); Derek Thompson, [“How AI Conquered the US Economy: A Visual FAQ”](https://www.derekthompson.org/p/how-ai-conquered-the-us-economy-a) (7 August 2025), [“The AI Story Wall Street Doesn't Want to Hear”](https://www.derekthompson.org/p/the-ai-story-wall-street-doesnt-want) (23 October 2026; partly paid).
 AI and workers: Ezra Klein, “Why the AI Job Apocalypse (Probably) Won't Happen” (*New York Times*, 3 May 2026; read in [syndication](https://gvwire.com/2026/05/06/why-the-ai-job-apocalypse-probably-wont-happen/)). Derek Thompson, [“Young People Face a Hiring Crisis. AI Is Making It Worse.”](https://www.derekthompson.org/p/young-people-face-a-hiring-crisis) (26 June 2025), [“The Evidence That AI Is Destroying Jobs For Young People Just Got Stronger”](https://www.derekthompson.org/p/the-evidence-that-ai-is-destroying) (27 August 2025), [“Nobody Knows Anything”](https://www.derekthompson.org/p/nobody-knows-anything) (25 February 2026; partly paid).
 The exponential gap: Azeem Azhar, *The Exponential Age* (2021); *Exponential View*: [“The state of the AI economy”](https://www.exponentialview.co/p/the-state-of-the-ai-economy) (25 June 2026, with coauthors), [“Monday data: AI revenue hits $372 billion”](https://www.exponentialview.co/p/monday-data-7-dec-2026) (7 December 2026; partly paid), [“The bad news years of artificial intelligence”](https://www.exponentialview.co/p/i-am-an-optimist-the-bad-news-comes) (12 December 2026; partly paid), [issue 614](https://www.exponentialview.co/p/ev-614) (13 December 2026; partly paid); [interview in Microsoft's *Signal* magazine](https://news.microsoft.com/microsoft-signal/magazine/issue/06/azeem-azhar-interview-ai-economy/) (September 2026).
+Recursive self-improvement: Charles I. Jones, Johannes Hermle, Benjamin F. Jones, Anton Korinek, Christopher Tonetti and Peter McCrory, [“Recursive Self-Improvement and the Pace of AI Progress”](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf), The Anthropic Institute Working Paper 2026-04 (dated 10 December 2026 on its title page; the views are the authors' own). Its capability index and code share are Anthropic's own measures. Anthropic makes Claude, the AI assistant used to prepare this study (see About this report). Counter-view: Alex Imas and Luis Garicano, [“Are we approaching an intelligence explosion?”](https://aleximas.substack.com/p/are-we-approaching-an-intelligence) (*Ghosts of Electricity*, 13 November 2026); its online appendix was not read.
 
 **Private platforms and organizer-reported.** Eventbrite and Meetup public listings; Google
 Trends; AI Tinkerers chapter pages; CincyAI for Humans newsletter archive.

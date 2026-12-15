@@ -232,6 +232,12 @@ def test_outlook_lenses_named_by_idea():
     for name in ("Noah Smith", "Ezra Klein", "Azeem Azhar", "Derek Thompson"):
         assert name in src, name
     assert "the-state-of-the-ai-economy" in src
+    # Keti, 15 Dec 2026: recursive self-improvement lens, authors in Sources, Anthropic tie disclosed.
+    assert "### Five lenses" in body and "**Recursive self-improvement.**" in body
+    for name in ("Korinek", "Hermle", "Tonetti", "McCrory", "Imas", "Garicano"):
+        assert name not in body, name
+    assert "Anthropic makes Claude, the AI assistant used to prepare this study" in src
+    assert "Alex Imas and Luis Garicano" in src
     deck = open(os.path.join(ROOT, "scripts", "make_deck_3_1.js"), encoding="utf-8").read()
     for name in ("Smith", "Klein", "Azhar", "Thompson"):
         assert name not in deck, name

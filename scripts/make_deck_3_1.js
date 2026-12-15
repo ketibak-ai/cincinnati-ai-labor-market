@@ -440,7 +440,7 @@ s.addNotes("This slide separates what the evidence supports from what it does no
 // ---------- Section: Outlook (interpretation, separate from findings) ----------
 s = slide("Section dark", "Outlook");
 title(s, "Outlook");
-s.addText("Interpretation, kept separate from the findings: four lenses, the skeptics, and what to watch", { placeholder: "body" });
+s.addText("Interpretation, kept separate from the findings: five lenses, the skeptics, and what to watch", { placeholder: "body" });
 s.addNotes("Everything up to here is finding. What follows is interpretation, and it is labeled so.");
 
 s = slide("Content", "Outlook");
@@ -459,6 +459,19 @@ lens.forEach(([h, c, arg, here], i) => {
 });
 source(s, "Commentary, 2021 to December 2026; writers credited in the report's Sources (section 13).");
 s.addNotes("Each lens is used as a question the evidence answers. Comparative advantage: humans keep good jobs only if something limits AI; the 2025–26 data read so far show AI replacing tasks more than jobs, and bans on data centers would hurt growth. Here, the region's advantage is in-person work at scale, and its exposed work is concentrated in a few headquarters. The capacity to build: can the region build? Its record is cautious. AI and workers: the likely future is partial displacement, the case institutions are least prepared for, with early signs among young workers; here, no general government has rules for its own AI use. The exponential gap: harms arrive fast and gains slowly; here, firms named AI in their reports quickly while public bodies moved only when required. The skeptics: Acemoglu's modest-gains view fits the output data so far, and Autor's question, whether AI extends expertise or replaces it, is the one to ask of each deployment.");
+
+s = slide("Content", "Outlook");
+title(s, "A fifth lens: recursive self-improvement");
+[["The argument", HEX.copper, ["AI has begun to speed up its own research; strong enough feedback means an intelligence explosion", "Anthropic's capability index: about 15 points a year before October 2025, 32 a year since", "Index past 300 by end-2028 in 69% of the main grid's 216 cases; 254 on the 2026 pace", "Authors: \"acceleration is a choice\"; the data cannot yet tell an explosion from a one-time step up"]],
+ ["The counter-view", HEX.teal, ["Research spending rose more than fivefold (Jan-Sep 2025 to Jan-Sep 2026); technical staff about threefold (before vs after Oct 2025)", "The speedup fits more inputs and a one-time gain; ideas still get harder to find", "\"We do not yet see convincing evidence that AI is supplying its own research input\"", "A sudden burst is not ruled out"]]].forEach(([h, c, items], i) => {
+  const x = 0.6 + i * 6.15;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.55, w: 5.95, h: 3.95, fill: { color: K.background2 }, line: { color: c, width: 2 }, rectRadius: 0.08, objectName: h + " card" });
+  txt(s, h, { x: x + 0.3, y: 1.7, w: 5.3, h: 0.5, fontSize: 18, bold: true, color: c, fontFace: "Cambria" });
+  bullets(s, items, { x: x + 0.3, y: 2.25, w: 5.4, h: 3.15, fontSize: 13, paraSpaceAfter: 6 });
+});
+txt(s, "Here: the lens changes the time frame, not the evidence. If it holds, a region ranked in the lower half on AI patents and research adopts that progress rather than shaping it. This study's data test neither reading.", { x: 0.6, y: 5.65, w: 12.1, h: 0.75, fontSize: 12.5, bold: true, color: K.accent5 });
+source(s, "Anthropic Institute working paper 2026-04 (10 Dec 2026); counter-view 13 Nov 2026; credited in Sources (section 13). Anthropic makes Claude, used to prepare this study.");
+s.addNotes("Recursive self-improvement is the argument that AI speeds up its own research. A December 2026 working paper from Anthropic's research institute finds the capability index's pace more than doubled after October 2025 and puts it past 300 by the end of 2028 in 69 percent of its main grid's cases, while saying the data cannot yet tell an explosion from a one-time step up and that pacing is a choice. Two economists fitted the same index to the company's spending and staff and found the speedup fits more inputs, not AI supplying its own research. This is an argument about the path ahead, not a finding of the study.");
 
 s = slide("Content", "Outlook");
 title(s, "Bull case and bear case: the same evidence, read two ways");
