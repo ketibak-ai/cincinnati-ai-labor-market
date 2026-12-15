@@ -160,3 +160,83 @@
    Before: ../figures/ (10 figures)
    After: figures/
 
+41. Young-worker hiring moved out: title
+   Before: Early Evidence on Awareness, Adoption, Hiring and Investment in Greater Cincinnati
+   After: Early Evidence on Awareness, Adoption and Investment in Greater Cincinnati
+
+42. Young-worker hiring moved out: key findings 1 and 2
+   Before: No detectable narrowing of the entry door to AI-exposed work here. Taken together, the peers lean negative. After 2022, the share of new hires going to 22-to-24-year-olds in AI-exposed industries moved by between −0.04 and +0.03 log points relative to less-exposed industries, inside the range chance alone produces. Across 31 peer metros the typical change was negative on all four exposure measures, but only 9 of the 31, and 4 of the Chamber's 18 peers, meet the test's conditions for a narrowing entry door. One metro's test is imprecise: it can reliably detect only a relative fall of about 17% to 23% or more. Young workers' hiring did fall here, across the board. New hires of 22-to-24-year-olds fell 9% in the most exposed third of industries, 16% in the middle third and 11% in the least exposed third. The fall is real. It is not concentrated where AI is.
+   After: (removed)
+
+43. Young-worker hiring moved out: the question
+   Before: Is artificial intelligence changing who gets hired, into what work, in Greater Cincinnati, and how far have the region's people and firms begun to take it up?
+   After: How far have the people and firms of Greater Cincinnati begun to take up artificial intelligence?
+
+44. Young-worker hiring moved out: introduction, design sentences
+   Before: Employment levels, compared only with the nation, cannot answer the first half, because no such comparison could detect an effect. This study is built on comparisons: AI-exposed industries against less-exposed ones, early-career workers against experienced ones, the years before late 2022 against the years after, and Cincinnati against other metros.
+   After: This study is built on comparisons: Cincinnati against other metros, and AI-exposed sectors against the rest of the economy.
+
+45. Young-worker hiring moved out: three kinds of evidence
+   Before: Employment signals : hiring, occupations,
+   After: Employment signals : occupations,
+
+46. Young-worker hiring moved out: peers used to check the hiring result
+   Before: Two further sets, one chosen by population and one by industry structure, were fixed by rule in advance and are used to check the central result.
+   After: (removed)
+
+47. Young-worker hiring moved out: how this study is checked
+   Before: covered by a regression test: 40 checks in all. Where the analysis departed from the pre-registered plan, the departure is listed with its reason; there are 21.
+   After: covered by a regression test. Where the analysis departed from the pre-registered plan, the departure is listed with its reason.
+
+48. Young-worker hiring moved out: research on early-career workers
+   Before: Early-career workers. Brynjolfsson, Chandar and Chen ("Canaries in the Coal Mine?", Stanford Digital Economy Lab, 2025; revised August 2026) use payroll records and report that employment of workers aged 22 to 25 fell in the most exposed occupations after late 2022, relative to older workers and less-exposed occupations. The August 2026 update puts the shortfall at about 19% and calls it a descriptive pattern, not a causal estimate. The design here follows theirs as far as public data allow.
+   After: (removed)
+
+49. Young-worker hiring moved out: section 8 hiring test, peers, young workers and checks
+   Before: 8. Hiring and the entry door This is the study's central test. AI's main risk here may be fewer entry-level hires in exposed professional work, a risk that is hard to see in job counts. Census hiring records make it visible. The test For each metro, the test compares new hires of 22-to-24-year-olds with new hires of 35-to-54-year-olds, in the most AI-exposed third of industries against the least exposed third, in 2023–2025 against 2018–2019. A negative result means young workers lost ground in exposed industries specifically. Industries are classified from national 2022 staffing patterns, fixed before generative AI arrived. A narrowing entry door required three things together: a fall of at least 0.05 log points (about 5%), a result outside the range that random groupings of industries produce, and the same direction on at least two exposure measures. The result for Greater Cincinnati None of the three conditions is met. Exposure measure Cincinnati Range chance produces Median of Chamber peers Cincinnati's rank from the bottom, of 19 Language-model exposure +0.010 −0.115 to +0.129 −0.022 14 GPT exposure +0.014 −0.109 to +0.117 −0.077 18 Observed use +0.029 −0.113 to +0.119 −0.056 18 AI applicability −0.044 −0.115 to +0.114 −0.161 19 Source: Census LEHD Quarterly Workforce Indicators, private sector, 2018Q1–2025Q4. The series kept cover 97% to 99% of employment in each group. Government data. The result for the peers Taken together, the peers lean negative. Across 31 other metros, the change was negative in 68% to 100% of them depending on the measure, and at or beyond the 0.05 threshold in about half on two measures and in all but one on a third. Applying all the test's conditions on at least two measures, 9 of the 31, and 4 of the Chamber's 18 peers, show a narrowing entry door. Cincinnati sits at the favorable end on three of four measures. One metro's test is imprecise: it can reliably detect only a relative fall of about 17% to 23% or more. A second test, using Census survey data on occupations, points the same way for the peers as a group: pooled across the 20 metros, employment of 22-to-25-year-olds in the most exposed occupations fell by 8% to 13% relative to older workers and less-exposed occupations, a statistically clear result. Cincinnati's own estimate from that survey is too imprecise to read (plus or minus about 0.25). What is happening to young workers here Their hiring fell everywhere, not where AI is. New hires of 22-to-24-year-olds fell 9% in the most exposed industries. They fell 16% in the middle group and 11% in the least exposed. Hires of 35-to-54-year-olds were flat or slightly down. The entry door did narrow in Greater Cincinnati. It narrowed for young workers in general, which points to causes that act across the whole economy: a slower hiring market, fewer young people, or employers' caution, not AI's reach into particular work. Checks Interest rates. The 2022–23 rate rises hit finance and technology, the most exposed industries, as generative AI arrived. With information, finance and real estate removed, the result is unchanged (+0.02 to +0.05; −0.03 on the fourth measure). Rate-sensitive industries with little exposure, construction and durable manufacturing, show no young-worker decline relative to the comparison group. Timing. The gap for exposed industries was at its lowest in 2021–2022, before generative AI, and had turned positive on three measures by 2025. Headcount. Measured by employment instead of hires, the result is more negative (−0.01 to −0.12) and on the Microsoft measure it crosses both thresholds. On the primary measure and two others it does not. This is the one place the evidence leans the other way, and it is reported as mixed. Pay. New hires' earnings moved the same way for young and older workers in exposed industries. A fall in demand for young workers would show in pay as well as numbers. It does not. Two employers, two paths
+   After: 8. Two employers, two paths
+
+50. Young-worker hiring moved out: contents
+   Before: 8. Hiring and the entry door
+   After: 8. Two employers, two paths
+
+51. Young-worker hiring moved out: attribution table, three hiring rows
+   Before: AI has reduced entry-level hiring in exposed industries in Greater Cincinnati Not supported. The test found no such pattern AI has reduced entry-level hiring in exposed industries in peer metros Consistent with the evidence , not proven. Other forces that hit young workers in those industries cannot be ruled out Young workers' hiring has fallen in Greater Cincinnati Supported , in every group of industries
+   After: (removed)
+
+52. Young-worker hiring moved out: bull case
+   Before: Greater Cincinnati has, so far, shown no detectable narrowing of entry-level hiring in exposed work, while its peers as a group lean negative. Its firms have adopted
+   After: Greater Cincinnati's firms have adopted
+
+53. Young-worker hiring moved out: bear case, opening
+   Before: The region may show no AI effect on hiring because it is adopting later, not better:
+   After: The region may be adopting later, not better:
+
+54. Young-worker hiring moved out: bear case, closing
+   Before: If the peers are early and Cincinnati is late, the entry-door effect may still arrive. Young workers' hiring is already falling, whatever the cause, and the headcount version of the test leans negative.
+   After: (removed)
+
+55. Young-worker hiring moved out: leading indicators, two hiring rows
+   Before: Hiring test (Census QWI) Cincinnati's result falls to −0.05 or below on two measures Stays inside the chance range through 2026 Each quarterly release Young workers' hires, all industries Continues to fall Recovers toward 2018–19 levels Each quarterly release
+   After: (removed)
+
+56. Young-worker hiring moved out: policy, workforce boards and colleges
+   Before: For workforce boards and colleges. The problem to solve is young workers' hiring in general. Programs aimed only at "AI-exposed" occupations would miss most of the decline.
+   After: (removed)
+
+57. Young-worker hiring moved out: data vintages, Census hiring data
+   Before: Census QWI, hires by age and industry Metro (state parts summed) 2025 Q4 (Kentucky's last quarter) Aug–Nov 2026 Government
+   After: (removed)
+
+58. Young-worker hiring moved out: methods, the hiring test
+   Before: The hiring test Industries are the 84 private three-digit industries in the Census hiring data. Each industry's exposure is the employment-weighted average exposure of its occupations in national May 2022 staffing patterns. "Exposed" is the top third of industries by national employment and "less exposed" the bottom third. Young is ages 22–24; experienced is 35–54. The statistic is the change, from 2018–19 to 2023–25, in the log ratio of young to experienced new hires in exposed industries, minus the same change in less-exposed industries. The chance range is the 10th to 90th percentile of 1,000 random assignments of industries to the two groups. Cells the Census Bureau withholds are never estimated; a series is used only if it is published in every quarter of both periods.
+   After: (removed)
+
+59. Young-worker hiring moved out: sources, Census hiring data
+   Before: Quarterly Workforce Indicators;
+   After: (removed)
+
+60. Young-worker hiring moved out: sources, early-career research
+   Before: Brynjolfsson, Chandar and Chen, "Canaries in the Coal Mine?" (2025; revised August 2026).
+   After: (removed)
+

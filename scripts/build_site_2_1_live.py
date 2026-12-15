@@ -161,6 +161,91 @@ n_fig = s.count('src="../figures/')
 s = s.replace('src="../figures/', 'src="figures/')
 log.append(("Figure paths", "../figures/ (%d figures)" % n_fig, "figures/"))
 
+# ---------------------------------------------------------------------------
+# Young-worker hiring kept as a separate topic, at the author's word (15 Dec 2026):
+# "I need to separate the hiring of young people as a separate topic. It should not
+# be part of the study." Each removed piece is kept whole in
+# separate-topics/young-worker-hiring/from-the-study-page.html.
+removed = []
+
+
+def cut(where, pattern, replacement=""):
+    """Remove (or replace) one block matched by a regex; keep what was removed."""
+    global s
+    ms = list(re.finditer(pattern, s, flags=re.S))
+    assert len(ms) == 1, "hiring cut not found exactly once: " + where
+    m = ms[0]
+    removed.append((where, m.group(0)))
+    log.append(("Young-worker hiring moved out: " + where, text(m.group(0)), text(replacement) or "(removed)"))
+    s = s[:m.start()] + replacement + s[m.end():]
+
+
+def swap(where, before, after):
+    global s
+    assert s.count(before) == 1, "hiring edit not found exactly once: " + where
+    s = s.replace(before, after)
+    log.append(("Young-worker hiring moved out: " + where, text(before) or before, text(after) or "(removed)"))
+
+
+old_t = "Early Evidence on Awareness, Adoption, Hiring and Investment in Greater Cincinnati"
+new_t = "Early Evidence on Awareness, Adoption and Investment in Greater Cincinnati"
+assert s.count(old_t) == 1
+s = s.replace(old_t, new_t)
+s = s.replace('id="cincinnati-ai-labor-market-early-evidence-on-awareness-adoption-hiring-and-investment-in-greater-cincinnati"',
+              'id="cincinnati-ai-labor-market-early-evidence-on-awareness-adoption-and-investment-in-greater-cincinnati"')
+log.append(("Young-worker hiring moved out: title", old_t, new_t))
+
+cut("key findings 1 and 2", r"<li><strong>No detectable narrowing of the entry door.*?</li><li><strong>Young workers' hiring did fall here.*?</li>")
+swap("the question",
+     "Is artificial intelligence changing who gets hired, into what work, in Greater Cincinnati, and how far have the region's people and firms begun to take it up?",
+     "How far have the people and firms of Greater Cincinnati begun to take up artificial intelligence?")
+cut("introduction, design sentences",
+    r"Employment levels, compared only with the nation, cannot answer the first half, because no such comparison could detect an effect\. This study is built on comparisons: AI-exposed industries against less-exposed ones, early-career workers against experienced ones, the years before late 2022 against the years after, and Cincinnati against other metros\. ",
+    "This study is built on comparisons: Cincinnati against other metros, and AI-exposed sectors against the rest of the economy. ")
+swap("three kinds of evidence", "<strong>Employment signals</strong>: hiring, occupations,", "<strong>Employment signals</strong>: occupations,")
+cut("peers used to check the hiring result",
+    r" Two further sets, one chosen by population and one by industry structure, were fixed by rule in advance and are used to check the central result\.")
+swap("how this study is checked",
+     "covered by a regression test: 40 checks in all. Where the analysis departed from the pre-registered plan, the departure is listed with its reason; there are 21.",
+     "covered by a regression test. Where the analysis departed from the pre-registered plan, the departure is listed with its reason.")
+cut("research on early-career workers", r"<p><strong>Early-career workers\.</strong>.*?</p>\n?")
+cut("section 8 hiring test, peers, young workers and checks",
+    r'<h2 id="8-hiring-and-the-entry-door">8\. Hiring and the entry door</h2>.*?<h3 id="two-employers-two-paths">Two employers, two paths</h3>',
+    '<h2 id="8-two-employers-two-paths">8. Two employers, two paths</h2>')
+swap("contents", '<a href="#8-hiring-and-the-entry-door">8. Hiring and the entry door</a>',
+     '<a href="#8-two-employers-two-paths">8. Two employers, two paths</a>')
+cut("attribution table, three hiring rows",
+    r"<tr><td>AI has reduced entry-level hiring in exposed industries in Greater Cincinnati</td>.*?<tr><td>Young workers' hiring has fallen in Greater Cincinnati</td>.*?</tr>")
+swap("bull case",
+     "Greater Cincinnati has, so far, shown no detectable narrowing of entry-level hiring in exposed work, while its peers as a group lean negative. Its firms have adopted",
+     "Greater Cincinnati's firms have adopted")
+swap("bear case, opening",
+     "The region may show no AI effect on hiring because it is adopting later, not better:",
+     "The region may be adopting later, not better:")
+cut("bear case, closing",
+    r" If the peers are early and Cincinnati is late, the entry-door effect may still arrive\. Young workers' hiring is already falling, whatever the cause, and the headcount version of the test leans negative\.")
+cut("leading indicators, two hiring rows",
+    r"<tr><td>Hiring test \(Census QWI\)</td>.*?</tr><tr><td>Young workers' hires, all industries</td>.*?</tr>")
+cut("policy, workforce boards and colleges", r"<p><strong>For workforce boards and colleges\.</strong>.*?</p>\n?")
+cut("data vintages, Census hiring data", r"<tr><td>Census QWI, hires by age and industry</td>.*?</tr>")
+cut("methods, the hiring test", r'<h3 id="the-hiring-test">The hiring test</h3>\n?<p>.*?</p>\n?')
+cut("sources, Census hiring data", r"Quarterly Workforce Indicators; ")
+cut("sources, early-career research", r' Brynjolfsson, Chandar and Chen, "Canaries in the Coal Mine\?" \(2025; revised August 2026\)\.')
+
+t = text(s)
+for gone in ["entry door", "entry-door", "22-to-24", "Canaries", "Workforce Indicators", "Census QWI",
+             "young workers", "Young workers", "fig02_hiring_test", "fig03_hires_by_age", "#8-hiring"]:
+    assert gone not in t and gone not in s, "hiring material left on the study page: " + gone
+
+d = P("separate-topics", "young-worker-hiring")
+os.makedirs(d, exist_ok=True)
+with open(os.path.join(d, "from-the-study-page.html"), "w", encoding="utf-8") as fh:
+    fh.write("<!-- Young-worker hiring, kept whole as a separate topic. Taken out of the study page on "
+             "15 December 2026 at the author's word. Figures are in docs/figures/. "
+             "Data, scripts and tests stay in the repository. -->\n")
+    for where, frag in removed:
+        fh.write("\n<!-- From: %s -->\n%s\n" % (where, frag))
+
 t = text(s)
 assert not re.search(r"version \d|\bversions\b|draft work", t, re.I), "version wording left on the front page"
 assert not re.search(r"\b(1\.0|2\.1)\b", t), "a version number is left on the front page"

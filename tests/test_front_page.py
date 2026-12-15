@@ -26,11 +26,23 @@ def test_corrected_claims():
                    "per 100,000 adults naming", "no specific piece was confirmed", "Cleveland Fed's survey figures",
                    "Job growth is ordinary", "<strong>No evidence.</strong>"]:
         assert phrase not in t, phrase
-    for phrase in ["Taken together, the peers lean negative", "9 of the 31, and 4 of the Chamber's 18 peers",
-                   "about 17% to 23% or more", "per 100,000 residents aged 18 to 64 naming", "revised August 2026",
-                   "about 19%", "12% of 186 firms", "3 May 2026", "Job growth kept pace with the nation",
-                   "favorable end on three of four measures"]:
+    for phrase in ["per 100,000 residents aged 18 to 64 naming", "12% of 186 firms", "3 May 2026",
+                   "Job growth kept pace with the nation"]:
         assert phrase in t, phrase
+
+
+def test_young_worker_hiring_kept_separate():
+    """At the author's word (15 Dec 2026): young-worker hiring is a separate topic, not part of the study."""
+    s = open(P("docs", "index.html"), encoding="utf-8").read()
+    t = page_text("docs", "index.html")
+    for gone in ["entry door", "22-to-24", "Canaries", "Workforce Indicators", "Census QWI", "oung workers",
+                 "fig02_hiring_test", "fig03_hires_by_age", "Hiring and Investment"]:
+        assert gone not in s and gone not in t, gone
+    assert "8. Two employers, two paths" in t and "Kroger announced about 3,000" in t
+    kept = open(P("separate-topics", "young-worker-hiring", "from-the-study-page.html"), encoding="utf-8").read()
+    for part in ["Taken together, the peers lean negative", "9 of the 31", "about 17% to 23% or more",
+                 "Canaries in the Coal Mine", "fig03_hires_by_age", "For workforce boards and colleges"]:
+        assert part in kept, part
 
 
 def test_one_finished_report():
