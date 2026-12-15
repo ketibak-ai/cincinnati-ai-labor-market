@@ -22,12 +22,12 @@ she says merge.
 | 12 | "four terms ... kept apart because most of writing on AI and job blurbs [blurs], I don't know what it means, but you can write it ... potential exposure ... observed use ... attributed job displacement ... and awareness" | Section 1 | edit | Plainer wording ("mixes them up") and one line per term. |
 | 13 | "peer's review. It's done between the nine chambers, 19 peers ... I don't know why you are continuing for the more the two meter besides Cincinnati. Remove." | Section 1 | remove | The two further peer sets removed: the comparison is the Chamber's 19 peers. |
 | 14 | (follows 13) | A1 | remove | A1 now lists only the Chamber's 19 peers. The other sets stay in `data/peer_sets.csv`. |
-| 15 | "Sources are leveled by government, academic, and fine by it. I would say," | Section 1 | open | Sentence unfinished in the dictation. No change. |
+| 15 | "Sources are leveled by government, academic, and fine by it. I would say," | Section 1 | keep | Sentence unfinished in the dictation. No change; she can finish it later. |
 | 16 | "what about the what the research say? ... in this model we use anthropic economic index and Microsoft research capability score ... Also, we use Elon Domaining, Mishkin, and Rock [Eloundou, Manning, Mishkin and Rock] ... I need a little bit more nuance" | Section 1, What the research says | reframe | Rewritten: what exposure means, the two "could AI do it" measures, the two "is AI used for it" measures, and how this study uses them. |
 | 17 | "what is this other paper with Satel [Felten, Raj and Seamans] ... I don't understand the definition of exposure." | Section 1, What the research says | reframe | Felten, Raj and Seamans explained in plain words; exposure defined first. |
 | 18 | "The skeptic ... the old study from 2024 from ICAM [Acemoglu] group ... I'm not sure what the argue is in here and how is it being used." | Section 1, What the research says | reframe | Now "Why effects may come slowly": what Acemoglu and Autor argue, and how the study uses them as a check (Section 4 productivity). |
 | 19 | "The data center study. I don't know what you're meaning here." | Section 1, What the research says | reframe | Now says what the three studies estimate and that they are the yardstick for Section 6. |
-| 20 | "I don't understand what is the point of all this, what the research says, because I don't make sense of this." | Section 1, What the research says | open | Rewrite drafted (16 to 19). Keep it, or cut the section: her call. |
+| 20 | "I don't understand what is the point of all this, what the research says, because I don't make sense of this." | Section 1, What the research says | keep | Rewrite drafted (16 to 19). Kept, her word ("Merge, keep research"). |
 
 ## Second round, 15 December 2026 (19:30 and 19:32 ET)
 
