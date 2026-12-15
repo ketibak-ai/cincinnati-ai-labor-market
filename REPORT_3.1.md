@@ -140,7 +140,7 @@ further sets, one chosen by population and one by industry structure, were fixed
 advance and used to check the central result.
 
 **Sources** are labeled by type: government, academic, industry or advocacy, journalism,
-commissioned polling, commentary, and private platform or organizer-reported. Section 13 lists
+commissioned polling, commentary, and private platform or organizer-reported. Section 12 lists
 them by type.
 
 ### What the research says
@@ -198,16 +198,22 @@ confirmed until the monthly series is revised and the 2026 survey is published.
 
 ### The entry-door test
 
-The concern raised by national research is that AI first shows up as fewer openings for young
-workers in the jobs it can do. The test compares new hires of 22-to-24-year-olds against new
-hires of 35-to-54-year-olds, in the most AI-exposed third of industries against the least
-exposed third, before (2018–19) and after (2023–25) the arrival of generative AI. Industries
-are classified from national 2022 staffing patterns, fixed before generative AI arrived. It is
-run on four different exposure measures.
+**The question.** National research finds that AI shows up first as fewer openings for young
+workers in the jobs it can do. This test asks whether that has happened in Greater Cincinnati.
+It compares hires of 22-to-24-year-olds with hires of 35-to-54-year-olds, in the third of
+industries most exposed to AI and in the least exposed third, before generative AI (2018–19)
+and after it (2023–25). If AI were narrowing the entry door, young people's hires would fall,
+relative to older people's, more in the exposed industries than in the others. Exposure is
+scored four ways, from four published measures, and the test is run on each. Industries are
+classed from national 2022 staffing patterns, fixed before generative AI arrived.
 
-A narrowing entry door required three things together: a fall of at least 0.05 log points
-(about 5%), a result outside the range that random groupings of industries produce, and the
-same direction on at least two exposure measures. **None of the three is met.**
+**The answer.** The test finds no sign of a narrower entry door here. On three of the four
+measures, young people's hires in exposed industries rose slightly against the least exposed
+industries; on the fourth they fell about 4%. All four results sit well inside the range that
+chance alone produces. Three conditions were set in advance for calling the entry door
+narrower: a fall of about 5% or more, a result outside the chance range, and the same
+direction on at least two measures. **None of the three is met.** A fall as small as 5% lies
+inside the chance range, so the test could not have confirmed it on its own.
 
 | Exposure measure | Cincinnati | Range chance produces (10th–90th percentile) | Median of Chamber peers | Cincinnati's rank from the bottom, of 19 (itself and 18 peers) |
 |---|---|---|---|---|
@@ -216,95 +222,90 @@ same direction on at least two exposure measures. **None of the three is met.**
 | Observed use | +0.029 | −0.113 to +0.119 | −0.056 | 18 |
 | AI applicability | −0.044 | −0.115 to +0.114 | −0.161 | 19 |
 
-*Source: Census LEHD Quarterly Workforce Indicators, private sector, new hires, 2018Q1–2025Q4.
-The series kept cover 97% to 99% of employment in each group. Government data.*
+*How to read the numbers: a value of −0.05 is a fall of about 5% in young people's hires
+relative to older people's, beyond the same change in the least exposed industries; +0.010 is
+a rise of about 1%. Section 13 gives the formula. Source: Census LEHD Quarterly Workforce
+Indicators, private sector, new hires, 2018Q1–2025Q4. The series kept cover 97% to 99% of
+employment in each group. Government data.*
 
 ![The hiring test](docs/figures/fig02_hiring_test_3_1.png)
 
-**Taken together, the peers lean negative.** Across 31 other metros the change was
-negative in 68%, 90%, 77% and 100% of them on the four measures, and at or beyond −0.05 in 10,
-18, 16 and 30 of them. Applying the rule as this study reads it (at or beyond −0.05 and below the metro's own chance
-range, on at least two measures), 9 of the 31 and 4 of the Chamber's 18 peers with data show a
-narrowing entry door. On the primary measure alone, 1 of the 18 peers meets those conditions. Pooled across the 20 metros, a second test using Census survey data on
-occupations points the same way: employment of 22-to-25-year-olds in the most exposed
-occupations fell by 8% to 13% relative to older workers and less-exposed occupations. That
-test measures occupations, as the national research does, so it is the closer match to it. AI
-may be narrowing the entry door elsewhere; the test finds no sign of it here, but it could miss
-an effect of the national size.
+**What the test can and cannot detect.** One metro's hiring figures move around a good deal
+from chance alone, so the test has limits. It flags a relative fall 4 times in 5 only if the
+fall is about 17% to 23% or larger. National payroll data show a shortfall of about 19% for young
+workers in exposed occupations, so an effect of the national size sits at or below what this
+test can see. The test also counts industries, while the national research counts occupations.
+Exposed industries employ many young people in jobs with little exposure, so a 19% shortfall in
+exposed occupations would show up here at roughly 9% to 12% (an approximation; Section 13,
+A7), about half of what the test can detect. The fair reading: no sign here of a relative fall
+of about 20% or more, and no way to rule out a smaller one, including an effect of the national
+size.
 
-**How much this result can say.** Three statistical limits govern the reading.
+**Against the peers.** Cincinnati sits at the favorable end of its peers on three measures and
+above the peer median on the fourth, language-model exposure, the primary measure. That position is suggestive, not firm: if
+Cincinnati's true change equalled the peer median, an estimate as high as its own would still
+turn up 37%, 15%, 17% and 10% of the time on the four measures.
 
-- *Precision.* The range chance produces is about 0.23 log points wide on every measure, and
-  Cincinnati's four estimates sit between the 36th and 56th percentile of it. A single metro's
-  test has an 80% chance of flagging a relative fall only if the fall is about 0.19 to 0.27 log
-  points (about 17% to 23%) or larger, depending on the measure and on whether a one-sided 10%
-  or a two-sided 5% test is used. The pre-registered threshold of −0.05 lies inside the chance
-  range, so the test could not by itself have confirmed a fall that small, and an effect as
-  large as the one national payroll data show (19%) sits at or below what it can detect. What
-  supports reading Cincinnati as favorable is the combination: estimates near zero on all four
-  measures, and a position at the favorable end of the peers on three of them and above the
-  peer median on the primary one. That
-  position is suggestive, not firm: if Cincinnati's true change equalled the peer median, an
-  estimate as high as its own would still occur 37%, 15%, 17% and 10% of the time on the four
-  measures.
-- *Industry, not occupation.* The national research counts young workers in exposed
-  occupations. This test counts them in exposed industries, which also employ many young people
-  in jobs with little exposure. Across industries, the gap in average exposure between the most
-  and least exposed thirds is about half (0.46 to 0.59) of the gap between the most and least
-  exposed thirds of occupations. A 19% shortfall in exposed occupations would therefore show up
-  here as roughly 9% to 12%, about half of what the test can detect. This is an approximation
-  that assumes the effect grows in step with exposure.
-- *What the peer pattern does and does not show.* That the change is negative in most of 31
-  metros is very unlikely to be chance, metro by metro. But the metros are not independent: a
-  national shock that hit young workers in exposed industries everywhere would produce the same
-  pattern. The consistency establishes that the pattern is widespread, not that AI caused it.
-  Cincinnati's own survey-based estimate is too imprecise to read (standard errors of 0.14 to
-  0.15).
+**Taken together, the peers lean negative.** Across 31 other metros the change was negative in
+most of them on every measure. Applying the rule as this study reads it, 9 of the 31 and 4 of
+the Chamber's 18 peers show a narrowing entry door. On the primary measure alone, 1 of the 18 peers meets
+those conditions. A pattern this widespread is unlikely to be chance, but it does not show that
+AI caused it: a national shock that hit young workers in exposed industries everywhere would
+produce the same pattern.
+
+**A second test, on occupations.** Census survey data count workers by occupation, as the
+national research does. Taken across the 20 metros together, employment of 22-to-25-year-olds in the
+most exposed occupations fell by 8% to 13% relative to older workers and less-exposed
+occupations. That points the same way as the national research. Cincinnati's own survey-based
+estimate is too imprecise to read.
+
+AI may be narrowing the entry door elsewhere. The test finds no sign of it here, but it could
+miss an effect of the national size. Section 13 sets out every step and figure behind this
+test.
 
 ### Checks on the result
 
 **Interest rates.** The 2022–23 rate rises hit finance and technology, the most exposed
 industries, as generative AI arrived. With information, finance and real estate removed, the
-result is unchanged (+0.02 to +0.05; −0.03 on the fourth measure). Rate-sensitive industries
-with little exposure, construction and durable manufacturing, show no young-worker decline
-relative to the comparison group.
+result is unchanged, and construction and durable manufacturing, which are sensitive to rates
+but little exposed, show no fall for young workers relative to older workers and to the
+comparison industries.
 
-**Timing.** The gap for exposed industries was at its lowest in 2021–2022, before ChatGPT, and had turned positive on three of the four measures by 2025. The peer median on the
-primary measure moved the other way after 2022.
+**Timing.** The gap for exposed industries was at its lowest in 2021–2022, before ChatGPT, and had turned positive on three of the four measures by 2025. The peer median on the primary
+measure moved the other way after 2022.
 
 ![Timing of the hiring test](docs/figures/fig15_hiring_timing_3_1.png)
 
-**Headcount.** Measured by employment instead of hires, the result is more negative (−0.01 to
-−0.12), and on the Microsoft measure it crosses both thresholds. On the primary measure and two
-others it does not. This is the one place the evidence leans the other way, and it is reported
-as mixed.
+**Headcount.** Measured by employment instead of hires, the result is more negative, and on
+AI applicability it falls past both the 5% line and the chance range. On the other three
+measures it does not. This is the
+one place the evidence leans the other way, and it is reported as mixed.
 
-**Pay.** New hires' earnings moved the same way for young and older workers in exposed
-industries. A fall in demand for young workers would show in pay as well as numbers. It does
-not.
+**Pay.** A fall in demand for young workers would show in their pay as well as their numbers.
+New hires' earnings moved the same way for young and older workers in exposed industries.
 
 ### Young people's hiring fell anyway
 
 Young people's hiring did fall: by 9% in the most exposed industries, 16% in the middle third
 and 11% in the least exposed. Hires of 35-to-54-year-olds were flat or slightly down. Because
 the fall is as large where AI exposure is low, it points to causes that act across the whole
-economy — a slower hiring market, fewer young people, employers' caution — rather than to AI's
-reach into particular work. The test cannot rule AI out as one of those economy-wide causes: an
-AI effect that reaches every industry alike, such as a firm-wide hiring freeze or fewer entry
-roles in shared services, would not show in it. These are counts of hires, not rates, so a
-smaller group of 22-to-24-year-olds would also lower them; dividing by the number of residents
-that age is not yet done (section 9).
+economy, such as a slower hiring market, fewer young people or employers' caution, rather than
+to AI's reach into particular work. The test cannot rule AI out as one of those economy-wide
+causes: an AI effect that reaches every industry alike, such as a firm-wide hiring freeze or
+fewer entry roles in shared services, would not show in it. These are counts of hires, not
+rates, so a smaller group of 22-to-24-year-olds would also lower them; dividing by the number
+of residents that age is not yet done (section 9).
 
 ![Hires by age](docs/figures/fig03_hires_by_age.png)
 
 ### How exposed is the region?
 
 Greater Cincinnati's exposure to AI is average. On each of the four measures the region's
-employment-weighted score sits just below the nation's, and on three of the four it falls
-inside the middle half of the Chamber's peers; on the fourth, observed use, it falls just
-below. The share of jobs above a high-exposure line is close to the nation's wherever the line
-is drawn on the observed-use scale: 18.3% against 18.7% at 0.30, 10.0% against 10.3% at 0.40,
-and 4.5% against 4.1% at 0.50.
+score, weighted by how many people hold each job, sits just below the nation's. On three of the
+four it falls inside the middle half of the Chamber's peers; on the fourth, observed use, it
+falls just below. The share of jobs above a high-exposure line is close to the nation's
+wherever the line is drawn on the observed-use scale: 18.3% against 18.7% at 0.30, 10.0%
+against 10.3% at 0.40, and 4.5% against 4.1% at 0.50.
 
 | Measure | Cincinnati | United States | Rank among 20 (1 = most exposed) |
 |---|---|---|---|
@@ -322,14 +323,14 @@ feature of the technology, not of the region.
 
 ### Who holds the exposed jobs
 
-A worker is counted as highly exposed if their occupation is in the top third on language-model
+A worker counts as highly exposed if their occupation is in the top third on language-model
 exposure (Felten, Raj and Seamans), cut at national employment. On that measure, 38% of the
 region's employed people with a scored occupation hold highly exposed jobs (2024 microdata;
 78% of workers have a scored occupation).
 
 ![Who holds exposed jobs](docs/figures/fig11_exposure_by_group.png)
 
-| Group | Share highly exposed, minus all workers | Reading (rule: ≥5 points and ≥1.96 SE) |
+| Group | Share highly exposed, minus all workers | Reading (at least 5 points and large against survey error) |
 |---|---|---|
 | Women / men | +6.2 / −5.7 | more / less exposed |
 | Bachelor's / graduate degree | +17.6 / +22.4 | more exposed |
@@ -339,16 +340,19 @@ region's employed people with a scored occupation hold highly exposed jobs (2024
 | Black / White workers | −3.4 / +1.2 | no clear difference |
 | Hispanic workers | −9.4 | less exposed |
 
-The same pattern holds in every peer metro, and on the second measure (observed use of an AI
-assistant, from the Anthropic Economic Index). A rule that calls a value Cincinnati-specific
-when it falls outside the middle half of peers flags about half of any set of comparisons by
-chance, and it flags 19 of 40. Under the stricter rule this report uses (outside the 10th to
-90th percentile of peers), 7 of 40 stand out, fewer than the 11 or so chance alone
-would give, so these group comparisons are exploratory. Two differences hold on both measures,
-outside the peer range and on a test against the peer median: workers without college are a
-little less under-represented in exposed jobs than elsewhere, and White workers a little less
-over-represented. The second is why the Black-White gap is small here. Two points are worth
-noting but are not firm:
+*How to read the table: a group's figure is its share in highly exposed jobs minus the share
+for all workers, in percentage points. A difference counts only if it is at least 5 points and
+large against its survey error (at least 1.96 standard errors).*
+
+The same pattern holds in every peer metro, and on a second measure, observed use of an AI
+assistant from the Anthropic Economic Index. Few of these group differences are specific to
+Cincinnati. Of 40 comparisons with the peers, 7 of 40 fall outside the peers' 10th to 90th
+percentile, fewer than chance alone would give, so they are exploratory. (A looser rule, outside
+the middle half of peers, flags 19 of 40, about what chance gives; section 13 explains both.)
+Two differences hold on both measures, outside the peer range and on a test against the peer
+median: workers without college are a little less under-represented in exposed jobs than
+elsewhere, and White workers a little less over-represented. The second is why the Black-White
+gap is small here. Two points are worth noting but are not firm:
 
 - The gap between Black and White workers is the smallest of the 20 metros (−4.6 points, against
   a typical −9), though once survey error is allowed for it ranks between 1st and 10th in 9 of 10 simulations.
@@ -357,8 +361,8 @@ noting but are not firm:
 
 **How to read this.** Exposure says which jobs contain tasks AI can do. It does not say which
 jobs will shrink, and AI can add to a job's tasks as well as take them away. The groups most
-exposed here are also those with the most education and pay.
-Any public response that treats exposure as risk would direct help to those least in need of it.
+exposed here are also those with the most education and pay. Any public response that treats
+exposure as risk would direct help to those least in need of it.
 
 ## 4. Firms: adoption, agents and capability
 
@@ -713,7 +717,7 @@ These are open questions, not findings.
   rests on three like-for-like measures.
 - *Hire rates.* Hires of 22-to-24-year-olds are not yet divided by the number of residents that
   age, so a change in the size of that age group is not separated out.
-- *The exact size of the industry-versus-occupation gap.* Section 3 gives an approximation. The
+- *The exact size of the industry-versus-occupation gap.* Section 13 (A7) gives an approximation. The
   exact share of young hires in exposed occupations within each group of industries needs the
   national staffing-pattern file, which is not in the repository; `scripts/analyze_review_3_1.py`
   computes it when the file is present.
@@ -729,7 +733,7 @@ These are open questions, not findings.
   verification step that this study does not bypass. Only The Economist/YouGov poll, read from
   YouGov's published results, is used.
 - The commentary behind the Outlook lenses was read at its source, posts from 2024 to December
-  2026, except where a post is paid. Paid sections were not read, and Section 13 marks each
+  2026, except where a post is paid. Paid sections were not read, and Section 12 marks each
   partly paid post. The working paper on recursive self-improvement and its counter-view were read
   in full at their sources, apart from the counter-view's online appendix. The two books are cited for their central arguments only. The New York Times
   site could not be read for this study, so no new columns or show transcripts from it were read.
@@ -930,76 +934,7 @@ The monitoring sheet (`MONITORING.md`) says how to update each.
 - **Digital access:** the gap to close is on the rural edge of the region, not between this
   region and others.
 
-## 12. Methods in brief
-
-- **Geography:** CBSA 17140 (15 counties). Microdata metros are the PUMAs with at least half
-  their tracts in the metro's counties (18 PUMAs).
-- **Peers:** the Cincinnati Regional Chamber's 19 peer metros; a population-based and an
-  industry-structure set as checks.
-- **Data:** Census QWI (hiring), ACS 1-year 2024 microdata with 80 replicate weights (exposure
-  by group), ACS 2025 1-year and 2020–24 5-year tables B28001/B28002 (access), EIA Form 861
-  and 861M (electricity), federal school-district directory 2023 (school sample), QCEW, BEA,
-  IPEDS, HERD, PatentsView, Census BTOS, SEC filings, utility filings to PJM.
-- **Registers:** schools, governments and hospitals coded from their own sites and two web
-  searches each, 19 November 2026. Source URLs are in `data/h20_*.csv`, `data/h21_*.csv` and
-  `data/h22_*.csv`.
-- **Checks:** the tests in `tests/` reproduce every published figure from `data/`. The
-  recomputations of power, the industry-versus-occupation gap, peer rules and rank ranges are
-  in `scripts/analyze_review_3_1.py`.
-- **Ranks:** ranks from survey estimates are reported with the range in which 90% of 10,000
-  simulated draws fall, each metro drawn with its published standard error. Ranks on full counts
-  (patents, university research, graduates, events) carry no sampling error, but neighbouring
-  metros often differ by little, and small moves in rank should not be read as change.
-- **Changes after registration:** logged with dates in each pre-registration's Amendments
-  table, including one correction to the list of what had been seen.
-
-### The hiring test
-
-Industries are the 84 private three-digit industries in the Census hiring data. Each industry's
-exposure is the employment-weighted average exposure of its occupations in national May 2022
-staffing patterns. "Exposed" is the top third of industries by national employment and "less
-exposed" the bottom third. Young is ages 22–24; experienced is 35–54. The statistic is the
-change, from 2018–19 to 2023–25, in the log ratio of young to experienced new hires in exposed
-industries, minus the same change in less-exposed industries. The chance range is the 10th to
-90th percentile of 1,000 random assignments of industries to the two groups. Cells the Census
-Bureau withholds are never estimated; a series is used only if it is published in every quarter
-of both periods. With a chance range about 0.23 log points wide, the test has an 80% chance of
-flagging a fall of about 0.19 to 0.27 log points (17% to 23%); `data/h1_power_3_1.csv` gives the
-figure for each measure.
-
-### Data vintages
-
-| Series | Geography | Last data point | Released | Type |
-|---|---|---|---|---|
-| Census QWI, hires by age and industry | Metro (state parts summed) | 2025 Q4 (Kentucky's last quarter) | Aug–Nov 2026 | Government |
-| ACS 1-year microdata | Metro, from PUMAs | 2024 | Dec 2025 | Government |
-| ACS 1-year and 5-year tables (labor force; computers and internet) | Metro, county | 2025 (1-year); 2020–24 (5-year) | Sept 2026; Dec 2025 | Government |
-| BLS CES total nonfarm; LAUS | Metro | Sept 2026 (preliminary) | Oct 2026 | Government |
-| BLS OEWS | Metro, nation | May 2025; May 2022 staffing patterns | 2026; 2023 | Government |
-| BLS QCEW | County | 2025 annual | 2026 | Government |
-| BEA real GDP by county and industry | County | 2024 | Feb 2026 | Government |
-| EIA Form 861; Form 861M | Utility, state | 2025; August 2026 | 2026 | Government |
-| Census Business Trends and Outlook Survey | State, nation, 25 metros | Period ending 18 Oct 2026 | 5 Nov 2026 | Government |
-| Cleveland Fed survey of regional business conditions (SORCE) | Fourth Federal Reserve District | 29 Oct–5 Nov 2026 | 23 Nov 2026 | Government |
-| Anthropic Economic Index | State | April–May 2026 | 26 June 2026 | Industry |
-| Ohio projections | Ohio counties of the metro | 2022–2032 | June 2025 | Government |
-| BLS national projections | Nation | 2025–2035 | 2026 | Government |
-| USPTO AI Patent Dataset; PatentsView | Inventor county | Patents to 2023 | 2025 | Government |
-| NSF HERD | Institution | FY2024 | Dec 2025 | Government |
-| IPEDS completions | Institution | 2023–24 | 2025 | Government |
-| SEC filings | Company | Fiscal 2025 annual reports | Read 14 Nov 2026 | Government |
-| Duke Energy large-load submittal | Utility zone | Filed 29 Sept 2026 | — | Utility filing |
-| National Labor Exchange postings | 25 miles of each city | 30 Oct and 14 Nov 2026 | — | Government |
-| Bipartisan Policy Center / Lightcast AI postings | Metro | Year to Sept 2026 | Oct 2026 | Private vendor (via third party) |
-| Event listings; chapter pages; search interest | Metro | Collected 14 Nov 2026 | — | Private platform; organizer-reported |
-| School, government and hospital registers | Greater Cincinnati | Coded 19 Nov 2026 | — | Organizations' own records; journalism |
-| OhioX State of AI survey | Ohio | 2025 fieldwork | May 2026 | Industry and advocacy |
-| The Economist/YouGov poll | Nation | 28–31 Aug 2026 | 1 Sept 2026 | Commissioned polling |
-| State and local data-center policy | Ohio | 30 Nov 2026 | — | Government records; journalism |
-
-Nothing is extrapolated past its last data point.
-
-## 13. Sources
+## 12. Sources
 
 **Government.** US Census Bureau: Quarterly Workforce Indicators; American Community Survey
 (2024 microdata; 2025 and 2020–2024 tables, including B28001/B28002); Business Trends and
@@ -1065,6 +1000,441 @@ Recursive self-improvement: Charles I. Jones, Johannes Hermle, Benjamin F. Jones
 Trends; AI Tinkerers chapter pages; CincyAI for Humans newsletter archive.
 
 **Study repository and website.** Code, data, tests and the full change history: [github.com/ketibak-ai/cincinnati-ai-labor-market](https://github.com/ketibak-ai/cincinnati-ai-labor-market). Website: [ketibak-ai.github.io/cincinnati-ai-labor-market](https://ketibak-ai.github.io/cincinnati-ai-labor-market/).
+
+## 13. Statistical appendix
+
+This section sets out how every test in the report was built and computed: the data, the
+groups, the formulas and the checks. Each step names the script and data file that produce it,
+so any figure can be traced and rerun. The tests in `tests/` reproduce every published figure
+from `data/`.
+
+### A1. Geography, peers and data
+
+- **Geography:** CBSA 17140 (15 counties). For survey microdata, a metro is the set of PUMAs
+  (Census public-use areas) with at least half their tracts in the metro's counties: 18 PUMAs
+  for Cincinnati. This approximates the metro.
+- **Peers:** three sets, fixed by rule before any data were seen. P1 is the Cincinnati Regional
+  Chamber's 19 peers. P2 is every metro whose July 2025 population is between 0.6 and 1.4 times
+  Cincinnati's. P3 is the 10 metros among the 60 most populous whose mix of private employment
+  across sectors is closest to Cincinnati's (lowest Duncan dissimilarity index, 2025 QCEW).
+  Together they hold 32 metros besides Cincinnati (`data/peer_sets.csv`). Michigan's hiring data
+  end in 2021, so the hiring test uses 31 of them and 18 of the Chamber's 19.
+- **Data:** Census QWI (hiring), ACS 1-year 2024 microdata with 80 replicate weights (exposure
+  by group), ACS 2025 1-year and 2020–24 5-year tables B28001/B28002 (access), EIA Form 861
+  and 861M (electricity), federal school-district directory 2023 (school sample), QCEW, BEA,
+  IPEDS, HERD, PatentsView, Census BTOS, SEC filings, utility filings to PJM.
+- **Registers:** schools, governments and hospitals coded from their own sites and two web
+  searches each, 19 November 2026. Source URLs are in `data/h20_*.csv`, `data/h21_*.csv` and
+  `data/h22_*.csv`.
+- **Changes after registration:** logged with dates in each pre-registration's Amendments
+  table, including one correction to the list of what had been seen.
+
+| Series | Geography | Last data point | Released | Type |
+|---|---|---|---|---|
+| Census QWI, hires by age and industry | Metro (state parts summed) | 2025 Q4 (Kentucky's last quarter) | Aug–Nov 2026 | Government |
+| ACS 1-year microdata | Metro, from PUMAs | 2024 | Dec 2025 | Government |
+| ACS 1-year and 5-year tables (labor force; computers and internet) | Metro, county | 2025 (1-year); 2020–24 (5-year) | Sept 2026; Dec 2025 | Government |
+| BLS CES total nonfarm; LAUS | Metro | Sept 2026 (preliminary) | Oct 2026 | Government |
+| BLS OEWS | Metro, nation | May 2025; May 2022 staffing patterns | 2026; 2023 | Government |
+| BLS QCEW | County | 2025 annual | 2026 | Government |
+| BEA real GDP by county and industry | County | 2024 | Feb 2026 | Government |
+| EIA Form 861; Form 861M | Utility, state | 2025; August 2026 | 2026 | Government |
+| Census Business Trends and Outlook Survey | State, nation, 25 metros | Period ending 18 Oct 2026 | 5 Nov 2026 | Government |
+| Cleveland Fed survey of regional business conditions (SORCE) | Fourth Federal Reserve District | 29 Oct–5 Nov 2026 | 23 Nov 2026 | Government |
+| Anthropic Economic Index | State | April–May 2026 | 26 June 2026 | Industry |
+| Ohio projections | Ohio counties of the metro | 2022–2032 | June 2025 | Government |
+| BLS national projections | Nation | 2025–2035 | 2026 | Government |
+| USPTO AI Patent Dataset; PatentsView | Inventor county | Patents to 2023 | 2025 | Government |
+| NSF HERD | Institution | FY2024 | Dec 2025 | Government |
+| IPEDS completions | Institution | 2023–24 | 2025 | Government |
+| SEC filings | Company | Fiscal 2025 annual reports | Read 14 Nov 2026 | Government |
+| Duke Energy large-load submittal | Utility zone | Filed 29 Sept 2026 | — | Utility filing |
+| National Labor Exchange postings | 25 miles of each city | 30 Oct and 14 Nov 2026 | — | Government |
+| Bipartisan Policy Center / Lightcast AI postings | Metro | Year to Sept 2026 | Oct 2026 | Private vendor (via third party) |
+| Event listings; chapter pages; search interest | Metro | Collected 14 Nov 2026 | — | Private platform; organizer-reported |
+| School, government and hospital registers | Greater Cincinnati | Coded 19 Nov 2026 | — | Organizations' own records; journalism |
+| OhioX State of AI survey | Ohio | 2025 fieldwork | May 2026 | Industry and advocacy |
+| The Economist/YouGov poll | Nation | 28–31 Aug 2026 | 1 Sept 2026 | Commissioned polling |
+| State and local data-center policy | Ohio | 30 Nov 2026 | — | Government records; journalism |
+
+Nothing is extrapolated past its last data point.
+
+### A2. Scoring jobs and industries for exposure
+
+Four published measures score each occupation (six-digit SOC code) for exposure to AI. Each is
+run separately, because they measure different things.
+
+| Measure | Source | What it scores |
+|---|---|---|
+| Language-model exposure (primary) | Felten, Raj and Seamans, language-modeling AIOE | Potential: how far a job's abilities overlap with what language models can do |
+| GPT exposure | Eloundou et al. (2024), human-rated β | Potential: share of a job's tasks a language model could do in half the time, with tasks that need added tools counted at half weight |
+| Observed use | Anthropic Economic Index | Use: how much a job's tasks appear in real conversations with an AI assistant |
+| AI applicability | Microsoft Research (Tomlinson et al.) | Use: how much a job's work activities appear in real use of an AI assistant |
+
+Felten et al. publish on 2010 SOC codes. Where a 2018 code has no direct score, it takes the
+mean score of the 2010 codes that the official BLS crosswalk maps to it. Where OEWS reports only
+a combined code, it takes the mean of the detailed codes it contains
+(`scripts/build_industry_exposure.py`).
+
+**Industry exposure.** Each private three-digit industry (NAICS) gets the average score of its
+occupations, weighted by how many people hold each occupation in that industry nationally in
+May 2022, the last staffing patterns before ChatGPT:
+
+```
+x(i) = Σ_o  e(i,o) × s(o)  /  Σ_o  e(i,o)
+
+  x(i)    exposure of industry i
+  s(o)    exposure score of occupation o
+  e(i,o)  national employment of occupation o in industry i, May 2022
+  Σ_o     sum over the industry's occupations that have a score on the measure
+```
+
+The 84 industries are ranked on x(i) and cut into thirds holding about equal shares of national
+employment; each industry goes whole to the third that holds the midpoint of its employment. "Exposed" is the top third; "less exposed" is the bottom third. Because the
+classing uses only 2022 national data, it cannot respond to what later happened in any metro.
+The result is in `data/industry_exposure_naics3.csv`.
+
+### A3. The hiring test: data, groups and periods
+
+- **Data:** Census LEHD Quarterly Workforce Indicators, private sector, new hires (series
+  HirN), by three-digit industry and age group. The state parts of each metro (Ohio, Kentucky
+  and Indiana for Cincinnati) are summed.
+- **Age groups:** young is 22–24 (QWI group A03). Older is 35–54 (A05 and A06 combined).
+  Ages 25–34 (A04) are run as a check.
+- **Periods:** before is 2018Q1–2019Q4 (8 quarters). After is 2023Q1–2025Q4 (12 quarters), the
+  last quarter available for the whole Cincinnati metro, used for every metro so the comparison
+  is like for like. Both periods hold whole years, which removes seasonal swings. The
+  pre-registration excludes 2020Q1–2021Q4 from all estimates, without giving a reason, and dates
+  the break at ChatGPT's release on 30 November 2022. It also names 2022 alone as a second,
+  sensitivity before-period. That check was not run and is not reported, and its omission is not
+  yet logged as a deviation. The timing check in A8 shows each year from 2018 to 2025, including
+  years the main test leaves out.
+- **Withheld cells:** the Census Bureau withholds some small cells. None is estimated. Cells it
+  releases with a flag that its confidentiality noise has distorted them (status 9) are kept as
+  published. An
+  industry's series in a state part is used only if every cell the test needs (young, A05 and
+  A06) is published in every quarter of both periods. Otherwise it is dropped. The series kept
+  cover 97% to 99% of employment in each group in Cincinnati. After this rule, Cincinnati's
+  exposed group holds 16 to 20 industries and its less-exposed group 22 to 28, depending on the
+  measure.
+
+Code: `scripts/analyze_hiring.py`. Results: `data/h1_ddd.csv`.
+
+### A4. The hiring test: the statistic
+
+For each group of industries, take the log of young new hires divided by older new hires, using
+average hires per quarter. The statistic is the change in that log ratio from before to after
+in the exposed industries, minus the same change in the less-exposed industries:
+
+```
+D = [ ln(Y_E,after / O_E,after) − ln(Y_E,before / O_E,before) ]
+  − [ ln(Y_L,after / O_L,after) − ln(Y_L,before / O_L,before) ]
+
+  Y   average new hires per quarter aged 22–24
+  O   average new hires per quarter aged 35–54
+  E   exposed industries (top third)
+  L   less-exposed industries (bottom third)
+```
+
+Each comparison removes something that would otherwise blur the result. Comparing young with
+older hires in the same industries removes anything that moved all hiring in those industries.
+Comparing exposed with less-exposed industries removes anything that moved young people's hiring
+everywhere. What is left is the part of the change specific to young people in exposed work.
+
+D is a change in logs. In percent it is 100 × (e^D − 1). For small values it is close to
+100 × D: D = −0.05 is a relative fall of 4.9%; D = +0.010 is a rise of 1.0%.
+
+**Decision rule, fixed in advance.** The pre-registration says the result supports a narrowing
+entry door "if all of: DDD ≤ −0.05; DDD lies below the 10th percentile of a 1,000-draw
+permutation distribution in which industries are randomly assigned to the exposed and
+less-exposed groups; and the same sign appears with at least two of the exposure measures."
+This study reads it as the first two conditions holding together on at least two of the four
+measures. Read literally, with the first two on any one measure and a negative sign on at least
+two, 22 of the 31 other metros and 14 of the 18 Chamber peers would qualify, against 9 and 4
+under this study's reading. Cincinnati meets neither: it meets the first two conditions on no
+measure.
+
+### A5. The chance range
+
+The chance range answers one question: could a value of D this size arise from which
+industries happen to fall in each group? A permutation test answers it. Each draw shuffles every
+industry that passes the withheld-cell rule in A3, the middle third included. The first n_E
+industries become a stand-in "exposed" group and the next n_L a stand-in "less exposed" group,
+where n_E and n_L are the sizes of the real groups, and D is computed again. This is done 1,000
+times. The 10th to 90th percentile of those values is the chance range, and the percentile of D
+is the share of draws below it. One random stream (seed 20261114) runs in a fixed order across
+metros, outcomes and measures, so exact values need the full script.
+
+The chance range reflects only the random grouping of industries. QWI counts also carry noise
+that the Census Bureau adds to protect confidentiality, and cells flagged as distorted by it are
+kept (A3). The chance range does not include that error, and the test reports no separate
+standard error.
+
+| Measure | D | Chance range (10th to 90th) | Percentile of D in the chance range |
+|---|---|---|---|
+| Language-model exposure | +0.010 | −0.115 to +0.129 | 45th |
+| GPT exposure | +0.014 | −0.109 to +0.116 | 50th |
+| Observed use | +0.029 | −0.113 to +0.119 | 56th |
+| AI applicability | −0.044 | −0.115 to +0.114 | 36th |
+
+All four sit near the middle of the range that chance produces.
+
+### A6. What the test can detect
+
+The chance range is about 0.23 log points wide on every measure. Treating it as a normal
+distribution gives its spread, σ, and from that the smallest true fall the test would catch 80%
+of the time (the minimum detectable effect, MDE):
+
+```
+σ    = (p90 − p10) / (2 × 1.2816)
+MDE  = (z + 0.8416) × σ
+       z = 1.2816 for a one-sided test at 10% (the band the report uses)
+       z = 1.9600 for a two-sided test at 5%
+       0.8416 gives 80% power
+MDE% = 1 − e^(−MDE)
+```
+
+Worked example, language-model exposure: p10 = −0.115 and p90 = +0.129, so the band is 0.244
+wide and σ = 0.244 / 2.563 = 0.095. Then MDE = (1.2816 + 0.8416) × 0.095 = 0.202, a fall of
+18.3%. At two-sided 5%, MDE = (1.9600 + 0.8416) × 0.095 = 0.267, a fall of 23.4%.
+
+| Measure | σ | MDE, one-sided 10% | MDE, two-sided 5% |
+|---|---|---|---|
+| Language-model exposure | 0.095 | 0.202 (18.3%) | 0.267 (23.4%) |
+| GPT exposure | 0.088 | 0.187 (17.0%) | 0.246 (21.8%) |
+| Observed use | 0.091 | 0.192 (17.5%) | 0.254 (22.4%) |
+| AI applicability | 0.089 | 0.190 (17.3%) | 0.251 (22.2%) |
+
+So the test detects, 4 times in 5, a relative fall of about 0.19 to 0.27 log points, 17% to 23%, or
+more. The pre-registered threshold of −0.05 lies inside the chance range, so the test could not
+by itself have confirmed a fall that small. An effect as large as the national one (19%) sits at
+or below what it can detect. Code: `scripts/analyze_review_3_1.py`. Results:
+`data/h1_power_3_1.csv`.
+
+**Against the peer median.** How likely is an estimate as high as Cincinnati's if its true
+change equalled the median of the 18 Chamber peers? Shifting the chance distribution to the
+peer median m and reading it as normal:
+
+```
+P = 1 − Φ( (D − m) / σ )        Φ = the standard normal distribution
+```
+
+| Measure | D | Peer median m | P |
+|---|---|---|---|
+| Language-model exposure | +0.010 | −0.022 | 37% |
+| GPT exposure | +0.014 | −0.077 | 15% |
+| Observed use | +0.029 | −0.056 | 17% |
+| AI applicability | −0.044 | −0.161 | 10% |
+
+These are approximate: the full set of 1,000 shuffled values is not stored, so the normal shape
+stands in for it.
+
+### A7. Industries against occupations
+
+National research counts young workers in exposed occupations. This test counts them in exposed
+industries, which also employ many young people in jobs with little exposure. That dilutes any
+effect. The size of the dilution is approximated by comparing how far apart the top and bottom
+thirds are on exposure, for industries and for occupations:
+
+```
+f = ( mean exposure, top third of industries − bottom third of industries )
+  / ( mean exposure, top third of occupations − bottom third of occupations )
+
+Effect seen in industries ≈ 1 − exp( f × ln(1 − 0.19) )
+```
+
+Industries are weighted by national May 2022 employment, as in the test. Occupations are cut into
+thirds and weighted by national May 2025 employment, the closest national weights in the
+repository. 0.19 is the national shortfall for workers aged 22–25 in exposed occupations
+(Brynjolfsson, Chandar and Chen, August 2026 update).
+
+| Measure | Factor f | A 19% occupation shortfall would show here as |
+|---|---|---|
+| Language-model exposure | 0.59 | 11.6% |
+| GPT exposure | 0.52 | 10.3% |
+| Observed use | 0.50 | 10.1% |
+| AI applicability | 0.46 | 9.3% |
+
+The factor is about half (0.46 to 0.59), so a 19% shortfall in exposed occupations would show up
+in this test as roughly 9% to 12%, about half of what it can detect. This assumes the effect
+grows in step with exposure. The exact calculation needs the national staffing-pattern file,
+which is not in the repository; the script runs it when the file is present. Results:
+`data/h1_dilution_3_1.csv`.
+
+### A8. Peers and checks
+
+**Peers.** Across the 31 other metros with hiring data, D was negative in 68%, 90%, 77% and 100%
+of them on the four measures, and at or beyond −0.05 in 10, 18, 16 and 30 of them. Applying the
+full rule (at or beyond −0.05 and below the metro's own chance range, on at least two measures),
+9 of the 31 and 4 of the Chamber's 18 peers show a narrowing entry door. On the primary measure
+alone, 1 of the 18 peers meets those conditions. That the change is negative in most metros is
+very unlikely to be chance, metro by metro. But the metros are not independent: a national shock
+that hit young workers in exposed industries everywhere would produce the same pattern. The
+consistency shows that the pattern is widespread, not that AI caused it.
+
+**Interest rates.** The pre-registration lists four checks: the two below, the timing check
+and the peer comparison, both also in this part. In the second check below, the comparison
+group was changed after registration, as logged in deviation D5 (`data/h1_rate_checks.csv`):
+
+- Remove information, finance and real estate (NAICS 51, 52, 53), the sectors hit hardest by the
+  2022–23 rate rises and the technology correction, from both groups. D for Cincinnati becomes
+  +0.024, +0.029, +0.049 and −0.030 on the four measures: unchanged in direction.
+- Run the same statistic with construction and durable manufacturing (NAICS 23 and 33), which are
+  sensitive to rates but little exposed, in place of the exposed group, against the less-exposed
+  group with those industries taken out. The values are +0.152, +0.170, +0.172 and +0.101: no
+  fall for young workers there, relative to older workers and to the comparison industries, and
+  so no sign of a rate-driven fall.
+
+**Timing.** The same gap computed year by year, measured against its 2018–19 average
+(`data/h1_event_time.csv`). Here each year's figure uses that year's hires. These years include
+2020–2022, which the main test leaves out. In 2020 some cells are withheld, so that year is
+incomplete.
+
+| Year | Language-model exposure | GPT exposure | Observed use | AI applicability |
+|---|---|---|---|---|
+| 2018 | −0.003 | +0.008 | −0.007 | +0.011 |
+| 2019 | +0.003 | −0.008 | +0.007 | −0.011 |
+| 2020 (incomplete) | 0.000 | −0.020 | +0.001 | −0.057 |
+| 2021 | −0.016 | −0.049 | −0.040 | −0.090 |
+| 2022 | −0.015 | −0.031 | −0.030 | −0.081 |
+| 2023 | −0.014 | +0.006 | +0.018 | −0.039 |
+| 2024 | +0.006 | +0.002 | +0.028 | −0.036 |
+| 2025 | +0.043 | +0.036 | +0.044 | −0.058 |
+
+The low point is 2021–2022, before ChatGPT, and by 2025 the gap is positive on three measures.
+
+**Other groupings and ages.** Using the top and bottom quarters of industries in place of thirds, D is +0.019,
+−0.018, +0.030 and −0.038. Comparing ages 25–34 with 35–54, D is +0.010, +0.034, +0.052 and
+−0.021. Neither changes the reading.
+
+**Headcount.** The same statistic on employment in place of new hires gives −0.013, −0.074,
+−0.028 and −0.124. On AI applicability, −0.124 is below both −0.05 and its chance range
+(−0.100 to +0.102), so it crosses both thresholds. On the other three it does not. This is the
+one place the evidence leans the other way, and it is reported as mixed.
+
+**Pay.** A similar statistic on average monthly earnings of new hires who stay a full quarter
+(QWI series EarnHirNS, weighted by the number of such hires) gives +0.003, +0.006, +0.009 and
++0.001. It uses every published earnings cell, not the withheld-cell rule in A3. Young and older workers' pay moved the same way. Because earnings need the following
+quarter, the after period ends in 2025Q3 (`data/h3_earnings.csv`).
+
+**Hires by age.** Average new hires per quarter in Cincinnati, after against before
+(`data/h1_hires_by_age_group_cincinnati.csv`):
+
+| Industries | Ages 22–24 | Ages 25–34 | Ages 35–54 |
+|---|---|---|---|
+| Most exposed third | −8.9% | −7.5% | +0.5% |
+| Middle third | −16.1% | −10.7% | −0.1% |
+| Least exposed third | −11.3% | −11.8% | −3.8% |
+
+### A9. The occupation test
+
+A second test uses the Census American Community Survey (1-year microdata), which records each
+worker's occupation, as the national research does (`scripts/analyze_acs_h2b.py`).
+
+- **Workers:** employed civilians aged 22–25 (young) and 35–54 (older).
+- **Groups:** occupations in the top and bottom thirds of exposure, cut at national May 2022
+  employment, on the same four measures.
+- **Metros:** Cincinnati and the 19 Chamber peers only, as logged in deviation D7. Each is built
+  from PUMAs as in A1: the 2010 PUMA geography for 2018–19 and the 2020 geography for 2023–24.
+- **Periods:** before is 2018 and 2019 pooled; after is 2023 and 2024 pooled. The pre-registration
+  named 2023–2025, but the 2025 microdata were not on the Census file server on 14 November
+  2026, so 2025 is not used. This is logged as a deviation.
+- **Statistic:** the same formula as A4, with employment in place of hires and occupations in
+  place of industries.
+- **Standard errors:** from the survey's 80 replicate weights, by the Census Bureau's
+  successive-difference formula:
+
+```
+SE = √( (4/80) × Σ_r (D_r − D)² )      r = 1 … 80 replicate estimates
+```
+
+| Measure | Pooled across 20 metros: D (SE) | Percent | Cincinnati alone: D (SE) |
+|---|---|---|---|
+| Language-model exposure | −0.088 (0.035) | −8.4% | +0.069 (0.152) |
+| GPT exposure | −0.119 (0.033) | −11.2% | +0.100 (0.140) |
+| Observed use | −0.139 (0.034) | −13.0% | −0.121 (0.150) |
+| AI applicability | −0.120 (0.031) | −11.3% | −0.017 (0.136) |
+
+The pooled figures add weighted employment across all 20 metros before taking logs. Pooled,
+employment of young workers in the most exposed occupations fell by 8% to 13% relative
+to older workers and less-exposed occupations, each figure more than twice its standard error.
+Cincinnati's own estimates rest on about 350 to 430 young workers in exposed occupations in each
+period of the survey; with standard errors of 0.14 to 0.15 they are too imprecise to read.
+Results: `data/h2b_acs.csv`.
+
+### A10. Regional exposure and the pay gradient
+
+- **Exposure level:** for each metro, the average exposure score across all detailed
+  occupations, weighted by each occupation's employment in the metro (BLS OEWS, May 2025).
+  Cincinnati counts as average if it lies inside the middle half (25th to 75th percentile) of the
+  Chamber's peers on at least three of the four measures. It does: inside on three, just below on
+  observed use (`scripts/analyze_exposure_peers.py`, `data/h4_exposure_peers.csv`).
+- **High-exposure lines:** the share of employment in occupations scoring at or above 0.30, 0.40
+  and 0.50 on observed use (`data/h4_bands.csv`).
+- **Pay gradient:** occupations are sorted by median wage and cut into fifths holding equal
+  employment. The gradient is the average language-model exposure of the top fifth minus that of
+  the bottom fifth. It is 1.03 for Cincinnati and 1.20 for the nation, and positive in all 33
+  metros and the nation (`data/h10_wage_gradient.csv`).
+
+### A11. Who holds the exposed jobs
+
+- **Data:** ACS 1-year microdata, 2024, civilian employed people aged 16 and over, in the 20
+  metros' PUMAs (`scripts/analyze_who_exposed.py`).
+- **Highly exposed:** an occupation above the top-third cut point used in A9. On language-model
+  exposure, 38% of Cincinnati's workers with a scored occupation are highly exposed; 78% of
+  workers have a scored occupation. Workers without a score are left out.
+- **Gap:** a group's share highly exposed minus the share for all workers in the metro, in
+  percentage points. Standard errors use the 80 replicate weights and the formula in A9.
+- **Reading rule:** a group is "more" or "less exposed" only if the gap is at least 5 points and
+  at least 1.96 standard errors.
+
+**Is a difference specific to Cincinnati?** Cincinnati's 40 gaps (20 groups on two measures) are
+compared with the same gaps in the 19 Chamber peers, three ways (`data/h17_peer_rule_3_1.csv`):
+
+1. *Outside the middle half of peers.* With 19 peers, a metro drawn from the same pool lands
+   outside this range about 55% of the time by chance, so the rule would flag about 22 of 40. It
+   flags 19 of 40, about what chance gives.
+2. *Outside the 10th to 90th percentile of peers.* By chance, about 28% of the time, so about 11
+   of 40. It flags 7 of 40.
+3. *A test against the peer median,* z = (gap − peer median) / SE, with the Benjamini-Hochberg
+   adjustment for running 40 tests at once (false-discovery rate below 10%). The SE is
+   Cincinnati's alone, and the peer median is treated as fixed. It flags 7.
+
+Rules 2 and 3 agree on 4: workers without college and White workers, each on both measures.
+These are the two differences the report treats as holding.
+
+**Rank ranges.** Ranks from survey estimates move with survey error. Each is simulated 10,000
+times, every metro drawn from a normal distribution around its estimate with its published
+standard error (for ACS tables, margin of error ÷ 1.645). The report gives the range in which 90%
+of Cincinnati's simulated ranks fall (5th to 95th percentile; random seed 20261211). For the
+Black-White gap, the standard error combines the two groups' errors as √(SE_B² + SE_W²),
+ignoring their covariance. The size of that gap ranks 1st of 20, and between 1st and 10th once error is allowed for.
+Households with broadband rank 8th of 20, between 4th and 13th. Ranks on full counts (patents,
+university research, graduates, events) carry no sampling error, but neighbouring metros often
+differ by little, and small moves in rank should not be read as change. Results:
+`data/rank_ranges_3_1.csv`.
+
+### A12. Known limits
+
+- **One metro is a small sample of industries.** The test detects a fall of 17% to 23% or more,
+  not a smaller one.
+- **Industries, not occupations.** The main test dilutes an occupation-level effect by about
+  half (A7). The occupation test (A9) is too imprecise for one metro.
+- **Counts, not rates.** Hires are not divided by the number of residents of each age, so a
+  smaller group of 22-to-24-year-olds would also lower them.
+- **Economy-wide effects.** An AI effect that reaches every industry alike would not show in a
+  test that compares industries.
+- **Peers are not independent.** A national shock moves them together.
+- **Approximations.** The power and peer-median figures read the chance range as normal (A6).
+  The dilution factor uses 2025 occupation weights and assumes the effect grows in step with
+  exposure (A7). Survey metros are built from PUMAs and only approximate the metro (A1).
+- **Census noise.** QWI cells carry confidentiality noise, and cells flagged as distorted by it
+  are kept. The chance range does not include that error (A5).
+- **The rule as read.** The study reads its pre-registered decision rule more strictly than its
+  literal wording; the literal reading would count more peers as narrowing (A4).
+- **A check not run.** The pre-registered 2022 sensitivity before-period was not run (A3).
+- **Exposure is not displacement.** The measures say which jobs contain tasks AI can do, not
+  which jobs will shrink.
 
 ## About this report
 

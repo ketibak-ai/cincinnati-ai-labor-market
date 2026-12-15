@@ -457,7 +457,7 @@ lens.forEach(([h, c, arg, here], i) => {
   txt(s, arg, { x: x + 0.25, y: y + 0.68, w: 5.5, h: 0.75, fontSize: 12.5 });
   txt(s, "Here: " + here, { x: x + 0.25, y: y + 1.45, w: 5.5, h: 0.8, fontSize: 12.5, bold: true, color: K.accent5 });
 });
-source(s, "Commentary, 2021 to December 2026; writers credited in the report's Sources (section 13).");
+source(s, "Commentary, 2021 to December 2026; writers credited in the report's Sources (section 12).");
 s.addNotes("Each lens is used as a question the evidence answers. Comparative advantage: humans keep good jobs only if something limits AI; the 2025–26 data read so far show AI replacing tasks more than jobs, and bans on data centers would hurt growth. Here, the region's advantage is in-person work at scale, and its exposed work is concentrated in a few headquarters. The capacity to build: can the region build? Its record is cautious. AI and workers: the likely future is partial displacement, the case institutions are least prepared for, with early signs among young workers; here, no general government has rules for its own AI use. The exponential gap: harms arrive fast and gains slowly; here, firms named AI in their reports quickly while public bodies moved only when required. The skeptics: Acemoglu's modest-gains view fits the output data so far, and Autor's question, whether AI extends expertise or replaces it, is the one to ask of each deployment.");
 
 s = slide("Content", "Outlook");
@@ -470,7 +470,7 @@ title(s, "A fifth lens: recursive self-improvement");
   bullets(s, items, { x: x + 0.3, y: 2.25, w: 5.4, h: 3.15, fontSize: 13, paraSpaceAfter: 6 });
 });
 txt(s, "Here: the lens changes the time frame, not the evidence. If it holds, a region ranked in the lower half on AI patents and research adopts that progress rather than shaping it. This study's data test neither reading.", { x: 0.6, y: 5.65, w: 12.1, h: 0.75, fontSize: 12.5, bold: true, color: K.accent5 });
-source(s, "Anthropic Institute working paper 2026-04 (10 Dec 2026); counter-view 13 Nov 2026; credited in Sources (section 13). Anthropic makes Claude, used to prepare this study.");
+source(s, "Anthropic Institute working paper 2026-04 (10 Dec 2026); counter-view 13 Nov 2026; credited in Sources (section 12). Anthropic makes Claude, used to prepare this study.");
 s.addNotes("Recursive self-improvement is the argument that AI speeds up its own research. A December 2026 working paper from Anthropic's research institute finds the capability index's pace more than doubled after October 2025 and puts it past 300 by the end of 2028 in 69 percent of its main grid's cases, while saying the data cannot yet tell an explosion from a one-time step up and that pacing is a choice. Two economists fitted the same index to the company's spending and staff and found the speedup fits more inputs, not AI supplying its own research. This is an argument about the path ahead, not a finding of the study.");
 
 s = slide("Content", "Outlook");
