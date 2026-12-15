@@ -210,25 +210,25 @@ def test_caic_note_corrected():
 def test_about_is_last_and_page_fixes():
     t = text("REPORT_3.1.md")
     assert t.rindex("## ") == t.index("## About this report"), "About this report must be the last section"
-    assert t.index("## About this report") > t.index("## 13. Sources")
+    assert t.index("## About this report") > t.index("## 12. Sources")
     assert "leaves out Detroit" in t and "of 19 (itself and 18 peers)" in t
     page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
     big = re.search(r"\.big\{[^}]*\}", page).group(0)
     assert "nowrap" not in big, "card headlines must wrap, or long ones are cut off"
     assert "(18 in the hiring test" in page
-    assert page.index('id="about-this-report"') > page.index('id="13-sources"')
+    assert page.index('id="about-this-report"') > page.index('id="12-sources"')
 
 
 def test_outlook_lenses_named_by_idea():
     """Keti, 14 Dec 2026: lens writers are credited only in Sources, not in the text."""
     r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
-    body = r[r.index("## 9. "):r.index("## 13. Sources")]
+    body = r[r.index("## 9. "):r.index("## 12. Sources")]
     for name in ("Smith", "Klein", "Azhar", "Thompson"):
         assert name not in body, name
     for h in ("**Comparative advantage.**", "**The capacity to build.**",
               "**AI and workers.**", "**The exponential gap.**"):
         assert h in body, h
-    src = r[r.index("## 13. Sources"):]
+    src = r[r.index("## 12. Sources"):]
     for name in ("Noah Smith", "Ezra Klein", "Azeem Azhar", "Derek Thompson"):
         assert name in src, name
     assert "the-state-of-the-ai-economy" in src
@@ -292,6 +292,46 @@ def test_reads_as_final_with_no_version_talk():
     assert os.path.exists(os.path.join(ROOT, "docs", "v3.0", "index.html"))
     assert "Corrections are\n  logged with dates in `AUDIT.md`." in r
 
+
+
+def test_section3_plain_and_statistical_appendix():
+    """Keti, 15 Dec 2026: Section 3 reads for an educated non-statistician; the full statistical
+    detail sits in its own appendix after Sources and before About, which stays last."""
+    r = open(os.path.join(ROOT, "REPORT_3.1.md"), encoding="utf-8").read()
+    assert "## 12. Methods in brief" not in r and "Methods in brief" not in r
+    i_src, i_app, i_about = r.index("## 12. Sources"), r.index("## 13. Statistical appendix"), r.index("## About this report")
+    assert i_src < i_app < i_about
+    sec3 = r[r.index("## 3. Work"):r.index("## 4. Firms")]
+    for jargon in ("log points", "permutation", "percentile of it", "replicate", "Benjamini", "interquartile", "```"):
+        assert jargon not in sec3, jargon
+    for s in ("**The question.**", "**The answer.**", "**What the test can and cannot detect.**", "Section 13"):
+        assert s in sec3, s
+    app = r[i_app:i_about]
+    for s in ("### A1.", "### A4.", "### A5.", "### A6.", "### A7.", "### A9.", "### A12.",
+              "σ    = (p90 − p10) / (2 × 1.2816)", "seed 20261114",
+              "σ = 0.244 / 2.563 = 0.095", "SE = √( (4/80) × Σ_r (D_r − D)² )",
+              "Nothing is extrapolated past its last data point.", "| Census QWI, hires by age and industry |"):
+        assert s in app, s
+    # every figure the appendix tables print comes from the data files
+    pw = {x["measure"]: x for x in rows("h1_power_3_1.csv")}
+    for m in MEAS:
+        x = pw[m]
+        assert "%.3f (%.1f%%)" % (float(x["mde_one_sided_10"]), 100 * float(x["mde_one_sided_10_pct"])) in app, m
+        assert "%.3f (%.1f%%)" % (float(x["mde_two_sided_5"]), 100 * float(x["mde_two_sided_5_pct"])) in app, m
+    dl = {x["measure"]: x for x in rows("h1_dilution_3_1.csv")}
+    for m in MEAS:
+        assert "| %.2f | %.1f%% |" % (float(dl[m]["factor"]), 100 * float(dl[m]["implied_industry_pct"])) in app, m
+    acs = {x["measure"]: x for x in rows("h2b_acs.csv") if x["cbsa"] == CIN}
+    for m in MEAS:
+        x = acs[m]
+        assert ("%+.3f (%.3f)" % (float(x["ddd"]), float(x["se"]))).replace("-", "−") in app, m
+    # critic, 15 Dec: the study's reading of the decision rule is named as its reading
+    assert "as this study reads it" in sec3 and "22 of the 31 other metros and 14 of the 18 Chamber peers" in app
+    assert "no sampling error in the usual sense" not in app and "confidentiality noise" in app
+    page = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
+    assert 'id="13-statistical-appendix"' in page and '<pre class="eq">' in page
+    assert page.index('id="12-sources"') < page.index('id="13-statistical-appendix"') < page.index('id="about-this-report"')
+    assert "methods-in-brief" not in page
 
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

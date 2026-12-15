@@ -47,6 +47,12 @@ def convert(md):
         ln = lines[i]
         if re.match(r"^---+\s*$", ln):
             i += 1; continue
+        if ln.startswith("```"):
+            j = i + 1; block = []
+            while j < len(lines) and not lines[j].startswith("```"):
+                block.append(lines[j]); j += 1
+            out.append('<pre class="eq"><code>%s</code></pre>' % html.escape("\n".join(block), quote=False))
+            i = j + 1; continue
         m = re.match(r"^(#{2,4})\s+(.*)$", ln)
         if m:
             lvl, txt = len(m.group(1)), m.group(2)
@@ -79,7 +85,7 @@ def convert(md):
         if not ln.strip():
             i += 1; continue
         j = i; para = []
-        while j < len(lines) and lines[j].strip() and not re.match(r"^(#{2,4}\s|\||---+\s*$|\s*([-*]|\d+\.)\s)", lines[j]):
+        while j < len(lines) and lines[j].strip() and not re.match(r"^(#{2,4}\s|\||---+\s*$|```|\s*([-*]|\d+\.)\s)", lines[j]):
             para.append(lines[j].strip()); j += 1
         txt = inline(" ".join(para))
         if txt.startswith("<img"):
@@ -187,6 +193,7 @@ p,li{max-width:70ch;overflow-wrap:break-word}
 ol,ul{padding-left:1.4em}li{margin:0 0 10px}
 li::marker{color:var(--teal);font-weight:700}
 code{font-size:.88em;background:var(--mist);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre.eq{background:var(--mist);padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:14px;line-height:1.5;margin:14px 0 20px}pre.eq code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
 .tw{overflow-x:auto;margin:18px 0 22px}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th{text-align:left;font-weight:700;background:var(--pale);border-bottom:2px solid var(--teal);padding:10px 10px 8px;vertical-align:bottom}
