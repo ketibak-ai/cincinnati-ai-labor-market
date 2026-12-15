@@ -519,7 +519,7 @@ found for the three large Northern Kentucky districts.
 
 | Body | Staff AI policy | AI in the budget | Other |
 |---|---|---|---|
-| City of Cincinnati | None found | $50,000 (FY2026–27) and $300,000 capital for AI-assisted plans review (FY2027) | A regional task force asked for $200,000 for pilots and presented a draft policy (May 2026) |
+| City of Cincinnati | None found | $50,000 (FY2026–27) and $300,000 capital for AI-assisted plans review (FY2027) | A regional task force led by Mayor Aftab Pureval and County Clerk of Courts Pavan Parikh asked for $200,000 for pilots and presented a draft policy (May 2026) |
 | Hamilton County | None found | None found | 911 centre's plan to answer non-emergency calls with AI put on hold after the call-takers' union objected |
 | Butler, Warren, Clermont (OH); Boone, Kenton, Campbell (KY) | None found | None found | |
 | Hamilton County Court of Common Pleas | Court rule | | Local Rule 49: AI help in any filing must be disclosed and certified; sanctions for breach |

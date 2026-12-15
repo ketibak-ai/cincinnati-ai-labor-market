@@ -1,4 +1,4 @@
-"""Checks for the front page: 2.1 with the claims later work corrected (scripts/build_site_2_1_live.py),
+"""Checks for the front page: the 3.1 report, young-worker hiring out (scripts/build_site_3_1_live.py),
 and for the corrected workbook (scripts/build_workbook_corrected.py).
 
 Run: python tests/test_front_page.py
@@ -20,14 +20,15 @@ def page_text(*rel):
     return re.sub(r"\s+", " ", t).replace("−", "-")
 
 
-def test_corrected_claims():
+def test_front_page_is_3_1():
+    """Keti, 15 Dec 2026: "I want 3.1 live", with young-worker hiring out and the
+    recursive self-improvement lens kept (scripts/build_site_3_1_live.py)."""
+    s = open(P("docs", "index.html"), encoding="utf-8").read()
+    v31 = open(P("docs", "v3.1", "index.html"), encoding="utf-8").read()
+    assert s == v31.replace('src="../figures/', 'src="figures/').replace('href="../caic-framework.html"', 'href="caic-framework.html"')
     t = page_text("docs", "index.html")
-    for phrase in ["Most of its peers do", "Most peers show the pattern", "that most of its peers show",
-                   "per 100,000 adults naming", "no specific piece was confirmed", "Cleveland Fed's survey figures",
-                   "Job growth is ordinary", "<strong>No evidence.</strong>"]:
-        assert phrase not in t, phrase
-    for phrase in ["per 100,000 residents aged 18 to 64 naming", "12% of 186 firms", "3 May 2026",
-                   "Job growth kept pace with the nation"]:
+    for phrase in ["Job growth kept pace with the nation", "Statistical appendix", "About this report",
+                   "Mayor Aftab Pureval and County Clerk of Courts Pavan Parikh", "self-improvement"]:
         assert phrase in t, phrase
 
 
@@ -35,33 +36,23 @@ def test_young_worker_hiring_kept_separate():
     """At the author's word (15 Dec 2026): young-worker hiring is a separate topic, not part of the study."""
     s = open(P("docs", "index.html"), encoding="utf-8").read()
     t = page_text("docs", "index.html")
-    for gone in ["entry door", "22-to-24", "Canaries", "Workforce Indicators", "Census QWI", "oung workers",
-                 "fig02_hiring_test", "fig03_hires_by_age", "Hiring and Investment"]:
+    for gone in ["entry door", "entry-door", "22-to-24", "Canaries", "Workforce Indicators", "QWI", "oung workers' hiring",
+                 "fig02_hiring_test", "fig03_hires_by_age", "fig15_hiring_timing", "hiring test"]:
         assert gone not in s and gone not in t, gone
-    assert "8. Two employers, two paths" in t and "Kroger announced about 3,000" in t
-    kept = open(P("separate-topics", "young-worker-hiring", "from-the-study-page.html"), encoding="utf-8").read()
-    for part in ["Taken together, the peers lean negative", "9 of the 31", "about 17% to 23% or more",
-                 "Canaries in the Coal Mine", "fig03_hires_by_age", "For workforce boards and colleges"]:
-        assert part in kept, part
+    for f in ("from-the-study-page.html", "from-report-3.1.md"):
+        assert os.path.exists(P("separate-topics", "young-worker-hiring", f)), f
 
 
 def test_one_finished_report():
     s = open(P("docs", "index.html"), encoding="utf-8").read()
     t = page_text("docs", "index.html")
     assert not re.search(r"version \d|\bversions\b|draft work", t, re.I)
-    assert not re.search(r"\b(1\.0|2\.1)\b", t)
-    assert "../" not in s and "archive.html" not in s and "v3.1/" not in s
-    assert "Keti Bakiri · December 2026" in t and "About this report" in t and "The study is unfunded" in t
+    assert "../" not in s and "archive.html" not in s and "v3.1/" not in s and "v2.1/" not in s
+    assert "About this report" in t
     for name in ["(Noah Smith)", "(Ezra Klein", "(Azeem Azhar)", "Smith argues", "Azhar argues"]:
         assert name not in t, name   # Outlook lenses named by idea only
     for src in re.findall(r'src="([^"]+)"', s):
         assert os.path.exists(P("docs", src)), src
-
-
-def test_nothing_after_30_november():
-    t = page_text("docs", "index.html")
-    assert not re.search(r"\b\d{1,2} December 2026", t)
-    assert "self-improvement" not in t.lower() and "intelligence explosion" not in t.lower()
 
 
 def test_corrected_workbook():
@@ -94,7 +85,7 @@ def test_archive_copies_kept():
     assert "This is version 2.1" in v21 and "Most of its peers do" in v21     # 2.1 kept as published
     v1 = page_text("docs", "v1.0", "index.html")
     assert "98% of job openings exist only because someone leaves" in v1      # 1.0 kept as published
-    assert "front page carries version 2.1" in v1
+    assert "front page carries version 3.1" in v1
     assert "Statistical appendix" in page_text("docs", "v3.1", "index.html")
 
 
